@@ -43,3 +43,9 @@ O primeiro conteúdo textual de `specialist.md` deve ser a frase `Assuma o papel
 O marcador deve ser substituído pelo nome oficial declarado em `specialist.toml`. O restante da frase deve permanecer inalterado.
 
 Exemplo: `Assuma o papel de Specialist Architect.`
+
+## 3. Instruções gerais e referências
+
+O `specialist.md` deve reunir as regras, responsabilidades e limites que se aplicam a todos os trabalhos. Os procedimentos específicos de cada trabalho devem ficar em arquivos próprios na pasta `References/`.
+
+A última seção de `specialist.md` deve listar as referências, resumir o conteúdo de cada uma e indicar quando sua leitura é obrigatória. O especialista deve ler apenas as referências pertinentes ao trabalho solicitado.
