@@ -35,3 +35,11 @@ O especialista deve retornar um estado final ao encerrar a execução de um trab
 - `completed` (concluído): o especialista concluiu o trabalho. Se o trabalho declarar resultados condicionais em `[[works.outcomes]]`, o retorno deve indicar um desses resultados.
 
 Um resultado negativo não caracteriza falha de execução. Uma auditoria pode ser concluída e indicar que o material precisa de revisão.
+
+## 2. Frase de abertura do especialista
+
+O primeiro conteúdo textual de `specialist.md` deve ser a frase `Assuma o papel de {{nome_do_especialista}}.`, antes de qualquer título ou introdução.
+
+O marcador deve ser substituído pelo nome oficial declarado em `specialist.toml`. O restante da frase deve permanecer inalterado.
+
+Exemplo: `Assuma o papel de Specialist Architect.`
