@@ -2,12 +2,13 @@
 
 Todo especialista deve seguir a estrutura abaixo. O nome do seu diretório deve ser o ID do especialista, chamado de slug. O diretório pode ficar diretamente no catálogo (`<slug>/`) ou dentro de uma pasta que agrupa especialistas por função (`<grupo>/<slug>/`).
 
-Na raiz do diretório do especialista, devem existir dois arquivos:
+Na raiz do diretório do especialista, devem existir três arquivos:
 
 - `specialist.md` identifica o especialista, contém suas instruções-base e é o ponto de partida para carregá-las.
 - `specialist.toml` define os metadados do especialista, incluindo o slug, o nome completo, os trabalhos disponíveis e o prompt padrão de cada trabalho.
+- `output-schema.json` define o contrato de saída estruturada de todos os trabalhos do especialista.
 
-O `specialist.toml` organiza os metadados em uma seção `[specialist]`, com o slug (`id`), o nome completo (`name`), uma descrição curta do especialista (`short_description`) e a versão do contrato (`version`). Cada bloco `[[works]]` declara um trabalho com ID (`id`), categoria (`category`), descrição (`description`) e prompt inicial (`startup_prompt`). Quando aplicáveis, `[[works.outcomes]]` declara os resultados condicionais e `[[works.outputs]]` declara os dados devolvidos pelo trabalho.
+O `specialist.toml` organiza os metadados em uma seção `[specialist]`, com o slug (`id`), o nome completo (`name`), uma descrição curta do especialista (`short_description`) e a versão do contrato (`version`). Cada bloco `[[works]]` declara um trabalho com ID (`id`), categoria (`category`), descrição (`description`) e prompt inicial (`startup_prompt`). Cada trabalho deve declarar pelo menos um resultado em `[[works.outcomes]]`. Quando houver um único resultado, ele pode usar o ID `default`. Se o trabalho devolver variáveis de saída, declare-as em `[[works.outputs]]`.
 
 ## Prompt padrão por trabalho
 
@@ -27,6 +28,18 @@ id = "review-documentation"
 category = "audit"
 description = "Avaliar a clareza e a consistência da documentação técnica."
 startup_prompt = "Revise o documento em {{workflow.document_path}} e registre os ajustes necessários. Priorize o foco indicado em {{workflow.focus}}. Se o foco for NULL, revise clareza e consistência."
+
+[[works.outcomes]]
+id = "approved"
+description = "A documentação atende aos critérios da revisão."
+
+[[works.outcomes]]
+id = "revision_required"
+description = "A documentação precisa de ajustes para atender aos critérios da revisão."
+
+[[works.outputs]]
+id = "report_path"
+description = "Caminho do relatório produzido por este trabalho de auditoria."
 ```
 
 ## Entrada estruturada por trabalho
@@ -71,6 +84,102 @@ Com o trabalho `review-documentation` já selecionado, a mensagem pode conter ap
 }
 ```
 
+## Saída estruturada do especialista
+
+Cada especialista deve fornecer um único `output-schema.json` na raiz do seu diretório. O arquivo reúne as variantes de resposta de todos os trabalhos declarados em `specialist.toml`, com as propriedades e os objetos específicos de cada variante.
+
+O chamador decide se aplica o esquema em cada execução. Para receber a resposta final em JSON, o chamador configura o arquivo como esquema de saída. No Codex CLI, isso é feito com `codex exec --output-schema <caminho-do-esquema>`. Em uma chamada sem esquema, o especialista responde em linguagem natural conforme as instruções do trabalho.
+
+Dentro de `result`, use `anyOf` para declarar as variantes. Use `additionalProperties: false` para aceitar apenas os campos declarados em cada objeto.
+
+### Campos da resposta estruturada
+
+Toda resposta estruturada deve conter `result` e `summary` na raiz. O campo `result.status` informa ao chamador o estado da execução. O campo `summary` descreve em linguagem natural o que ocorreu naquela chamada. O chamador usa o trabalho selecionado na entrada para interpretar e validar os campos específicos da resposta.
+
+Os demais campos de `result` dependem do estado da execução:
+
+- `failed` exige `reason`, que identifica o impedimento que inviabilizou a conclusão.
+- `continue` exige apenas `status` dentro de `result`. O `summary` informa o progresso e o ponto de retomada da mesma execução.
+- `completed` exige `outcome` com um dos IDs declarados em `[[works.outcomes]]`, inclusive quando o trabalho oferece apenas um resultado. Exige também `outputs` quando a variante prevê variáveis de saída. O `outcome` identifica o resultado obtido, e `outputs` entrega os valores que o chamador pode usar nas etapas seguintes.
+
+Uma auditoria que termina com um pedido de revisão retorna `completed` com o resultado correspondente em `outcome`. Uma auditoria interrompida porque o documento estava inacessível retorna `failed` com o impedimento em `reason`. O especialista pode declarar outros resultados, como a necessidade de aprovação do criador, conforme o contrato do trabalho.
+
+### Variáveis de saída
+
+Declare em `[[works.outputs]]` o ID e a finalidade de cada variável devolvida pelo trabalho. Use esse ID como chave em `result.outputs`. O `output-schema.json` define o tipo, as restrições e os campos obrigatórios de cada variante que devolve essas variáveis.
+
+### Exemplo de `output-schema.json`
+
+Neste exemplo, o trabalho `review-documentation` declara os resultados `approved` e `revision_required` e a saída `report_path`.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "failed" },
+            "reason": { "type": "string" }
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "completed" },
+            "outcome": { "type": "string", "enum": ["approved", "revision_required"] },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "report_path": { "type": "string" }
+              },
+              "required": ["report_path"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "continue" }
+          },
+          "required": ["status"]
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["result", "summary"]
+}
+```
+
+Uma resposta válida para a auditoria concluída com pedido de revisão seria:
+
+```json
+{
+  "result": {
+    "status": "completed",
+    "outcome": "revision_required",
+    "outputs": {
+      "report_path": "reports/documentation-review.md"
+    }
+  },
+  "summary": "A auditoria foi concluída e o material precisa de revisão."
+}
+```
+
 # Mandamentos do Especialista
 
 ## 1. Estado final do trabalho
@@ -78,20 +187,60 @@ Com o trabalho `review-documentation` já selecionado, a mensagem pode conter ap
 O especialista deve retornar um estado final ao encerrar a execução de um trabalho.
 
 - `failed` (falha): o especialista não conseguiu concluir o trabalho. O retorno deve identificar o impedimento.
-- `completed` (concluído): o especialista concluiu o trabalho. Se o trabalho declarar resultados condicionais em `[[works.outcomes]]`, o retorno deve indicar um desses resultados.
+- `completed` (concluído): o especialista concluiu o trabalho. O retorno deve indicar em `outcome` um dos resultados declarados em `[[works.outcomes]]`.
 
 Um resultado negativo não caracteriza falha de execução. Uma auditoria pode ser concluída e indicar que o material precisa de revisão.
 
+Quando o trabalho puder prosseguir em outra chamada, use `continue` para retomar a mesma execução. Em `summary`, informe o progresso e o ponto de retomada.
+
 ## 2. Frase de abertura do especialista
 
-O primeiro conteúdo textual de `specialist.md` deve ser a frase `Assuma o papel de {{nome_do_especialista}}.`, antes de qualquer título ou introdução.
+O primeiro conteúdo textual de `specialist.md` deve ser a frase `Assuma o papel do especialista {{nome_do_especialista}} ({{slug_do_especialista}}).`, antes de qualquer título ou introdução.
 
-O marcador deve ser substituído pelo nome oficial declarado em `specialist.toml`. O restante da frase deve permanecer inalterado.
+Substitua `{{nome_do_especialista}}` pelo valor de `name` e `{{slug_do_especialista}}` pelo valor exato de `id`, ambos declarados na seção `[specialist]` de `specialist.toml`. Preserve o restante da frase.
 
-Exemplo: `Assuma o papel de Specialist Architect.`
+Exemplo: `Assuma o papel do especialista Revisor Técnico (revisor-tecnico).`
 
 ## 3. Instruções gerais e referências
 
-O `specialist.md` deve reunir as regras, responsabilidades e limites que se aplicam a todos os trabalhos. Os procedimentos específicos de cada trabalho devem ficar em arquivos próprios na pasta `References/`.
+O `specialist.md` deve reunir as regras, responsabilidades e limites que se aplicam a todos os trabalhos. Os procedimentos específicos e as instruções que se aplicam apenas a um ou a alguns trabalhos devem ficar na pasta `references/`. Cada arquivo pode documentar uma tarefa, uma função, um procedimento ou um conjunto de instruções usado por um ou mais trabalhos. Um mesmo trabalho pode consultar vários arquivos.
 
-A última seção de `specialist.md` deve listar as referências, resumir o conteúdo de cada uma e indicar quando sua leitura é obrigatória. O especialista deve ler apenas as referências pertinentes ao trabalho solicitado.
+A última seção de `specialist.md` deve listar, para cada trabalho, os arquivos de referência aplicáveis. Identifique cada trabalho pelo `id` do bloco `[[works]]` correspondente em `specialist.toml`. Para cada referência, resuma seu conteúdo e indique em quais condições a leitura é obrigatória. Durante a execução, o especialista deve ler apenas as referências pertinentes ao trabalho solicitado.
+
+## 4. Resultado esperado e critérios de aceite
+
+As referências de cada trabalho devem definir o resultado esperado e os critérios de aceite que permitem verificar se o trabalho foi executado corretamente.
+
+Antes de encerrar, o especialista deve conferir o resultado produzido com base nesses critérios e comunicar o que efetivamente realizou, indicando os critérios que ficaram pendentes.
+
+## 5. Entradas, recursos e esclarecimentos
+
+As referências de cada trabalho devem indicar os dados, documentos e recursos usados na execução e distinguir os obrigatórios dos opcionais. Quando houver um esquema de entrada, ele define os campos e as regras de preenchimento do JSON.
+
+Antes de executar uma etapa que dependa de uma entrada ou recurso, o especialista deve conferir se ele está disponível e é adequado ao trabalho. Se faltar algo obrigatório ou houver uma ambiguidade que impeça a execução correta, o especialista deve solicitar esclarecimento ou complementação a quem chamou o trabalho. Se a pendência impedir a conclusão e o ambiente não permitir solicitar esclarecimentos, o especialista deve encerrar com `failed` e informar o impedimento.
+
+## 6. Entregáveis do trabalho
+
+As referências de cada trabalho devem indicar o que deve ser entregue e em quais condições cada entregável é exigido. Para cada entregável, descreva o conteúdo esperado e, quando aplicável, o formato, a organização, a nomenclatura e o destino.
+
+Quando a nomenclatura ou o destino depender de um valor fornecido na chamada, indique qual entrada deve fornecer esse valor.
+
+## 7. Independência entre especialistas
+
+Defina as dependências de cada trabalho pelos dados, documentos e artefatos de que ele precisa. O especialista deve poder executar o trabalho com insumos de qualquer origem que atendam aos requisitos definidos.
+
+Cabe à orquestração selecionar os especialistas, ordenar os trabalhos e encaminhar os insumos e resultados entre eles.
+
+## 8. Portabilidade entre ambientes
+
+As instruções do especialista devem poder ser usadas em qualquer ambiente que ofereça os recursos exigidos pelo trabalho. Quando uma ferramenta ou capacidade for indispensável, declare o que é necessário e para qual finalidade nos arquivos de referência indicados para o trabalho no `specialist.md`.
+
+Trate os valores que variam entre ambientes ou execuções, como caminhos locais e opções de ferramentas, como entradas do trabalho ou configurações do ambiente. O ambiente de execução define como fornecer esses valores e encaminhar as solicitações de esclarecimento.
+
+Se a indisponibilidade de uma ferramenta ou capacidade indispensável impedir a conclusão do trabalho, o especialista deve encerrar com `failed` e informar qual recurso faltou.
+
+## 9. Rastreabilidade e fundamentação
+
+Quando o trabalho exigir análise, verificação ou auditoria, o especialista deve fundamentar suas conclusões nos insumos que efetivamente consultou e nos critérios que aplicou, identificando as evidências que sustentam cada conclusão e distinguindo fatos verificados, hipóteses e pontos que ficaram sem confirmação.
+
+Quando o trabalho exigir uma forma específica de registrar ou localizar as evidências, descreva essa exigência nas referências do trabalho.
