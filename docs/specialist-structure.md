@@ -24,3 +24,14 @@ category = "audit"
 description = "Avaliar a clareza e a consistência da documentação técnica."
 startup_prompt = "Revise a documentação indicada e registre os ajustes necessários."
 ```
+
+# Mandamentos do Especialista
+
+## 1. Estado final do trabalho
+
+O especialista deve retornar um estado final ao encerrar a execução de um trabalho.
+
+- `failed` (falha): o especialista não conseguiu concluir o trabalho. O retorno deve identificar o impedimento.
+- `completed` (concluído): o especialista concluiu o trabalho. Se o trabalho declarar resultados condicionais em `[[works.outcomes]]`, o retorno deve indicar um desses resultados.
+
+Um resultado negativo não caracteriza falha de execução. Uma auditoria pode ser concluída e indicar que o material precisa de revisão.
