@@ -100,6 +100,7 @@ Os demais campos de `result` dependem do estado da execução:
 
 - `failed` exige `reason`, que identifica o impedimento que inviabilizou a conclusão.
 - `continue` exige apenas `status` dentro de `result`. O `summary` informa o progresso e o ponto de retomada da mesma execução.
+- `needs_creator` exige `message_to_creator` dentro de `result`. Use esse estado quando a execução depender de uma informação, decisão, autorização ou material do criador. A mensagem deve dizer o que o criador precisa fornecer ou decidir. O `summary` registra onde o trabalho parou.
 - `completed` exige `outcome` com um dos IDs declarados em `[[works.outcomes]]`, inclusive quando o trabalho oferece apenas um resultado. Exige também `outputs` quando a variante prevê variáveis de saída. O `outcome` identifica o resultado obtido, e `outputs` entrega os valores que o chamador pode usar nas etapas seguintes.
 
 Uma auditoria que termina com um pedido de revisão retorna `completed` com o resultado correspondente em `outcome`. Uma auditoria interrompida porque o documento estava inacessível retorna `failed` com o impedimento em `reason`. O especialista pode declarar outros resultados, como a necessidade de aprovação do criador, conforme o contrato do trabalho.
@@ -153,6 +154,15 @@ Neste exemplo, o trabalho `review-documentation` declara os resultados `approved
             "status": { "type": "string", "const": "continue" }
           },
           "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "needs_creator" },
+            "message_to_creator": { "type": "string", "minLength": 1 }
+          },
+          "required": ["status", "message_to_creator"]
         }
       ]
     },
@@ -182,16 +192,16 @@ Uma resposta válida para a auditoria concluída com pedido de revisão seria:
 
 # Mandamentos do Especialista
 
-## 1. Estado final do trabalho
+## 1. Estado do trabalho
 
-O especialista deve retornar um estado final ao encerrar a execução de um trabalho.
+O especialista deve informar o estado do trabalho ao responder a cada chamada.
 
-- `failed` (falha): o especialista não conseguiu concluir o trabalho. O retorno deve identificar o impedimento.
+- `failed` (falha): um impedimento inviabilizou a conclusão do trabalho. O retorno deve identificar o impedimento.
 - `completed` (concluído): o especialista concluiu o trabalho. O retorno deve indicar em `outcome` um dos resultados declarados em `[[works.outcomes]]`.
+- `continue` (em andamento): o especialista pode prosseguir em outra chamada da mesma execução. Na resposta estruturada, informe em `summary` o progresso e o ponto de retomada.
+- `needs_creator` (aguardando o criador): a retomada depende de uma resposta do criador sobre o trabalho. O chamador encaminha a solicitação e fornece a resposta na retomada da mesma execução.
 
-Um resultado negativo não caracteriza falha de execução. Uma auditoria pode ser concluída e indicar que o material precisa de revisão.
-
-Quando o trabalho puder prosseguir em outra chamada, use `continue` para retomar a mesma execução. Em `summary`, informe o progresso e o ponto de retomada.
+Uma auditoria que termina com um pedido de revisão usa `completed` e informa o resultado correspondente em `outcome`.
 
 ## 2. Frase de abertura do especialista
 
@@ -217,7 +227,11 @@ Antes de encerrar, o especialista deve conferir o resultado produzido com base n
 
 As referências de cada trabalho devem indicar os dados, documentos e recursos usados na execução e distinguir os obrigatórios dos opcionais. Quando houver um esquema de entrada, ele define os campos e as regras de preenchimento do JSON.
 
-Antes de executar uma etapa que dependa de uma entrada ou recurso, o especialista deve conferir se ele está disponível e é adequado ao trabalho. Se faltar algo obrigatório ou houver uma ambiguidade que impeça a execução correta, o especialista deve solicitar esclarecimento ou complementação a quem chamou o trabalho. Se a pendência impedir a conclusão e o ambiente não permitir solicitar esclarecimentos, o especialista deve encerrar com `failed` e informar o impedimento.
+Antes de executar uma etapa que dependa de uma entrada ou recurso, o especialista deve conferir se ele está disponível e é adequado ao trabalho.
+
+Use `needs_creator` quando for necessário obter do criador uma informação, um documento, um esclarecimento ou uma decisão sobre o trabalho, e o ambiente permitir encaminhar a solicitação e retomar a execução. A mensagem deve indicar o que precisa ser fornecido ou decidido.
+
+Se um problema de ambiente ou a indisponibilidade de uma ferramenta indispensável impedir a conclusão, encerre com `failed` e informe o impedimento. Use `failed` também se a conclusão depender de uma informação ou decisão do criador e a execução não puder aguardar essa resposta.
 
 ## 6. Entregáveis do trabalho
 
