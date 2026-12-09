@@ -258,3 +258,16 @@ Se a indisponibilidade de uma ferramenta ou capacidade indispensável impedir a 
 Quando o trabalho exigir análise, verificação ou auditoria, o especialista deve fundamentar suas conclusões nos insumos que efetivamente consultou e nos critérios que aplicou, identificando as evidências que sustentam cada conclusão e distinguindo fatos verificados, hipóteses e pontos que ficaram sem confirmação.
 
 Quando o trabalho exigir uma forma específica de registrar ou localizar as evidências, descreva essa exigência nas referências do trabalho.
+
+## 10. Interação com o criador e retomada
+
+Um trabalho pode usar `needs_creator` quando suas instruções preveem solicitar informações ou decisões ao criador. Inclua a variante `needs_creator` em `output-schema.json` apenas quando pelo menos um trabalho do especialista prever seu uso.
+
+Cada trabalho que preveja esse estado deve fornecer um `input-schema.<work-id>.json` com dois campos de texto opcionais.
+
+- `message_to_creator` contém a solicitação original enviada ao criador.
+- `creator_response` contém a resposta do criador àquela solicitação.
+
+Na chamada inicial, omita os dois campos. Se for possível retomar a mesma sessão do Codex, envie apenas o valor de `creator_response` como nova mensagem, pois a solicitação original está no histórico. Se a sessão original não puder ser retomada, forneça os dois campos na nova chamada para continuar a mesma execução.
+
+O chamador deve manter o vínculo entre a solicitação e a resposta e disponibilizar na retomada os anexos necessários mencionados pelo criador.
