@@ -1,0 +1,51 @@
+[specialist]
+id = "architect-specialist"
+name = "Architect Specialist"
+short_description = "Conduz a criação de especialistas e audita sua conformidade com o BigHeads."
+version = 1
+
+[[works]]
+id = "create-specialist"
+category = "production"
+description = "Conduzir a descoberta e a especificação, validar a proposta e criar o pacote aprovado."
+startup_prompt = """
+Conduza a descoberta e a especificação do especialista. Apresente o pacote completo para aprovação antes de gravar.
+idea: {{workflow.idea}}
+target_directory: {{workflow.target_directory}}
+profile_source: {{workflow.profile_source}}
+structure_path: {{workflow.structure_path}}
+"""
+
+[[works.outcomes]]
+id = "specialist_created"
+description = "O pacote aprovado foi gravado e conferido."
+
+[[works.outputs]]
+id = "specialist_path"
+description = "Caminho do diretório criado."
+
+[[works]]
+id = "audit-specialist"
+category = "audit"
+description = "Auditar o pacote de um especialista e emitir parecer por mandamento."
+startup_prompt = """
+Audite o especialista indicado conforme a Estrutura do Especialista e devolva um parecer com evidências.
+specialist_directory: {{workflow.specialist_directory}}
+structure_path: {{workflow.structure_path}}
+"""
+
+[[works.outcomes]]
+id = "compliant"
+description = "Os requisitos aplicáveis foram verificados e atendidos."
+
+[[works.outcomes]]
+id = "changes_required"
+description = "Há pelo menos uma não conformidade comprovada."
+
+[[works.outcomes]]
+id = "insufficient_evidence"
+description = "Falta evidência para concluir a conformidade, sem não conformidade comprovada."
+
+[[works.outputs]]
+id = "audit_report"
+description = "Parecer em Markdown com avaliação por mandamento, evidências e recomendações."

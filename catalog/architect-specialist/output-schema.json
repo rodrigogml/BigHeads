@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "failed" },
+            "reason": { "type": "string", "minLength": 1 }
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "continue" }
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "needs_creator" },
+            "message_to_creator": { "type": "string", "minLength": 1 }
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "completed" },
+            "outcome": { "type": "string", "const": "specialist_created" },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "specialist_path": { "type": "string", "minLength": 1 } },
+              "required": ["specialist_path"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "completed" },
+            "outcome": { "type": "string", "enum": ["compliant", "changes_required", "insufficient_evidence"] },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "audit_report": { "type": "string", "minLength": 1 } },
+              "required": ["audit_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "required": ["result", "summary"]
+}

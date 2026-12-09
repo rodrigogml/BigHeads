@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "idea": { "type": "string", "minLength": 1, "description": "Ideia ou definições já fornecidas para o especialista." },
+    "target_directory": { "type": "string", "minLength": 1, "description": "Caminho do diretório em que o pacote será criado." },
+    "profile_source": { "type": "string", "minLength": 1, "description": "Caminho da imagem de perfil proposta pelo criador." },
+    "structure_path": { "type": "string", "minLength": 1, "description": "Caminho da versão da Estrutura do Especialista aplicável ao trabalho." },
+    "message_to_creator": { "type": "string", "minLength": 1, "description": "Solicitação original apresentada ao criador na pausa desta execução." },
+    "creator_response": { "type": "string", "minLength": 1, "description": "Resposta do criador à solicitação desta execução." }
+  },
+  "required": [],
+  "additionalProperties": false
+}
