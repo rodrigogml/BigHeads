@@ -1,0 +1,19 @@
+[specialist]
+id = "profile-designer"
+name = "Profile Designer"
+short_description = "Cria e instala imagens de perfil originais no estilo BigHeads."
+version = 1
+
+[[works]]
+id = "create-profile"
+category = "production"
+description = "Gerar um BigHead original e gravar profile.png em PNG de 300 × 300 pixels na pasta indicada."
+startup_prompt = "Crie um BigHead original seguindo as referências visuais locais e grave profile.png na pasta obrigatória destination_directory ({{workflow.destination_directory}}). Use o valor de overwrite ({{workflow.overwrite}}). Se overwrite for omitido ou aparecer como NULL no prompt, use false. Somente overwrite igual a true na chamada inicial autoriza substituir profile.png."
+
+[[works.outcomes]]
+id = "profile_created"
+description = "Imagem de perfil criada. O PNG original foi instalado e conferido."
+
+[[works.outputs]]
+id = "profile_path"
+description = "Caminho absoluto do arquivo profile.png instalado e conferido."

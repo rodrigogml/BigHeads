@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "destination_directory": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Caminho de uma pasta de destino existente. Caminhos relativos partem do diretório de trabalho da execução."
+    },
+    "overwrite": {
+      "type": "boolean",
+      "default": false,
+      "description": "Somente true na chamada inicial autoriza substituir um profile.png existente. Quando omitido, vale false."
+    }
+  },
+  "required": ["destination_directory"],
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+# Criar imagem de perfil
+
+## Entradas e recursos
+
+- `destination_directory` é obrigatório e deve apontar para uma pasta existente. Resolva caminhos relativos a partir do diretório de trabalho da execução e use o caminho absoluto resolvido para instalar e informar o resultado.
+- `overwrite` é um booleano opcional. Na leitura da entrada, adote `false` se o campo estiver ausente. O `NULL` interpolado no prompt padrão também representa omissão. No JSON, use somente valores booleanos para o campo quando presente. A autorização depende de `true` na chamada inicial.
+- Use [references/visual-style.md](visual-style.md), a prancha `references/visual-identity.png` e as amostras `references/samples/geek*.png` listadas no guia como insumos de estilo. Esses caminhos partem da raiz do pacote. O trabalho inventa o personagem a partir desse conjunto, sem briefing temático ou consulta a metadados do destino.
+- Confirme acesso a um gerador que crie imagens a partir de um prompt e disponibilize o arquivo ou seus bytes. Confirme também acesso a ferramentas de inspeção visual, decodificação, redimensionamento proporcional, codificação PNG e instalação segura na pasta indicada. Use os recursos equivalentes disponíveis no ambiente.
+
+## Geração e verificação
+
+1. Antes de gerar qualquer imagem, valide as entradas e confira se `destination_directory` resolve para uma pasta existente e acessível. Se o caminho não existir, trate a entrada como incorreta e retorne `failed` com a razão `A pasta de destino não existe`. Encerre sem criar a pasta ou gravar arquivos. Para um caminho que não seja uma pasta ou esteja inacessível, retorne `failed` com o impedimento identificado. Forme o caminho de saída acrescentando `profile.png`. Se já houver uma entrada com esse nome e `overwrite` não for `true`, encerre com `failed` e a razão exata `O arquivo de saída já existe`. Com `overwrite: true`, a substituição só se aplica a um arquivo regular. Para outro tipo de entrada, como diretório ou link simbólico, informe o impedimento. Verifique os recursos obrigatórios antes de gerar.
+2. Inspecione a prancha e as amostras segundo [references/visual-style.md](visual-style.md). Invente uma silhueta, uma expressão gráfica e sua combinação de cores. Passe ao gerador um prompt de criação de imagem quadrada que descreva essas escolhas e os atributos de estilo observados. Se o gerador oferecer referências de estilo para criação, use os PNGs locais nesse modo. Se ele aceitar somente texto na criação ou tratar imagens anexadas como base de edição, descreva o estilo no prompt e use o modo de criação sem anexos. Use `image_gen.imagegen` quando essa for a ferramenta disponível e obtenha os bytes pelo resultado da ferramenta, em arquivo ou em URL de dados decodificável conforme o ambiente.
+3. Compare visualmente a candidata com os personagens da prancha e com todas as amostras locais. Compare silhueta, arranjo das marcas expressivas e combinação de elementos distintivos. Rejeite coincidências reconhecíveis, mesmo com mudança de cor, escala, recorte, espelhamento ou detalhe superficial. Rejeite também imitação de personagem, colagem e traços humanos. Gere outra composição e refaça a comparação se a candidata falhar. Se ainda houver impedimento para atender ao aceite, encerre com `failed` e informe a causa.
+4. Decodifique a candidata. Se necessário, ajuste o enquadramento quadrado preservando as proporções e a silhueta, redimensione para 300 × 300 pixels e codifique em PNG. Reabra o resultado, confirme pelo decodificador o formato PNG e as duas dimensões de 300 pixels, e inspecione a legibilidade, o contraste e a integridade da composição no tamanho final. Corrija problemas de conversão ou enquadramento e repita as verificações antes de instalar.
+
+## Instalação
+
+1. Prepare o PNG aprovado nas verificações em um arquivo temporário exclusivo na própria pasta de destino. Valide os bytes preparados, feche o temporário e verifique novamente o destino antes de instalar.
+2. Com `overwrite` ausente ou `false`, instale com uma operação atômica que falhe se o nome já estiver ocupado, inclusive se isso ocorrer depois da última verificação. Preserve a entrada existente e retorne `failed` com a razão `O arquivo de saída já existe`. Com `overwrite: true`, use uma operação atômica que permita substituir um arquivo regular existente sem seguir um link simbólico na entrada final. Preserve a imagem anterior até que o novo PNG validado possa ser instalado. Se faltar uma operação segura para o ambiente, informe a limitação em `failed`.
+3. Confira que o arquivo instalado corresponde ao PNG validado, por exemplo, comparando o hash dos bytes. Ao encerrar a execução, remova apenas os arquivos temporários que ela criou.
+
+## Resultado e estados
+
+- **Imagem de perfil criada** (`profile_created`) — Retorne `completed` quando o PNG original de 300 × 300 pixels estiver instalado e a conferência do arquivo final tiver passado. Devolva o caminho absoluto em `outputs.profile_path`. Registre em `summary` as referências consultadas, as verificações realizadas e se houve substituição.
+- Em caso de entrada inválida, pasta inacessível, recurso indispensável indisponível, conflito impeditivo ou falha de geração, validação ou instalação, retorne `failed` com `reason`. Registre em `summary` a etapa alcançada e os critérios pendentes.
+- Use `continue` apenas se uma etapa pendente puder prosseguir em outra chamada da mesma execução. Registre em `summary` o ponto de retomada. Preserve o destino e o valor de `overwrite` da chamada inicial ao retomar.

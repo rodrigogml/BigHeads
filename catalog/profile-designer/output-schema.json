@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "failed" },
+            "reason": { "type": "string", "minLength": 1 }
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "continue" }
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "const": "completed" },
+            "outcome": { "type": "string", "const": "profile_created" },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "profile_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Caminho absoluto do arquivo profile.png instalado e conferido."
+                }
+              },
+              "required": ["profile_path"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": { "type": "string", "minLength": 1 }
+  },
+  "required": ["result", "summary"]
+}
