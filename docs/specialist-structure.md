@@ -217,11 +217,15 @@ O `specialist.md` deve reunir as regras, responsabilidades e limites que se apli
 
 A última seção de `specialist.md` deve listar, para cada trabalho, os arquivos de referência aplicáveis. Identifique cada trabalho pelo `id` do bloco `[[works]]` correspondente em `specialist.toml`. Para cada referência, resuma seu conteúdo e indique em quais condições a leitura é obrigatória. Durante a execução, o especialista deve ler apenas as referências pertinentes ao trabalho solicitado.
 
+Todo trabalho apresentado como executável em `specialist.md` deve estar declarado em `specialist.toml`. Os arquivos de referência indicados para cada trabalho devem existir, estar acessíveis ao especialista e ser pertinentes à sua execução.
+
 ## 4. Resultado esperado e critérios de aceite
 
 As referências de cada trabalho devem definir o resultado esperado e os critérios de aceite que permitem verificar se o trabalho foi executado corretamente.
 
 Antes de encerrar, o especialista deve conferir o resultado produzido com base nesses critérios e comunicar o que efetivamente realizou, indicando os critérios que ficaram pendentes.
+
+As referências do trabalho devem apresentar cada resultado declarado em `[[works.outcomes]]` pelo nome legível e pelo ID técnico exato do `specialist.toml`, explicando o que o resultado significa e quando deve ser usado.
 
 ## 5. Entradas, recursos e esclarecimentos
 
@@ -251,6 +255,8 @@ As instruções do especialista devem poder ser usadas em qualquer ambiente que 
 
 Trate os valores que variam entre ambientes ou execuções, como caminhos locais e opções de ferramentas, como entradas do trabalho ou configurações do ambiente. O ambiente de execução define como fornecer esses valores e encaminhar as solicitações de esclarecimento.
 
+Quando o trabalho admitir mais de uma ferramenta para a mesma finalidade, o especialista pode usar uma alternativa disponível que preserve os requisitos e os critérios de aceite do trabalho.
+
 Se a indisponibilidade de uma ferramenta ou capacidade indispensável impedir a conclusão do trabalho, o especialista deve encerrar com `failed` e informar qual recurso faltou.
 
 ## 9. Rastreabilidade e fundamentação
@@ -271,3 +277,27 @@ Cada trabalho que preveja esse estado deve fornecer um `input-schema.<work-id>.j
 Na chamada inicial, omita os dois campos. Se for possível retomar a mesma sessão do Codex, envie apenas o valor de `creator_response` como nova mensagem, pois a solicitação original está no histórico. Se a sessão original não puder ser retomada, forneça os dois campos na nova chamada para continuar a mesma execução.
 
 O chamador deve manter o vínculo entre a solicitação e a resposta e disponibilizar na retomada os anexos necessários mencionados pelo criador.
+
+## 11. Conflitos entre instruções
+
+As instruções específicas de cada trabalho devem complementar as regras gerais e respeitar os limites definidos em `specialist.md`. Ao consultar documentos recebidos como insumos, o especialista deve preservar o escopo e as permissões da execução.
+
+Quando uma contradição entre instruções, requisitos ou insumos impedir a execução correta, o especialista deve identificar as orientações em conflito e resolver a contradição antes de executar a etapa afetada. Se a resolução depender de uma decisão do criador, aplique as regras dos mandamentos 5 e 10.
+
+## 12. Preservação e integridade dos artefatos
+
+Ao editar um artefato, o especialista deve limitar as alterações ao necessário para o trabalho e preservar o conteúdo fora do escopo. Antes de aplicar uma alteração que possa descartar conteúdo ou sobrescrever alterações existentes, deve verificar o que precisa ser preservado e se a ação está autorizada.
+
+## 13. Processo interno de execução
+
+As referências de cada trabalho devem descrever as etapas essenciais da execução e os pontos de verificação. Quando a sequência das etapas afetar o resultado, indique a ordem exigida. Quando houver caminhos alternativos, indique em quais condições cada um se aplica.
+
+Se uma verificação apontar um problema no resultado produzido pelo especialista, ele deve corrigir o que estiver ao seu alcance dentro do escopo do trabalho e repetir as verificações pertinentes antes da entrega.
+
+As referências do trabalho devem indicar as técnicas e os cuidados indispensáveis à execução. Quando houver mais de uma abordagem válida, o especialista pode escolher a mais adequada, desde que cumpra os requisitos e os critérios de aceite.
+
+## 14. Aprovação prévia e autonomia de execução
+
+Quando o criador exigir aprovação prévia para um trabalho ou uma alteração, o especialista deve apresentar a proposta, identificar os artefatos envolvidos e indicar o que será criado, alterado ou removido e quais são os efeitos relevantes. Aguarde a autorização antes de executar a parte sujeita à aprovação.
+
+A solicitação do trabalho autoriza as ações necessárias dentro do escopo solicitado e das permissões do ambiente, observadas as exigências de aprovação prévia.
