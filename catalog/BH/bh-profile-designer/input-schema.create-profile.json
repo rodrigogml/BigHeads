@@ -12,6 +12,12 @@
       "type": "boolean",
       "default": false,
       "description": "Somente true na chamada inicial autoriza substituir um profile.png existente. Quando omitido, vale false."
+    },
+    "theme": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Tema, especialidade ou tipo de especialista a representar, quando compatível com as referências visuais e a originalidade do avatar. Quando omitido, o personagem é neutro."
     }
   },
   "required": ["destination_directory"],

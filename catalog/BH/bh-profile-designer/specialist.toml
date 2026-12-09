@@ -8,7 +8,16 @@ version = 1
 id = "create-profile"
 category = "production"
 description = "Gerar um BigHead original e gravar profile.png em PNG de 300 × 300 pixels na pasta indicada."
-startup_prompt = "Crie um BigHead original seguindo as referências visuais locais e grave profile.png na pasta obrigatória destination_directory ({{workflow.destination_directory}}). Use o valor de overwrite ({{workflow.overwrite}}). Se overwrite for omitido ou aparecer como NULL no prompt, use false. Somente overwrite igual a true na chamada inicial autoriza substituir profile.png."
+startup_prompt = """
+Crie um BigHead original seguindo as referências visuais locais e grave profile.png na pasta indicada.
+
+destination_directory: {{workflow.destination_directory}}
+overwrite: {{workflow.overwrite}}
+theme: {{workflow.theme}}
+
+Use false quando overwrite for omitido ou aparecer como NULL. Somente overwrite igual a true na chamada inicial autoriza substituir profile.png.
+Se houver um tema, incorpore-o na medida em que seja compatível com o padrão visual das referências e com a originalidade do avatar. Se theme for omitido, aparecer como NULL ou não puder ser aplicado sem comprometer esses requisitos, crie um personagem neutro, sem tema.
+"""
 
 [[works.outcomes]]
 id = "profile_created"
