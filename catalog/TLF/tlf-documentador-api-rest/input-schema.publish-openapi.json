@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz do repositório consumidor. Informe um caminho absoluto ou relativo ao diretório de trabalho da execução."
+    },
+    "api_docs_directory": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:|[/\\\\])\\S(?:.*\\S)?$",
+      "default": "docs-tlf/api",
+      "description": "Subdiretório relativo a project_root que contém o openapi.yaml existente."
+    },
+    "documentation_route": {
+      "type": "string",
+      "pattern": "^/(?:[^/\\s?#\\\\]+(?:/[^/\\s?#\\\\]+)*/?)?$",
+      "default": "/docs-api/",
+      "description": "Caminho da página a partir da montagem pública da aplicação, iniciado por /. A rota publicada termina em /."
+    },
+    "access_policy": {
+      "type": "string",
+      "enum": ["public", "login_required"],
+      "description": "Política de acesso à página e ao YAML. Quando omitida e ainda em aberto, consulte o criador antes de concluir o plano."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root"],
+  "additionalProperties": false
+}

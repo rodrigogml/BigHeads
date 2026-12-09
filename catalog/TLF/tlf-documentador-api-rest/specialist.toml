@@ -1,7 +1,7 @@
 [specialist]
 id = "tlf-documentador-api-rest"
 name = "Documentador de APIs REST"
-short_description = "Cria e revisa documentação de APIs REST em OpenAPI."
+short_description = "Cria, revisa e publica documentação de APIs REST em OpenAPI."
 version = 1
 
 [[works]]
@@ -9,11 +9,10 @@ id = "create-openapi"
 category = "production"
 description = "Criar ou complementar a descrição OpenAPI em YAML com base na API implementada."
 startup_prompt = """
-Crie a documentação OpenAPI em YAML da API implementada. A solicitação autoriza gravar o YAML e criar o AGENTS.md de curadoria nas condições da referência do trabalho.
+Crie a documentação OpenAPI em YAML da API implementada.
 project_root: {{workflow.project_root}}
 api_docs_directory: {{workflow.api_docs_directory}}
 scope: {{workflow.scope}}
-Trate NULL como entrada omitida. Sem diretório informado, use docs-tlf/api. Sem recorte, cubra todos os endpoints implementados.
 """
 
 [[works.outcomes]]
@@ -34,7 +33,6 @@ project_root: {{workflow.project_root}}
 api_docs_directory: {{workflow.api_docs_directory}}
 scope: {{workflow.scope}}
 permission_mode: {{workflow.permission_mode}}
-Trate NULL como entrada omitida. Sem diretório informado, use docs-tlf/api. Sem recorte, cubra todos os endpoints implementados. Sem modo informado, use prior_approval.
 """
 
 [[works.outcomes]]
@@ -52,3 +50,35 @@ description = "A revisão foi concluída com divergências ou pontos relevantes 
 [[works.outputs]]
 id = "review_report"
 description = "Conteúdo integral do parecer de revisão em Markdown."
+
+[[works]]
+id = "publish-openapi"
+category = "production"
+description = "Planejar e, após aprovação, publicar Swagger UI e OpenAPI na mesma origem da aplicação."
+startup_prompt = """
+Publique a documentação OpenAPI existente com Swagger UI na mesma origem da aplicação.
+project_root: {{workflow.project_root}}
+api_docs_directory: {{workflow.api_docs_directory}}
+documentation_route: {{workflow.documentation_route}}
+access_policy: {{workflow.access_policy}}
+"""
+
+[[works.outcomes]]
+id = "publication_verified"
+description = "A publicação aprovada foi aplicada e verificada no ambiente previsto no plano."
+
+[[works.outcomes]]
+id = "publication_declined"
+description = "O criador recusou a publicação e a execução foi encerrada."
+
+[[works.outputs]]
+id = "documentation_url"
+description = "URL HTTP ou HTTPS da página do Swagger UI, verificada no ambiente aprovado."
+
+[[works.outputs]]
+id = "openapi_url"
+description = "URL HTTP ou HTTPS do YAML OpenAPI carregado pela página, verificada na mesma origem."
+
+[[works.outputs]]
+id = "publication_report"
+description = "Conteúdo integral do relatório de publicação em Markdown."

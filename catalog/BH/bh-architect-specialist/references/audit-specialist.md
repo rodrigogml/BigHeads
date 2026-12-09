@@ -2,6 +2,8 @@
 
 Examine o diretório indicado pelo chamador em modo de leitura. Identifique a versão da Estrutura do Especialista usada como referência. A auditoria aceita qualquer pacote acessível e entrega seu próprio parecer, inclusive quando o pacote foi criado por outra pessoa ou agente.
 
+Identifique pelos insumos ou com o chamador o consumidor previsto de cada esquema. Confira na documentação da versão e da configuração aplicáveis o dialeto e o subconjunto de JSON Schema aceitos, inclusive as restrições efetivamente aplicadas pelo consumidor.
+
 ## 1. Inventariar e cruzar os arquivos
 
 1. Confira o nome do diretório, a abertura de `specialist.md`, o nome e o slug do manifesto, os arquivos obrigatórios e o formato e as dimensões de `profile.png`.
@@ -18,7 +20,9 @@ Classifique cada critério como **Conforme**, **Não conforme**, **Não verific�
 
 ## 3. Validar os contratos e emitir o parecer
 
-Analise o TOML e os esquemas com ferramentas adequadas. Valide exemplos de entrada e saída para os trabalhos e estados aplicáveis. Verifique casos inválidos, como campo obrigatório ausente, tipo incompatível ou `outcome` fora dos IDs declarados. Registre quais verificações foram executadas e quais conclusões se baseiam apenas na leitura dos arquivos.
+Analise o TOML e valide os esquemas segundo o Draft 2020-12. Valide exemplos de entrada e saída para os trabalhos e estados aplicáveis. Verifique casos inválidos, como campo obrigatório ausente, tipo incompatível ou `outcome` fora dos IDs declarados.
+
+Teste também o esquema final no consumidor previsto. Use dados fictícios e a menor chamada sem efeitos que exercite a aceitação do esquema e o contrato da integração. Para uma saída consumida pelo Codex CLI, use `codex exec --output-schema <arquivo>` com o esquema completo, peça uma resposta representativa sem acionar o trabalho e confira o JSON efetivamente retornado. Registre o consumidor e sua versão ou configuração relevante, o caso exercitado, o resultado e eventuais mensagens de erro. Se o consumidor estiver indisponível, classifique a compatibilidade como **Não verificável** e informe o impedimento. Distinga no parecer os resultados normativos, os observados no consumidor e os obtidos por leitura.
 
 Entregue em `outputs.audit_report` um parecer em Markdown com o alvo, a referência normativa, os arquivos examinados, a avaliação de cada mandamento, as divergências, as recomendações e as limitações. Confira se a conclusão global é sustentada pelas avaliações individuais.
 

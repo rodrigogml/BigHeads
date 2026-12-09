@@ -64,6 +64,34 @@
             }
           },
           "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "publication_verified"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "documentation_url": {"type": "string", "pattern": "^https?://[^/?#\\s]+(?:[/?#][^\\s]*)?$"},
+                "openapi_url": {"type": "string", "pattern": "^https?://[^/?#\\s]+(?:[/?#][^\\s]*)?$"},
+                "publication_report": {"type": "string", "minLength": 1}
+              },
+              "required": ["documentation_url", "openapi_url", "publication_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "publication_declined"}
+          },
+          "required": ["status", "outcome"]
         }
       ]
     },

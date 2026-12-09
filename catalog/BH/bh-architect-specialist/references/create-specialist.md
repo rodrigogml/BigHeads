@@ -14,6 +14,8 @@ Peça ao criador situações típicas de chamada. Para cada situação, identifi
 
 Confirme para cada trabalho o ID, a categoria, a descrição e o pedido que servirá de `startup_prompt`. Valide a lista com o criador antes de detalhar os contratos individuais.
 
+Identifique antes de projetar os contratos quais ferramentas ou sistemas vão consumir os esquemas de entrada e de saída. Confirme com o criador a integração prevista quando ela estiver em aberto. Consulte a documentação aplicável à versão e à configuração do consumidor para verificar o dialeto e o subconjunto de JSON Schema aceitos, incluindo as restrições e palavras-chave de que o contrato precisa. Modele as restrições com recursos aceitos pelo consumidor e pela Estrutura do Especialista. Se alguma exigência não puder ser expressa nos dois, leve ao criador a incompatibilidade e as opções que preservam o contrato.
+
 ## 3. Definir as entradas de cada trabalho
 
 Percorra um exemplo de chamada com o criador. Identifique quais valores o chamador fornece, quais o especialista pode obter de fontes disponíveis e quais dependem de configuração do ambiente. Para cada entrada, defina nome, finalidade, tipo, restrições, obrigatoriedade e comportamento quando omitida. Se for um caminho, identifique o diretório de referência e o recurso esperado.
@@ -42,6 +44,8 @@ Inclua `profile.png` como PNG quadrado de 300 × 300 pixels, com o retrato ou í
 
 ## 6. Conferir, aprovar e criar
 
-Audite a proposta usando `references/audit-specialist.md`. Confira os arquivos, valide exemplos de entrada e saída e corrija as divergências encontradas. Apresente ao criador os caminhos, o conteúdo exato dos arquivos e a imagem de perfil. Identifique as decisões ainda em aberto e aguarde a aprovação antes de gravar.
+Audite a proposta usando `references/audit-specialist.md`. Confira os arquivos, valide os esquemas segundo o Draft 2020-12 e execute casos válidos e inválidos. Teste também os esquemas que serão entregues no consumidor previsto, com dados fictícios e uma chamada mínima sem efeitos. Quando a saída for consumida pelo Codex CLI, passe o esquema completo a `codex exec --output-schema <arquivo>` e confira o JSON retornado. Registre o consumidor, a versão ou configuração relevante e o resultado. Se o consumidor estiver indisponível, informe a limitação e registre a compatibilidade como não verificada. Corrija as divergências encontradas e repita as verificações afetadas.
+
+Apresente ao criador os caminhos, o conteúdo exato dos arquivos e a imagem de perfil. Identifique as decisões ainda em aberto e aguarde a aprovação antes de gravar.
 
 Após a aprovação, crie o pacote no destino e compare os arquivos gravados com a proposta. Repita as verificações afetadas por qualquer ajuste. Use **Especialista criado** (`specialist_created`) quando o pacote aprovado estiver gravado e conferido. Informe o diretório em `outputs.specialist_path`.
