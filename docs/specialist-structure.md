@@ -2,11 +2,12 @@
 
 Todo especialista deve seguir a estrutura abaixo. O nome do seu diretório deve ser o ID do especialista, chamado de slug. O diretório pode ficar diretamente no catálogo (`<slug>/`) ou dentro de uma pasta que agrupa especialistas por função (`<grupo>/<slug>/`).
 
-Na raiz do diretório do especialista, devem existir os três arquivos comuns listados abaixo e um `input-schema.<work-id>.json` para cada trabalho.
+Na raiz do diretório do especialista, devem existir os quatro arquivos comuns listados abaixo e um `input-schema.<work-id>.json` para cada trabalho.
 
 - `specialist.md` identifica o especialista, contém suas instruções-base e é o ponto de partida para carregá-las.
 - `specialist.toml` define os metadados do especialista, incluindo o slug, o nome completo, os trabalhos disponíveis e o prompt padrão de cada trabalho.
 - `output-schema.json` define o contrato de saída estruturada de todos os trabalhos do especialista.
+- `profile.png` é a imagem de perfil do especialista. Deve ser um PNG quadrado de 300 × 300 pixels, com um retrato ou ícone que identifique o especialista nas interfaces que o exibem.
 
 O `specialist.toml` organiza os metadados em uma seção `[specialist]`, com o slug (`id`), o nome completo (`name`), uma descrição curta do especialista (`short_description`) e a versão do contrato (`version`). Cada bloco `[[works]]` declara um trabalho com ID (`id`), categoria (`category`), descrição (`description`) e prompt inicial (`startup_prompt`). Cada trabalho deve declarar pelo menos um resultado em `[[works.outcomes]]`. Quando houver um único resultado, ele pode usar o ID `default`. Se o trabalho devolver variáveis de saída, declare-as em `[[works.outputs]]`.
 
