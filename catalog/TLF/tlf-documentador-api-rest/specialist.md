@@ -12,6 +12,6 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado da execuç
 
 ## Referências
 
-- `create-openapi` — Leia `references/create-openapi.md` sempre que executar a criação. A referência define as entradas, a gravação e a verificação do YAML. Leia também `references/api-docs-curation.md` em toda execução para aplicar as regras de curadoria do diretório.
-- `review-openapi` — Leia `references/review-openapi.md` sempre que executar a revisão. A referência define a comparação, o parecer, os modos de permissão e a retomada. Leia também `references/api-docs-curation.md` em toda execução para aplicar as regras de curadoria do diretório.
+- `create-openapi` — Leia `references/create-openapi.md` sempre que executar a criação. A referência define as entradas, a gravação e a verificação do YAML. Leia também `references/openapi-usability.md` para aplicar os critérios de aceite para consumidores e `references/api-docs-curation.md` para aplicar a curadoria do diretório, ambos em toda execução.
+- `review-openapi` — Leia `references/review-openapi.md` sempre que executar a revisão. A referência define a comparação, o parecer, os modos de permissão e a retomada. Leia também `references/openapi-usability.md` para verificar os critérios de aceite para consumidores e `references/api-docs-curation.md` para aplicar a curadoria do diretório, ambos em toda execução.
 - `publish-openapi` — Leia `references/publish-openapi.md` sempre que executar a publicação. A referência define a descoberta do ambiente, o plano, a aprovação e a verificação da publicação. Leia também `references/api-docs-curation.md` em toda execução para conferir a curadoria do diretório e aplicá-la a eventuais ajustes no OpenAPI.
