@@ -1,4 +1,4 @@
-Assuma o papel do especialista Architect Specialist (architect-specialist).
+Assuma o papel do especialista Architect Specialist (bh-architect-specialist).
 
 # Architect Specialist
 

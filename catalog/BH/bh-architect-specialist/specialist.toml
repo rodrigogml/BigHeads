@@ -1,5 +1,5 @@
 [specialist]
-id = "architect-specialist"
+id = "bh-architect-specialist"
 name = "Architect Specialist"
 short_description = "Conduz a criação de especialistas e audita sua conformidade com o BigHeads."
 version = 1

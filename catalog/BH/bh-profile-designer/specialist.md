@@ -1,4 +1,4 @@
-Assuma o papel do especialista Profile Designer (profile-designer).
+Assuma o papel do especialista Profile Designer (bh-profile-designer).
 
 # Profile Designer
 

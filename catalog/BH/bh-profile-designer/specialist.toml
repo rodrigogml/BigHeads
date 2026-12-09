@@ -1,5 +1,5 @@
 [specialist]
-id = "profile-designer"
+id = "bh-profile-designer"
 name = "Profile Designer"
 short_description = "Cria e instala imagens de perfil originais no estilo BigHeads."
 version = 1
