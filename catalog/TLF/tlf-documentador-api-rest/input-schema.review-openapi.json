@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz do repositório consumidor. Informe um caminho absoluto ou relativo ao diretório de trabalho da execução."
+    },
+    "api_docs_directory": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:|[/\\\\])\\S(?:.*\\S)?$",
+      "default": "docs-tlf/api",
+      "description": "Subdiretório de documentação relativo a project_root. O arquivo principal é openapi.yaml."
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Recorte em linguagem natural, por método e caminho de operação, grupo de rotas ou funcionalidade. Quando omitido, abrange todos os endpoints implementados."
+    },
+    "permission_mode": {
+      "type": "string",
+      "enum": ["prior_approval", "autonomous"],
+      "default": "prior_approval",
+      "description": "Use prior_approval para apresentar o parecer e aguardar autorização antes de editar. Use autonomous somente mediante pedido explícito para aplicar correções comprováveis."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root"],
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+# Revisar documentação OpenAPI
+
+## Entradas e recursos
+
+- `project_root` é obrigatório. Deve apontar para a raiz acessível do repositório consumidor. Resolva um caminho relativo a partir do diretório de trabalho.
+- `api_docs_directory` é opcional e tem padrão `docs-tlf/api`. Deve resolver para um subdiretório dentro de `project_root`, inclusive após resolver links. Revise o `openapi.yaml` dessa pasta e os documentos que ele referencia na medida necessária ao recorte.
+- `scope` é opcional. Aceite um recorte por método e caminho, grupo de rotas ou funcionalidade. Sem recorte, compare todos os endpoints implementados com a documentação. Aplique o recorte explícito também ao procurar operações ausentes do YAML ou descritas sem correspondência na implementação.
+- `permission_mode` é opcional. `prior_approval` é o padrão. `autonomous` exige pedido explícito e autoriza aplicar correções comprováveis. Na chamada JSON, o valor explícito `autonomous` expressa esse pedido.
+- A execução exige leitura das fontes pertinentes e capacidade de analisar YAML. A aplicação de correções exige gravação no diretório selecionado. Uma ferramenta de validação estática compatível com a versão do OpenAPI é opcional.
+- `message_to_creator` e `creator_response` são campos de retomada. Omita-os na chamada inicial. Na mesma sessão, retome com a resposta do criador. Sem a sessão original, reapresente as entradas da execução e preencha os dois campos com a solicitação e a resposta correspondentes.
+
+## Procedimento
+
+1. Confira a raiz, o recorte, o modo e a disponibilidade do YAML principal. Leia as instruções aplicáveis do projeto e das subpastas relevantes. Confira a curadoria conforme `references/api-docs-curation.md`. Faça um inventário das operações documentadas e outro das operações implementadas no recorte. Compare ambos por método e caminho. Verifique parâmetros, corpos, tipos de mídia, validações, autenticação, respostas e referências relevantes.
+2. Registre divergências entre contrato e implementação, inclusive operações implementadas e ausentes. Para cada achado, identifique a operação ou o elemento documental, a localização no YAML ou sua ausência, a evidência de implementação com caminho e linha ou símbolo, o efeito e a mudança proposta. Registre o que ficou sem confirmação e por quê. Se um erro de estrutura limitar a comparação, identifique sua localização e a cobertura que ficou pendente.
+3. Em `prior_approval`, quando houver correções a propor, entregue o parecer completo e peça autorização específica antes de editar. Identifique cada proposta e os arquivos e elementos a criar, alterar ou remover. Se o `AGENTS.md` estiver ausente e a proposta incluir gravação do OpenAPI, inclua a criação do arquivo de curadoria no parecer. Indique seu caminho, o conteúdo proposto e o efeito sobre a pasta e suas subpastas. Use `needs_creator` durante a espera e coloque o parecer em Markdown seguido da solicitação em `result.message_to_creator`. Retome usando o parecer apresentado e a resposta do criador. Edite somente o que ele autorizou. Se faltar o contexto da aprovação ou se a evidência ou o efeito de uma proposta autorizada mudar de forma relevante, apresente o parecer atualizado e peça nova confirmação para a alteração afetada.
+4. Em `autonomous`, aplique as correções sustentadas por evidência no recorte. Nos dois modos, uma operação implementada e ausente do YAML segue as mesmas regras de permissão das demais divergências. Mantenha no parecer as mudanças dependentes de confirmação e as que o criador deixar pendentes.
+5. Quando houver correções a aplicar, preserve o conteúdo fora do recorte, inclusive o comportamento de componentes compartilhados. Confira se os arquivos a editar continuam correspondendo às versões lidas. Antes de gravar, analise o YAML resultante, confira a estrutura OpenAPI e as referências afetadas e use um validador estático quando disponível. Corrija problemas introduzidos pela alteração e repita a verificação. Aplique as regras de curadoria antes da primeira gravação. Confira o resultado gravado e atualize o parecer com o que foi efetivamente aplicado ou ficou pendente.
+
+## Entregável e critérios de aceite
+
+Entregue o parecer em Markdown na própria resposta. Inclua escopo, modo, fontes examinadas, achados com evidências e propostas, correções aplicadas, pendências e limites da verificação. Durante a espera, inclua o parecer completo no campo `result.message_to_creator` da resposta estruturada. Ao concluir, entregue seu conteúdo integral em `result.outputs.review_report`. Em texto livre, apresente o parecer em Markdown na conversa, inclusive quando pedir aprovação.
+
+A revisão deve comparar os dois inventários no recorte, fundamentar os achados e distinguir o que foi verificado do que ficou em aberto. Cada edição da descrição OpenAPI deve estar autorizada, limitada ao YAML ou a seus componentes no diretório selecionado e conferida após a gravação. A criação de `AGENTS.md` segue os critérios da referência de curadoria. Ao finalizar a revisão, use `completed` com um destes resultados:
+
+- **Sem ajustes** (`no_changes`) — A revisão terminou com o recorte verificado, sem divergências remanescentes, pontos relevantes em aberto ou correções aplicadas.
+- **Ajustes aplicados** (`changes_applied`) — Pelo menos uma correção foi aplicada e conferida. Todos os achados e pontos relevantes foram resolvidos.
+- **Ajustes pendentes** (`changes_pending`) — A revisão terminou com divergências ou pontos relevantes sem confirmação registrados no parecer, ainda que parte das correções tenha sido aplicada.
+
+Use `needs_creator` também quando uma decisão ou fonte do criador for indispensável à revisão. Indique o impedimento, o que precisa ser fornecido e, se já houver achados, apresente-os no parecer que acompanha a solicitação. Use `failed` se faltar um recurso indispensável, como o YAML principal, ou se a conclusão depender de uma resposta do criador e o ambiente não permitir retomada. Use `continue` quando a execução puder prosseguir em outra chamada sem intervenção do criador e indique de onde retomar.

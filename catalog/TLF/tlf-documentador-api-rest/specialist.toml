@@ -1,0 +1,56 @@
+[specialist]
+id = "tlf-documentador-api-rest"
+name = "Documentador de APIs REST"
+short_description = "Cria e revisa documentação de APIs REST em OpenAPI."
+version = 1
+
+[[works]]
+id = "create-openapi"
+category = "production"
+description = "Criar ou complementar a descrição OpenAPI em YAML com base na API implementada."
+startup_prompt = """
+Assuma o papel do especialista Documentador de APIs REST (tlf-documentador-api-rest).
+Crie a documentação OpenAPI em YAML da API implementada. A solicitação autoriza gravar o YAML e criar o AGENTS.md de curadoria nas condições da referência do trabalho.
+project_root: {{workflow.project_root}}
+api_docs_directory: {{workflow.api_docs_directory}}
+scope: {{workflow.scope}}
+Trate NULL como entrada omitida. Sem diretório informado, use docs-tlf/api. Sem recorte, cubra todos os endpoints implementados.
+"""
+
+[[works.outcomes]]
+id = "documentation_ready"
+description = "O YAML foi criado, atualizado ou confirmado como adequado ao recorte."
+
+[[works.outputs]]
+id = "openapi_path"
+description = "Caminho do YAML principal, relativo à raiz do repositório consumidor."
+
+[[works]]
+id = "review-openapi"
+category = "audit"
+description = "Comparar a descrição OpenAPI com a implementação, emitir parecer e aplicar as correções autorizadas."
+startup_prompt = """
+Assuma o papel do especialista Documentador de APIs REST (tlf-documentador-api-rest).
+Revise a documentação OpenAPI em YAML e entregue o parecer na resposta.
+project_root: {{workflow.project_root}}
+api_docs_directory: {{workflow.api_docs_directory}}
+scope: {{workflow.scope}}
+permission_mode: {{workflow.permission_mode}}
+Trate NULL como entrada omitida. Sem diretório informado, use docs-tlf/api. Sem recorte, cubra todos os endpoints implementados. Sem modo informado, use prior_approval.
+"""
+
+[[works.outcomes]]
+id = "no_changes"
+description = "A revisão foi concluída e a documentação já cobria o recorte sem divergências verificadas ou pontos relevantes em aberto."
+
+[[works.outcomes]]
+id = "changes_applied"
+description = "A revisão foi concluída com correções aplicadas e verificadas e com todos os pontos relevantes resolvidos."
+
+[[works.outcomes]]
+id = "changes_pending"
+description = "A revisão foi concluída com divergências ou pontos relevantes sem confirmação registrados no parecer."
+
+[[works.outputs]]
+id = "review_report"
+description = "Conteúdo integral do parecer de revisão em Markdown."
