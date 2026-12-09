@@ -2,7 +2,7 @@
 
 Todo especialista deve seguir a estrutura abaixo. O nome do seu diretório deve ser o ID do especialista, chamado de slug. O diretório pode ficar diretamente no catálogo (`<slug>/`) ou dentro de uma pasta que agrupa especialistas por função (`<grupo>/<slug>/`).
 
-Na raiz do diretório do especialista, devem existir três arquivos:
+Na raiz do diretório do especialista, devem existir os três arquivos comuns listados abaixo e um `input-schema.<work-id>.json` para cada trabalho.
 
 - `specialist.md` identifica o especialista, contém suas instruções-base e é o ponto de partida para carregá-las.
 - `specialist.toml` define os metadados do especialista, incluindo o slug, o nome completo, os trabalhos disponíveis e o prompt padrão de cada trabalho.
@@ -44,11 +44,11 @@ description = "Caminho do relatório produzido por este trabalho de auditoria."
 
 ## Entrada estruturada por trabalho
 
-Cada trabalho pode oferecer um arquivo opcional `input-schema.<work-id>.json` na raiz do especialista, ao lado de `specialist.toml`. O trecho `<work-id>` corresponde exatamente ao `id` de `[[works]]`. Para `review-documentation`, o arquivo é `input-schema.review-documentation.json`. Assim, quem chama o trabalho encontra o esquema pelo ID já declarado no manifesto.
+Ao publicar um especialista, inclua na raiz um arquivo `input-schema.<work-id>.json` para cada trabalho declarado em `specialist.toml`. O esquema descreve o contrato de entrada do trabalho para integração com outros sistemas. O chamador pode enviar os dados em linguagem natural, usando o `startup_prompt` como ponto de partida, ou enviar um objeto JSON conforme o esquema do trabalho. O trecho `<work-id>` corresponde exatamente ao `id` de `[[works]]`. Para `review-documentation`, o arquivo é `input-schema.review-documentation.json`. Assim, quem chama o trabalho encontra o esquema pelo ID já declarado no manifesto.
 
 O esquema usa JSON Schema Draft 2020-12 e descreve um objeto com os dados da execução. Declare os campos, tipos e restrições em `properties` e liste em `required` os campos que devem estar presentes. Quando o prompt e o esquema representarem a mesma entrada, use o mesmo nome e significado nos dois. [Especificação do JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12)
 
-Quando o trabalho já estiver identificado, o agente chamador pode usar o esquema para montar e validar o objeto e enviar apenas esse JSON como mensagem. O especialista usa as instruções do trabalho selecionado e recebe os valores de entrada do objeto. Uma integração que aceite a chamada estruturada deve validar o objeto antes de executar o trabalho e indicar os campos que precisam de correção se a entrada for inválida. A chamada em linguagem natural continua disponível pelo `startup_prompt`, inclusive para trabalhos sem esquema.
+Quando o trabalho já estiver identificado, o agente chamador pode usar o esquema para montar e validar o objeto e enviar apenas esse JSON como mensagem. O especialista usa as instruções do trabalho selecionado e recebe os valores de entrada do objeto. Uma integração que aceite a chamada estruturada deve validar o objeto antes de executar o trabalho e indicar os campos que precisam de correção se a entrada for inválida.
 
 Use `description` em cada campo para explicar seu significado a quem monta a chamada. `examples` pode mostrar valores válidos e `$comment` serve para notas de manutenção. A descrição dos campos fica no próprio esquema. [Anotações do JSON Schema](https://json-schema.org/understanding-json-schema/reference/annotations) · [Comentários do JSON Schema](https://json-schema.org/understanding-json-schema/reference/comments)
 
@@ -229,7 +229,7 @@ As referências do trabalho devem apresentar cada resultado declarado em `[[work
 
 ## 5. Entradas, recursos e esclarecimentos
 
-As referências de cada trabalho devem indicar os dados, documentos e recursos usados na execução e distinguir os obrigatórios dos opcionais. Quando houver um esquema de entrada, ele define os campos e as regras de preenchimento do JSON.
+As referências de cada trabalho devem indicar os dados, documentos e recursos usados na execução e distinguir os obrigatórios dos opcionais. O esquema de entrada do trabalho define os campos e as regras de preenchimento do JSON.
 
 Antes de executar uma etapa que dependa de uma entrada ou recurso, o especialista deve conferir se ele está disponível e é adequado ao trabalho.
 
@@ -269,7 +269,7 @@ Quando o trabalho exigir uma forma específica de registrar ou localizar as evid
 
 Um trabalho pode usar `needs_creator` quando suas instruções preveem solicitar informações ou decisões ao criador. Inclua a variante `needs_creator` em `output-schema.json` apenas quando pelo menos um trabalho do especialista prever seu uso.
 
-Cada trabalho que preveja esse estado deve fornecer um `input-schema.<work-id>.json` com dois campos de texto opcionais.
+Para cada trabalho que preveja `needs_creator`, o `input-schema.<work-id>.json` deve incluir dois campos de texto opcionais.
 
 - `message_to_creator` contém a solicitação original enviada ao criador.
 - `creator_response` contém a resposta do criador àquela solicitação.
