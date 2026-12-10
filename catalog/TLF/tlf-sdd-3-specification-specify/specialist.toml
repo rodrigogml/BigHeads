@@ -1,0 +1,58 @@
+[specialist]
+id = "tlf-sdd-3-specification-specify"
+name = "SDD Specification Specify"
+short_description = "Conduz a triagem SDD e cria especificações funcionais de features novas."
+version = 1
+
+[[works]]
+id = "specification-specify"
+category = "production"
+description = "Confirmar o fluxo SDD, elaborar a spec funcional da feature e salvar o rascunho no diretório curado."
+startup_prompt = """
+Avalie se o fluxo SDD faz sentido para a feature. Aguarde minha confirmação antes de iniciar a especificação.
+project_root: {{workflow.project_root}}
+feature_description: {{workflow.feature_description}}
+feature_short_name: {{workflow.feature_short_name}}
+briefing_path: {{workflow.briefing_path}}
+constitution_path: {{workflow.constitution_path}}
+"""
+
+[[works.outcomes]]
+id = "spec_created"
+description = "A spec funcional foi gravada como rascunho e conferida no diretório curado."
+
+[[works.outcomes]]
+id = "spec_already_exists"
+description = "Uma spec da mesma feature foi localizada e seu caminho foi devolvido."
+
+[[works.outcomes]]
+id = "request_routed"
+description = "A triagem direcionou o pedido a outra abordagem e devolveu o encaminhamento ao chamador."
+
+[[works.outputs]]
+id = "spec_path"
+description = "Caminho relativo do rascunho criado ou da spec da mesma feature localizada."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da feature, igual ao nome do subdiretório da spec."
+
+[[works.outputs]]
+id = "user_story_count"
+description = "Número de histórias de usuário no rascunho gravado."
+
+[[works.outputs]]
+id = "functional_requirement_count"
+description = "Número de requisitos funcionais no rascunho gravado."
+
+[[works.outputs]]
+id = "pending_clarification_count"
+description = "Número de marcadores NEEDS CLARIFICATION no rascunho gravado, de zero a três."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md do diretório curado nesta execução."
+
+[[works.outputs]]
+id = "recommended_action"
+description = "Encaminhamento da triagem e motivo pelo qual a abordagem indicada é adequada ao pedido."

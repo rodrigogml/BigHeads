@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Um caminho relativo parte do diretório de trabalho."
+    },
+    "feature_description": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Descrição em linguagem natural do comportamento, da necessidade ou do fluxo que motivou o pedido."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador da feature em kebab-case, com duas a quatro palavras. Se omitido, é derivado da descrição."
+    },
+    "briefing_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho de um briefing fornecido como contexto. Um caminho relativo parte de project_root. Se omitido, procure em docs-tlf/discovery/."
+    },
+    "constitution_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho de uma constituição fornecida como contexto. Um caminho relativo parte de project_root. Se omitido, consulte docs-tlf/constitution/constitution.md quando existir."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root", "feature_description"],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}

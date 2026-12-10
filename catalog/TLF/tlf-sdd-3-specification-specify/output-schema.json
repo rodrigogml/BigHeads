@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "continue"}
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "spec_created"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "spec_path": {"type": "string", "pattern": "^docs-tlf/specs/[a-z0-9]+(?:-[a-z0-9]+){1,3}/spec\\.md$"},
+                "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"},
+                "user_story_count": {"type": "integer", "minimum": 1},
+                "functional_requirement_count": {"type": "integer", "minimum": 1},
+                "pending_clarification_count": {"type": "integer", "minimum": 0, "maximum": 3},
+                "curation_file_created": {"type": "boolean"}
+              },
+              "required": ["spec_path", "feature_short_name", "user_story_count", "functional_requirement_count", "pending_clarification_count", "curation_file_created"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "spec_already_exists"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "spec_path": {"type": "string", "pattern": "^docs-tlf/specs/[a-z0-9]+(?:-[a-z0-9]+){1,3}/spec\\.md$"},
+                "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"}
+              },
+              "required": ["spec_path", "feature_short_name"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "request_routed"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "recommended_action": {"type": "string", "minLength": 1}
+              },
+              "required": ["recommended_action"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}
