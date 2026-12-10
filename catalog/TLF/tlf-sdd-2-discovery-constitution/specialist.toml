@@ -1,0 +1,40 @@
+[specialist]
+id = "tlf-sdd-2-discovery-constitution"
+name = "SDD Discovery Constitution"
+short_description = "Cria e atualiza os princípios de governança versionados do projeto."
+version = 1
+
+[[works]]
+id = "discovery-constitution"
+category = "production"
+description = "Criar ou atualizar a constituição do projeto e relatar o impacto sobre os artefatos relacionados."
+startup_prompt = """
+Crie ou atualize a constituição do projeto com princípios de governança verificáveis.
+project_root: {{workflow.project_root}}
+request: {{workflow.request}}
+briefing_path: {{workflow.briefing_path}}
+"""
+
+[[works.outcomes]]
+id = "constitution_created"
+description = "A primeira constituição do projeto foi gravada e conferida no diretório curado."
+
+[[works.outcomes]]
+id = "constitution_amended"
+description = "Uma alteração da constituição vigente foi gravada e conferida com nova versão e relatório de impacto consistente."
+
+[[works.outputs]]
+id = "constitution_path"
+description = "Caminho do Markdown da constituição, relativo à raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "constitution_version"
+description = "Versão SemVer registrada na constituição gravada."
+
+[[works.outputs]]
+id = "constitution_report"
+description = "Relatório em Markdown com versão, justificativa, princípios, impacto, pendências e mensagem de commit sugerida."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md do diretório curado nesta execução."

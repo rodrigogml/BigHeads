@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Um caminho relativo parte do diretório de trabalho."
+    },
+    "request": {
+      "type": "string",
+      "description": "Descrição do projeto, princípios, quantidade de princípios ou mudança solicitada. Omita ou deixe em branco para usar as fontes disponíveis e consultar o criador sobre lacunas relevantes."
+    },
+    "briefing_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho de um briefing fornecido como fonte de contexto. Um caminho relativo parte de project_root. Se omitido, o especialista procura briefings em docs-tlf/discovery/."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root"],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}
