@@ -1,0 +1,46 @@
+[specialist]
+id = "tlf-sdd-4-specification-clarify"
+name = "SDD Specification Clarify"
+short_description = "Resolve ambiguidades e integra as respostas aceitas à especificação existente."
+version = 1
+
+[[works]]
+id = "specification-clarify"
+category = "production"
+description = "Localizar uma spec, esclarecer suas ambiguidades relevantes e salvar cada decisão aceita na própria spec."
+startup_prompt = """
+Clarifique a especificação existente. Faça uma pergunta por vez e grave cada resposta aceita antes de avançar.
+project_root: {{workflow.project_root}}
+spec_path: {{workflow.spec_path}}
+feature_short_name: {{workflow.feature_short_name}}
+briefing_path: {{workflow.briefing_path}}
+constitution_path: {{workflow.constitution_path}}
+"""
+
+[[works.outcomes]]
+id = "spec_clarified"
+description = "Uma ou mais respostas foram aplicadas e conferidas na spec existente."
+
+[[works.outcomes]]
+id = "no_significant_ambiguities"
+description = "A análise da spec não encontrou ambiguidades relevantes que exigissem perguntas nesta sessão."
+
+[[works.outcomes]]
+id = "clarification_stopped"
+description = "A sessão terminou antes da integração de qualquer resposta à spec selecionada."
+
+[[works.outputs]]
+id = "spec_path"
+description = "Caminho relativo da especificação existente analisada na execução."
+
+[[works.outputs]]
+id = "questions_asked"
+description = "Número de perguntas novas de clarificação feitas nesta sessão, de zero a cinco."
+
+[[works.outputs]]
+id = "updated_sections"
+description = "Títulos das seções modificadas nesta sessão, sem duplicatas."
+
+[[works.outputs]]
+id = "coverage_report"
+description = "Relatório Markdown com cobertura, alterações verificadas, pendências e próximos passos."
