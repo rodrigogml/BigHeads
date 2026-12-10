@@ -40,12 +40,33 @@ Crie um `input-schema.<work-id>.json` para cada trabalho. Use JSON Schema Draft 
 
 Crie um único `output-schema.json`. Exija `result` e `summary` na raiz e use `anyOf` dentro de `result`. Modele `failed` com `reason`, `continue` com `status`, e `completed` com um `outcome` declarado e os `outputs` que a variante exigir. Quando pelo menos um trabalho previr `needs_creator`, inclua a variante com `message_to_creator`. Use objetos fechados e associe cada variável de saída ao mesmo ID do manifesto. A identificação do trabalho vem da chamada.
 
-Inclua `profile.png` como PNG quadrado de 300 × 300 pixels, com o retrato ou ícone aprovado pelo criador.
+## 6. Preparar a imagem de perfil
 
-## 6. Conferir, aprovar e criar
+Inclua no pacote proposto um `profile.png` quadrado de 300 × 300 pixels. Use `profile_source` quando fornecido e confira o formato e as dimensões com um decodificador. Resolva o caminho relativo a partir do diretório de trabalho. Em uma chamada em linguagem natural, `NULL` representa a omissão do campo.
+
+Quando `profile_source` for omitido, obtenha a imagem pelo serviço de perfil configurado no ambiente. No BigHeads, use a rota `profile` do [executor de especialistas](../../../../docs/specialist-structure.md#chamar-um-especialista-pelo-executor). Localize `scripts/call-specialist.py` na raiz do BigHeads, a partir da raiz informada pelo ambiente ou da cópia do catálogo que contém este especialista. Use o Python de `scripts/.venv/Scripts/python.exe` no Windows ou `scripts/.venv/bin/python` em Unix quando o ambiente virtual local estiver presente. Em outra instalação, use o Python com as dependências do executor instaladas.
+
+1. Crie uma pasta temporária exclusiva e gravável pelo executor, fora do destino do pacote. Ao executar na raiz do BigHeads, use o prefixo `.bigheads-profile-` para que a pasta fique fora do versionamento. Execute a partir de um diretório de trabalho que permita ao Codex gravar nessa área.
+2. Use a ferramenta MCP `call_specialist` do servidor `bigheads_specialists` quando disponível. Passe o objeto abaixo em `request`. Se a ferramenta estiver indisponível, confira com `codex login status` se o CLI está autenticado no mesmo ambiente que executará o script. Com o CLI autenticado, envie o mesmo JSON ao script por arquivo ou pela entrada padrão. Use o caminho absoluto da pasta preparada e descreva em `theme` a especialidade definida para o pacote.
+
+   ```json
+   {
+     "route": "profile",
+     "inputs": {
+       "destination_directory": "C:/projeto/.bigheads-profile-execucao",
+       "theme": "Especialista em documentação de arquitetura",
+       "overwrite": false
+     }
+   }
+   ```
+
+3. Na resposta `completed` com `outcome: profile_created`, use `result.outputs.profile_path`. Confira que o caminho absoluto corresponde ao `profile.png` na pasta preparada e confirme formato e dimensões com um decodificador.
+4. Em caso de erro do executor ou retorno `failed`, corrija o que estiver ao seu alcance e informe o motivo se a geração continuar inviável. Trate uma pausa do provedor como trabalho pendente e preserve sua etapa de retomada quando disponível. Use `failed` quando não houver como retomar ou obter a imagem pelos recursos do ambiente. A omissão de `profile_source` aciona a geração automaticamente.
+
+## 7. Conferir, aprovar e criar
 
 Audite a proposta usando `references/audit-specialist.md`. Confira os arquivos, valide os esquemas segundo o Draft 2020-12 e execute casos válidos e inválidos. Teste também os esquemas que serão entregues no consumidor previsto, com dados fictícios e uma chamada mínima sem efeitos. Quando a saída for consumida pelo Codex CLI, passe o esquema completo a `codex exec --output-schema <arquivo>` e confira o JSON retornado. Registre o consumidor, a versão ou configuração relevante e o resultado. Se o consumidor estiver indisponível, informe a limitação e registre a compatibilidade como não verificada. Corrija as divergências encontradas e repita as verificações afetadas.
 
-Apresente ao criador os caminhos, o conteúdo exato dos arquivos e a imagem de perfil. Identifique as decisões ainda em aberto e aguarde a aprovação antes de gravar.
+Apresente ao criador os caminhos, o conteúdo exato dos arquivos e a imagem de perfil. Identifique as decisões ainda em aberto e aguarde a aprovação antes de gravar o pacote no destino. Preserve a imagem proposta durante a pausa e registre seu caminho e hash junto à proposta para poder conferi-la na retomada.
 
-Após a aprovação, crie o pacote no destino e compare os arquivos gravados com a proposta. Repita as verificações afetadas por qualquer ajuste. Use **Especialista criado** (`specialist_created`) quando o pacote aprovado estiver gravado e conferido. Informe o diretório em `outputs.specialist_path`.
+Após a aprovação, confira a imagem proposta e instale os mesmos bytes como `profile.png` no pacote. Se precisar obter outra imagem, apresente a nova proposta para aprovação. Compare o pacote gravado com a proposta e repita as verificações afetadas por qualquer ajuste. Ao concluir, remova apenas os temporários criados por esta execução. Use **Especialista criado** (`specialist_created`) quando o pacote aprovado estiver gravado e conferido. Informe o diretório em `outputs.specialist_path`.

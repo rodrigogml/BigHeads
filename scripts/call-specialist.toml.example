@@ -1,0 +1,16 @@
+# Arquivo de exemplo versionado. Não inclua informações pessoais, credenciais
+# nem caminhos específicos da sua máquina neste modelo.
+# Em produção e em cada instalação local, copie este arquivo para
+# call-specialist.toml, no mesmo diretório, e ajuste a cópia ignorada pelo Git.
+
+[codex]
+# Caminho absoluto para o executável ou nome disponível no PATH.
+executable = "codex"
+# Quando omitidos, modelo e esforço seguem a configuração do Codex.
+# model = "..."
+# model_reasoning_effort = "medium"
+sandbox = "workspace-write"
+
+[routes.profile]
+specialist_id = "bh-profile-designer"
+work_id = "create-profile"

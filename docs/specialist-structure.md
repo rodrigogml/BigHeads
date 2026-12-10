@@ -85,6 +85,54 @@ Com o trabalho `review-documentation` já selecionado, a mensagem pode conter ap
 }
 ```
 
+## Chamar um especialista pelo executor
+
+O BigHeads fornece o [executor de especialistas](../scripts/call-specialist.py) para chamadas em JSON pelo Codex CLI. Prepare a instalação com Python 3.11 ou posterior, as dependências de `scripts/requirements.txt` e um Codex CLI autenticado.
+
+A partir da raiz do BigHeads, instale as dependências em um ambiente virtual local e faça uma cópia da configuração. Exemplo em PowerShell para a primeira instalação.
+
+```powershell
+python -m venv scripts/.venv
+& ./scripts/.venv/Scripts/python.exe -m pip install -r scripts/requirements.txt
+Copy-Item scripts/call-specialist.toml.example scripts/call-specialist.toml
+```
+
+Ajuste `scripts/call-specialist.toml` na própria instalação. O Git ignora a cópia local e versiona o [modelo de configuração](../scripts/call-specialist.toml.example). `codex.executable` aceita um executável no `PATH` ou um caminho absoluto. No Windows, use o binário `codex.exe`. Se omitidos, `model` e `model_reasoning_effort` seguem a configuração do Codex. O sandbox padrão do executor é `workspace-write`. Para trabalhos somente de leitura, a instalação pode usar `read-only`.
+
+Salve a chamada em um arquivo JSON UTF-8 e execute `& ./scripts/.venv/Scripts/python.exe scripts/call-specialist.py chamada.json` no PowerShell ou `scripts/.venv/bin/python scripts/call-specialist.py chamada.json` em Unix. Também é possível usar outro Python que tenha as dependências instaladas. Para enviar o JSON por entrada padrão, use `-` no lugar do arquivo. Ao chamar de outro projeto, use os caminhos absolutos do Python selecionado e do script. O catálogo é localizado junto ao script e os caminhos relativos dos insumos partem do diretório de trabalho do chamador.
+
+```json
+{
+  "specialist_id": "bh-profile-designer",
+  "work_id": "create-profile",
+  "inputs": {
+    "destination_directory": "C:/projeto/temporario",
+    "theme": "Especialista em documentação de arquitetura",
+    "overwrite": false
+  }
+}
+```
+
+Informe os IDs exatos do manifesto. O protocolo aceita letras minúsculas, números, hífens e sublinhados nos IDs, começando com letra ou número. Para deixar a seleção do especialista a cargo da instalação, envie `route` e `inputs`. A tabela `[routes.<nome>]` do TOML associa a rota a `specialist_id` e `work_id`. O modelo inclui a rota `profile` usada pelo Architect ao preparar uma proposta sem imagem fornecida. A geração depende de acesso às ferramentas de imagem e a uma pasta de destino existente e gravável.
+
+O executor valida os campos de `inputs` pelo esquema do trabalho antes de iniciar o Codex. Com uma resposta válida, escreve o JSON final em UTF-8 em `stdout` e retorna código `0`. Leia `result.status` para decidir como continuar, inclusive quando o especialista responder `failed`. Erros do executor, como entrada inválida, falha do CLI ou resposta incompatível com o esquema, retornam código diferente de zero com diagnóstico em `stderr`.
+
+Cada chamada pelo executor inicia uma sessão. Se precisar retomar em uma nova sessão, reapresente as entradas e, quando previsto no contrato do trabalho, forneça `message_to_creator` e `creator_response`.
+
+### Chamadas dentro de uma sessão do Codex
+
+O executor registra a ferramenta MCP `call_specialist` nas sessões que ele inicia. A ferramenta aceita o mesmo objeto JSON no argumento `request` e executa a chamada no ambiente local autenticado do Codex. Use-a para chamar outro especialista quando a ferramenta de shell roda em um sandbox com sessão de login isolada. A autorização do executor cobre o acionamento da ferramenta local. As aprovações exigidas por cada trabalho continuam a ser tratadas pelo especialista.
+
+Para sessões abertas diretamente pelo Codex, configure um servidor MCP por `stdio` no ambiente local. Use o Python da instalação e o caminho absoluto do script, seguidos de `--mcp`. O exemplo usa caminhos fictícios de Windows. Em Unix, a cópia local do Python fica em `scripts/.venv/bin/python`. [Configuração de MCP no Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+```toml
+[mcp_servers.bigheads_specialists]
+command = "C:/projeto/bigheads/scripts/.venv/Scripts/python.exe"
+args = ["C:/projeto/bigheads/scripts/call-specialist.py", "--mcp"]
+tool_timeout_sec = 900
+tools.call_specialist.approval_mode = "approve"
+```
+
 ## Saída estruturada do especialista
 
 Cada especialista deve fornecer um único `output-schema.json` na raiz do seu diretório. O arquivo reúne as variantes de resposta de todos os trabalhos declarados em `specialist.toml`, com as propriedades e os objetos específicos de cada variante.

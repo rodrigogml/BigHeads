@@ -10,6 +10,7 @@ category = "production"
 description = "Conduzir a descoberta e a especificação, validar a proposta e criar o pacote aprovado."
 startup_prompt = """
 Conduza a descoberta e a especificação do especialista. Apresente o pacote completo para aprovação antes de gravar.
+Quando profile_source for omitido ou aparecer como NULL, obtenha a imagem pelo serviço de perfil configurado no ambiente.
 idea: {{workflow.idea}}
 target_directory: {{workflow.target_directory}}
 profile_source: {{workflow.profile_source}}
