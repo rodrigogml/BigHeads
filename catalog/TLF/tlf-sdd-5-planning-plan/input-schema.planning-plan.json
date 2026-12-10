@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Um caminho relativo parte do diretório de trabalho."
+    },
+    "spec_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho absoluto ou relativo a project_root do spec.md existente em docs-tlf/specs/<feature-short-name>/."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador da feature em kebab-case, com duas a quatro palavras. Quando informado com spec_path, ambos devem identificar a mesma spec."
+    },
+    "briefing_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho absoluto ou relativo a project_root de um briefing de contexto. Se omitido, consulte docs-tlf/discovery/ quando pertinente."
+    },
+    "constitution_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho absoluto ou relativo a project_root da constituição aplicável. Se omitido, use docs-tlf/constitution/constitution.md quando existir."
+    },
+    "request": {
+      "type": "string",
+      "description": "Recorte do planejamento ou da revisão em linguagem natural. Se omitido ou em branco, planeje a feature descrita na spec."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root"],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}

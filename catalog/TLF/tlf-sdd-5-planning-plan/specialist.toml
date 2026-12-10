@@ -1,0 +1,47 @@
+[specialist]
+id = "tlf-sdd-5-planning-plan"
+name = "SDD Planning Plan"
+short_description = "Transforma uma especificação funcional em plano técnico e artefatos de design."
+version = 1
+
+[[works]]
+id = "planning-plan"
+category = "production"
+description = "Planejar a implementação da feature, validar a constituição e entregar os artefatos técnicos aplicáveis."
+startup_prompt = """
+Planeje a implementação da feature a partir da spec existente. Verifique a constituição antes da pesquisa e após o design.
+project_root: {{workflow.project_root}}
+spec_path: {{workflow.spec_path}}
+feature_short_name: {{workflow.feature_short_name}}
+briefing_path: {{workflow.briefing_path}}
+constitution_path: {{workflow.constitution_path}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "plan_ready"
+description = "O plano técnico e os artefatos aplicáveis foram conferidos no diretório curado para o escopo solicitado."
+
+[[works.outputs]]
+id = "plan_path"
+description = "Caminho relativo do plano técnico da feature, a partir da raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da feature, compartilhado pela spec e pelo diretório do plano."
+
+[[works.outputs]]
+id = "artifacts"
+description = "Lista dos artefatos de planejamento aplicáveis, com caminho relativo e estado de cada arquivo: created, updated ou unchanged."
+
+[[works.outputs]]
+id = "constitution_status"
+description = "Resultado final do Constitution Check: PASS quando os princípios obrigatórios foram atendidos ou N/A quando a constituição estiver ausente."
+
+[[works.outputs]]
+id = "interface_design_applicability"
+description = "REQUIRED quando a feature exigir detalhamento de interface humana ou N/A quando a etapa não se aplicar."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md do diretório curado nesta execução."
