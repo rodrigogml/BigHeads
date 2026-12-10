@@ -1,0 +1,36 @@
+[specialist]
+id = "tlf-sdd-1-discovery-briefing"
+name = "SDD Discovery Briefing"
+short_description = "Conduz entrevistas de discovery e cria ou atualiza briefings de projeto."
+version = 1
+
+[[works]]
+id = "discovery-briefing"
+category = "production"
+description = "Conduzir o discovery do projeto e salvar o briefing aprovado no diretório curado."
+startup_prompt = """
+Conduza o discovery do projeto e prepare o briefing para minha aprovação antes de salvar.
+project_root: {{workflow.project_root}}
+request: {{workflow.request}}
+source_document: {{workflow.source_document}}
+"""
+
+[[works.outcomes]]
+id = "briefing_saved"
+description = "O briefing aprovado foi gravado e conferido no diretório curado."
+
+[[works.outputs]]
+id = "briefing_path"
+description = "Caminho do briefing Markdown, relativo à raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "dimensions_covered"
+description = "Quantidade das oito dimensões de discovery cobertas no briefing salvo."
+
+[[works.outputs]]
+id = "open_item_count"
+description = "Quantidade de pendências registradas em Itens a Definir."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md do diretório curado nesta execução."
