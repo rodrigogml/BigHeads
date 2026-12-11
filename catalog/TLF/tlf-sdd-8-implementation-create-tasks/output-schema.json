@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "continue"}
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "backlog_ready"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "backlog_path": {"type": "string", "pattern": "^docs-tlf/tasks/(?:(?:\\.{0,2}[^./\\\\\\r\\n]|\\.{3})[^/\\\\\\r\\n]*/)*[^/\\\\\\r\\n]+\\.md$"},
+                "origin": {"type": "string", "enum": ["spec", "standalone", "reference_document"]},
+                "write_action": {"type": "string", "enum": ["created", "updated", "unchanged"]},
+                "phase_count": {"type": "integer", "minimum": 1},
+                "task_count": {"type": "integer", "minimum": 1},
+                "subtask_count": {"type": "integer", "minimum": 1},
+                "checklist_gaps_consumed": {"type": "integer", "minimum": 0},
+                "applicable_interaction_count": {"type": "integer", "minimum": 0},
+                "covered_interaction_count": {"type": "integer", "minimum": 0},
+                "validation_method": {"type": "string", "enum": ["powershell", "shell", "manual"]},
+                "curation_file_created": {"type": "boolean"}
+              },
+              "required": ["backlog_path", "origin", "write_action", "phase_count", "task_count", "subtask_count", "checklist_gaps_consumed", "applicable_interaction_count", "covered_interaction_count", "validation_method", "curation_file_created"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}

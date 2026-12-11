@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Um caminho relativo parte do diretório de trabalho."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador opcional da feature em kebab-case com duas a quatro palavras. Se spec_path também estiver presente, deve identificar a mesma spec."
+    },
+    "spec_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho absoluto ou relativo a project_root de um spec.md existente em docs-tlf/specs/<feature-short-name>/."
+    },
+    "source_document": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho absoluto ou relativo a project_root de um documento de referência para o escopo. Pode complementar uma spec ou ser a origem principal."
+    },
+    "scope_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])",
+      "description": "Identificador opcional do escopo independente em kebab-case, derivado das fontes quando não fornecido."
+    },
+    "request": {
+      "type": "string",
+      "description": "Escopo textual, lista de funcionalidades, recorte de uma feature ou pedido de revisão do backlog."
+    },
+    "output_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Destino Markdown alternativo explícito, absoluto ou relativo a project_root. Deve resolver dentro de docs-tlf/tasks/ e respeitar a curadoria."
+    },
+    "config_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho opcional de uma configuração de tarefas, absoluto ou relativo a project_root. Quando omitido, use config.json do especialista."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original enviada ao criador. Forneça na retomada sem acesso à sessão original."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original. Forneça na retomada sem acesso à sessão original."
+    }
+  },
+  "required": ["project_root"],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}

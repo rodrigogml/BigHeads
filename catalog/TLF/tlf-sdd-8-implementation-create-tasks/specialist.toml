@@ -1,0 +1,69 @@
+[specialist]
+id = "tlf-sdd-8-implementation-create-tasks"
+name = "SDD Implementation Create Tasks"
+short_description = "Decompõe o escopo em backlog técnico com dependências e rastreabilidade."
+version = 1
+
+[[works]]
+id = "implementation-create-tasks"
+category = "production"
+description = "Criar ou ampliar um backlog rastreável a partir de uma spec, de um documento ou de um escopo textual."
+startup_prompt = """
+Organize o escopo em fases, tarefas e subtarefas verificáveis. Preserve as marcações e os IDs de um backlog existente.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+source_document: {{workflow.source_document}}
+scope_short_name: {{workflow.scope_short_name}}
+request: {{workflow.request}}
+output_path: {{workflow.output_path}}
+config_path: {{workflow.config_path}}
+"""
+
+[[works.outcomes]]
+id = "backlog_ready"
+description = "O backlog está estruturado e conferido no diretório curado, com cobertura dos insumos aplicáveis."
+
+[[works.outputs]]
+id = "backlog_path"
+description = "Caminho do Markdown do backlog, relativo à raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "origin"
+description = "Origem principal do backlog: spec, standalone ou reference_document."
+
+[[works.outputs]]
+id = "write_action"
+description = "Estado do arquivo após a execução: created, updated ou unchanged."
+
+[[works.outputs]]
+id = "phase_count"
+description = "Quantidade de fases no backlog conferido."
+
+[[works.outputs]]
+id = "task_count"
+description = "Quantidade de tarefas no backlog conferido."
+
+[[works.outputs]]
+id = "subtask_count"
+description = "Quantidade de subtarefas no backlog conferido."
+
+[[works.outputs]]
+id = "checklist_gaps_consumed"
+description = "Quantidade de pendências abertas de checklist vinculadas a tarefas, por arquivo e CHK distintos."
+
+[[works.outputs]]
+id = "applicable_interaction_count"
+description = "Quantidade de interações aplicáveis no contrato de interface para o escopo do backlog."
+
+[[works.outputs]]
+id = "covered_interaction_count"
+description = "Quantidade dessas interações vinculadas a tarefas de implementação e validação."
+
+[[works.outputs]]
+id = "validation_method"
+description = "Método da validação estrutural do backlog: powershell, shell ou manual."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se esta execução criou o AGENTS.md da pasta de tarefas."
