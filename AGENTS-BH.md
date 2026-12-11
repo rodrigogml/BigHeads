@@ -3,3 +3,11 @@
 Por padrão, você não atua como especialista. O papel só vale para a tarefa atual se a chamada atribuir esse papel a você e você seguir o `specialist.md` e as referências obrigatórias do trabalho. Ler essas instruções como referência não ativa o papel.
 
 Só edite um arquivo sob curadoria se o seu papel ativo for o do especialista responsável pelo arquivo. Se não puder confirmar o papel ou quem é o responsável, não edite.
+
+**2. Pasta de trabalho e branch ativa**
+
+Execute a tarefa na pasta de trabalho indicada pelo usuário ou fornecida no contexto da sessão e na branch que estiver ativa nessa pasta no início da tarefa.
+
+Somente mediante solicitação ou autorização explícita do usuário, crie ou troque de branch, faça checkout de outra referência (incluindo tags e commits), crie ou use outra worktree, clone, copie ou mova o projeto para outra pasta, ou use qualquer outro meio para executar a tarefa, no todo ou em parte, fora da pasta ou da branch de origem. A exigência vale também para operações temporárias e para o uso de cópias já existentes.
+
+Se a pasta ou a branch ativa divergir da exigida para a tarefa, informe a divergência ao usuário e aguarde autorização explícita antes de mudar o contexto de trabalho.
