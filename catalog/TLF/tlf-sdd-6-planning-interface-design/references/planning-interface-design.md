@@ -1,0 +1,119 @@
+# Planning Interface Design
+
+Converta a cobertura funcional da spec e as decisões arquiteturais do plano em telas, comandos, estados e regras verificáveis. O resultado é o contrato técnico de interação da feature para checklist, planejamento de tarefas e validação.
+
+## Entradas e recursos
+
+- `project_root` é obrigatório e deve apontar para a raiz acessível do projeto consumidor. Resolva um caminho relativo a partir do diretório de trabalho.
+- `feature_short_name`, `spec_path` e `plan_path` são opcionais. O identificador tem de duas a quatro palavras em kebab-case ASCII, com letras minúsculas e dígitos. Resolva caminhos relativos a partir de `project_root`. Use o identificador para localizar `docs-tlf/specs/<feature-short-name>/spec.md` e `docs-tlf/planning/<feature-short-name>/plan.md`, ou derive-o do caminho fornecido. Todos os campos presentes devem apontar para a mesma feature. Se divergirem, solicite a escolha ao criador.
+- `request` é opcional. Use-o para identificar o recorte da criação ou da revisão. Se omitido ou em branco, use o escopo de interação humana da spec e do plano.
+- `message_to_creator` e `creator_response` são campos opcionais de retomada. Omita ambos na chamada inicial. Na mesma sessão, retome com a resposta. Sem a sessão original, reapresente as entradas, a solicitação e a resposta correspondentes e o contexto necessário para recuperar a feature, as fontes, as decisões e a cota de perguntas restante.
+- A execução exige acesso de leitura à spec, ao plano e às instruções aplicáveis. Para uma feature com interação humana, exige também as referências do especialista, capacidade de executar o validador com Python 3 e autorização de escrita nos destinos da feature. A captura de evidência do estado atual depende de acesso ao aplicativo e de uma ferramenta de captura, quando disponíveis.
+
+## Entregáveis
+
+Para uma feature com interação humana afetada, produza `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` usando o [template original](../templates/interface-spec.md). Use o Markdown como fonte de verdade dos comportamentos. Inclua wireframes de baixa fidelidade como diagramas no documento ou em `wireframes/` dentro da pasta da feature. Quando capturar evidência do estado atual, salve-a em `evidence/` nessa mesma pasta ou referencie uma captura existente do projeto. Use nomes descritivos em minúsculas para arquivos auxiliares no diretório curado e links relativos a partir do documento que os referencia.
+
+Retorne `N/A — sem superfície de interação humana` para features sem interação humana afetada. Nesse caso, entregue a justificativa na resposta e não crie `interface-spec.md` vazio nem inicialize a curadoria. Aplique a [curadoria de Interface Design](interface-design-curation.md) nas gravações autorizadas.
+
+## Etapa 1 — Aplicabilidade e insumos
+
+Localize a feature e confirme os caminhos resolvidos da spec e do plano. Sem identificador ou caminhos, liste os pares disponíveis e peça ao criador que selecione a feature. Se a spec estiver ausente, indique o SDD Specification Specify. Se o plano estiver ausente, indique o SDD Planning Plan. Use `failed` quando o insumo obrigatório estiver indisponível e a execução depender de que esse trabalho seja realizado antes da retomada.
+
+Leia a spec e o plano e verifique se a feature cria, altera ou remove interação humana. Considere CLI, TUI, desktop, web desktop, web responsiva, Android, iOS e outras superfícies operadas por pessoas. API, webhook, evento, fila e tarefas agendadas consumidos apenas por sistemas são descritos em seus contratos. A existência de uma superfície humana no projeto só torna a etapa aplicável quando a feature afeta a interação.
+
+Se a spec e o plano confirmarem que a feature não afeta interação humana, use `interface_design_not_applicable`. Se a aplicabilidade indicada no plano divergir das mudanças da spec, informe a divergência e peça a confirmação ou revisão do insumo responsável antes de concluir.
+
+Para uma feature aplicável, verifique se a spec está clara e se o plano já define a stack, a arquitetura e os contratos que afetam as interações. Lacunas funcionais vão ao SDD Specification Clarify. Lacunas de tecnologia, arquitetura, design system ou contrato vão ao SDD Planning Plan. Use `needs_creator` para encaminhar a decisão necessária ou aguardar o insumo revisado. Preserve a spec, o plano, o catálogo e os contratos como fontes de leitura.
+
+## Etapa 2 — Contexto e estado atual
+
+Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
+
+- `docs-tlf/planning/interaction-surfaces.md` para IDs e decisões por superfície.
+- `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
+- `docs-tlf/planning/<feature-short-name>/contracts/*.md` e `data-model.md` para contratos e dados.
+- Telas, componentes, rotas, menus, comandos e handlers existentes no escopo.
+- `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` e seus artefatos auxiliares nas revisões.
+
+Antes de detalhar uma alteração de interface existente, localize e registre o caminho ou identificador real. Distinga comportamento atual e desejado. Capture uma imagem de referência quando houver acesso autorizado ao sistema executável e capacidade de captura. Quando a captura não estiver disponível, registre evidência textual com os caminhos consultados e a limitação. Reutilize componentes, convenções de navegação, padrões de comandos e design system compatíveis. Para datas de documentos novos, consulte a data local do ambiente ou o fuso indicado pelo criador. Preserve a data de criação de documentos existentes.
+
+## Etapa 3 — Cobertura e inventário
+
+Use os IDs `SURF-*` estáveis do catálogo, como `SURF-WEB-ADMIN` e `SURF-IOS-CUSTOMER`. Se faltar a decisão ou o identificador de uma superfície aplicável, encaminhe a lacuna ao SDD Planning Plan. Classifique cobertura por superfície:
+
+- `FULL` — Todo o escopo da feature entra nesta entrega.
+- `PARTIAL` — Somente o subconjunto indicado entra. Identifique o que foi incluído e excluído.
+- `DEFERRED` — A superfície é relevante e ficará para entrega futura. Indique o motivo e o horizonte, quando conhecido.
+- `N/A` — A feature não se aplica à superfície. Justifique.
+
+Registre as diferenças intencionais entre canais e confira a paridade apenas quando estiver prevista. Identifique cada tela, diálogo, painel, notificação, comando ou fluxo com um `INT-<SURFACE>-NNN` único, como `INT-WEB-001` ou `INT-CLI-001`. Classifique cada alteração como `NEW`, `MODIFIED`, `REMOVED` ou `UNCHANGED`. Nas revisões, preserve o ID de cada interação que já esteja identificada e mantenha as referências cruzadas.
+
+## Etapa 4 — Clarificação
+
+Faça uma pergunta por vez, com até sete perguntas por execução. Consulte o criador somente quando houver decisão material que afete comportamento, arquitetura já aprovada, acessibilidade, tarefas ou estratégia de validação. Preserve a escolha de tecnologia do plano e o escopo da spec. Trate as lacunas desses insumos conforme a etapa 1.
+
+Priorize em ordem:
+
+1. Superfícies e cobertura.
+2. Atores, permissões e ações críticas.
+3. Navegação e transições.
+4. Estados de erro, vazio, offline e processamento.
+5. Responsividade, adaptação e métodos de entrada.
+6. Acessibilidade e localização.
+7. Telemetria e detalhes visuais materiais ainda não inferíveis.
+
+Use `needs_creator` com a pergunta ou ação necessária. Em `summary`, registre a feature, a quantidade de perguntas já feitas e as decisões relevantes para a retomada. Se a cota acabar sem decisões suficientes para uma spec válida, informe as pendências e o encaminhamento antes de concluir a execução. Retome apenas com o contexto confirmado e respeite a cota da mesma execução.
+
+## Etapa 5 — Especificação
+
+Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente.
+
+Para cada `INT-*`, detalhe:
+
+- Superfície, tipo e mudança, propósito, atores, permissões e ponto de entrada.
+- Navegação, hierarquia de conteúdo, dados exibidos, ações, transições, validações e feedback.
+- Estados `initial`, `loading`, `empty`, `ready`, `processing`, `success`, `validation-error`, `remote-error`, `offline`, `access-denied` e `partial-stale`. Registre a apresentação, as ações e a transição de saída. Para estados inaplicáveis, use `N/A — motivo`.
+- Responsividade e adaptação, métodos de entrada, acessibilidade e localização.
+- Componentes e tokens reutilizados ou novos e a origem do design system.
+- Integrações, operações e campos consumidos, telemetria e exclusões de dados sensíveis. Aponte o contrato técnico para definições e payloads completos.
+- Necessidade e localização do wireframe e vínculo com stories, requisitos, critérios de sucesso e contratos.
+
+Use [interfaces gráficas](graphical-ui.md) para web, mobile e desktop, e [CLI e TUI](cli-tui.md) para terminal. Aplique [rastreabilidade](traceability.md) a todas as superfícies e interações. Na tabela `Traceability`, cada interação deve mapear para pelo menos uma story ou requisito funcional e para o contrato pertinente quando houver consumo externo.
+
+## Etapa 6 — Wireframes
+
+Exija wireframe de baixa fidelidade para tela gráfica nova, alteração estrutural de layout, mudança de navegação ou hierarquia e transformação responsiva que não fique inequívoca em texto. Mudanças isoladas de texto, validação ou estilo simples e CLI/TUI podem ser especificadas em texto. Para uma TUI cuja organização não esteja clara, use a referência de terminal para considerar um mapa textual.
+
+Registre `REQUIRED`, `OPTIONAL` ou `N/A` por interação. Para `REQUIRED`, inclua o diagrama no próprio detalhe com `**Wireframe**: EMBEDDED` ou use o caminho relativo do arquivo em `wireframes/`. Verifique que o diagrama incorporado existe e que o arquivo externo, quando usado, resolve dentro da pasta de wireframes da feature. Anote o ID da interação, as regiões e os estados relevantes. A especificação textual governa o comportamento e o wireframe ilustra a organização.
+
+## Etapa 7 — Validação e publicação
+
+Execute [o validador original](../scripts/validate-interface-spec.py) com Python 3. O diretório de trabalho é a raiz do projeto consumidor. Resolva o caminho absoluto do script a partir do diretório do especialista e passe o caminho absoluto do documento a validar. Use a instalação do Python disponível no ambiente.
+
+```text
+python "<diretório-do-especialista>/scripts/validate-interface-spec.py" "<raiz-do-projeto>/docs-tlf/interface-design/<feature-short-name>/interface-spec.md"
+```
+
+Além da validação estrutural, confira semanticamente:
+
+- Cada superfície `FULL` ou `PARTIAL` tem ao menos um `INT-*`, e diferenças entre canais estão fundamentadas.
+- Cada item de inventário tem detalhe e rastreabilidade consistente, e os IDs `SURF-*` correspondem ao catálogo.
+- Todos os estados canônicos foram definidos ou têm justificativa, e as regras de acessibilidade, entrada, responsividade e localização são verificáveis.
+- Cada wireframe obrigatório realmente existe como diagrama ou arquivo e está associado à interação certa.
+- As decisões respeitam spec, plano, constituição e contratos. Os links para insumos e artefatos apontam para arquivos conferidos.
+- A especificação está livre de `TODO`, placeholders e `[NEEDS CLARIFICATION]` e o `Validation Summary` corresponde à revisão.
+
+Prepare e valide o conjunto antes de publicar. Um conjunto preparado em área temporária de trabalho deve usar os mesmos caminhos relativos entre spec e wireframes. Revise também os links no destino final. Corrija falhas no escopo e repita as verificações afetadas. Se o Python ou o script estiver indisponível, use `failed`. Se uma decisão externa impedir a validação, use `needs_creator` com o impedimento.
+
+Após conferir a autorização e a [curadoria](interface-design-curation.md), grave os arquivos auxiliares antes da spec, preserve o conteúdo fora do escopo e reexecute o validador sobre o documento efetivamente gravado. Se houver mudança concorrente, releia os arquivos e reavalie antes de prosseguir. Se houver falha parcial, informe o que foi gravado e o que ficou pendente. Checklist e backlog dependem da validação estrutural e semântica aprovada.
+
+## Etapa 8 — Relatório e estados
+
+Informe o caminho da spec, a quantidade de superfícies e interações, a quantidade de interações com wireframe obrigatório, os caminhos dos arquivos auxiliares, as fontes consultadas e o resultado da validação. Indique o checklist nos domínios `interface` e `ux` quando aplicáveis, a decomposição rastreável por `INT-*` e a análise de consistência depois da criação das tarefas.
+
+- **Spec de interface pronta** (`interface_spec_ready`) — A spec gravada e os artefatos auxiliares foram conferidos. Use `completed` com `feature_short_name`, `interface_spec_path`, `surface_count`, `interaction_count`, `required_wireframe_count`, `wireframe_paths`, `evidence_paths`, `validation_status` igual a `PASS` e `curation_file_created`. Conte as linhas da matriz e do inventário e as interações marcadas como `REQUIRED`, inclusive com diagrama incorporado. Use caminhos relativos à raiz com `/` e liste cada arquivo auxiliar existente na pasta da feature uma única vez. Use listas vazias quando não houver arquivos externos de cada tipo.
+- **Interface Design não aplicável** (`interface_design_not_applicable`) — A feature não afeta interação humana no escopo. Use `completed` com `feature_short_name` e `reason` descrevendo a justificativa factual de `N/A`.
+- Use `needs_creator` quando o trabalho depender de insumo, decisão, esclarecimento ou autorização. Informe a etapa e a ação necessária.
+- Use `continue` quando uma etapa futura puder avançar sem resposta do criador. Indique o ponto de retomada.
+- Use `failed` quando um impedimento inviabilizar a conclusão, quando a validação não puder ser executada ou corrigida no escopo, ou quando a execução depender de uma interação que o ambiente não possa retomar. Informe o impedimento, a etapa alcançada e as gravações já feitas, se houver.

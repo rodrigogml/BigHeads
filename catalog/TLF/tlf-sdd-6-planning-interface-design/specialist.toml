@@ -1,0 +1,66 @@
+[specialist]
+id = "tlf-sdd-6-planning-interface-design"
+name = "SDD Planning Interface Design"
+short_description = "Detalha as interações humanas de uma feature e valida o contrato de interface."
+version = 1
+
+[[works]]
+id = "planning-interface-design"
+category = "production"
+description = "Verificar a aplicabilidade, especificar as interações humanas e validar os artefatos de Interface Design."
+startup_prompt = """
+Detalhe as interações humanas da feature a partir da spec e do plano técnico existentes.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+plan_path: {{workflow.plan_path}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "interface_spec_ready"
+description = "A especificação de interface e os artefatos auxiliares foram conferidos no diretório curado, com validação estrutural e semântica aprovada."
+
+[[works.outcomes]]
+id = "interface_design_not_applicable"
+description = "A spec e o plano confirmam que a feature não cria, altera ou remove uma interação humana no escopo solicitado."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da feature, compartilhado pela spec, pelo plano e pelos artefatos de Interface Design."
+
+[[works.outputs]]
+id = "interface_spec_path"
+description = "Caminho da especificação de interface, relativo à raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "surface_count"
+description = "Número de superfícies documentadas na matriz de cobertura."
+
+[[works.outputs]]
+id = "interaction_count"
+description = "Número de interações documentadas no inventário."
+
+[[works.outputs]]
+id = "required_wireframe_count"
+description = "Número de interações que exigem wireframe, incluindo diagramas incorporados."
+
+[[works.outputs]]
+id = "wireframe_paths"
+description = "Caminhos relativos dos arquivos de wireframe externos referenciados e conferidos."
+
+[[works.outputs]]
+id = "evidence_paths"
+description = "Caminhos relativos das capturas de referência armazenadas e conferidas na pasta de evidências da feature."
+
+[[works.outputs]]
+id = "validation_status"
+description = "PASS quando a validação estrutural e a revisão semântica forem aprovadas."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md de Interface Design nesta execução."
+
+[[works.outputs]]
+id = "reason"
+description = "Justificativa de N/A com base na spec, no plano e no escopo da feature."

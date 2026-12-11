@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "continue"}
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "interface_spec_ready"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"},
+                "interface_spec_path": {"type": "string", "pattern": "^docs-tlf/interface-design/[a-z0-9]+(?:-[a-z0-9]+){1,3}/interface-spec\\.md$"},
+                "surface_count": {"type": "integer", "minimum": 1},
+                "interaction_count": {"type": "integer", "minimum": 1},
+                "required_wireframe_count": {"type": "integer", "minimum": 0},
+                "wireframe_paths": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^docs-tlf/interface-design/[a-z0-9]+(?:-[a-z0-9]+){1,3}/wireframes/[a-z0-9][a-z0-9._-]*\\.[a-z0-9]+$"}
+                },
+                "evidence_paths": {
+                  "type": "array",
+                  "items": {"type": "string", "pattern": "^docs-tlf/interface-design/[a-z0-9]+(?:-[a-z0-9]+){1,3}/evidence/[a-z0-9][a-z0-9._-]*\\.[a-z0-9]+$"}
+                },
+                "validation_status": {"type": "string", "const": "PASS"},
+                "curation_file_created": {"type": "boolean"}
+              },
+              "required": ["feature_short_name", "interface_spec_path", "surface_count", "interaction_count", "required_wireframe_count", "wireframe_paths", "evidence_paths", "validation_status", "curation_file_created"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "interface_design_not_applicable"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"},
+                "reason": {"type": "string", "minLength": 1}
+              },
+              "required": ["feature_short_name", "reason"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}
