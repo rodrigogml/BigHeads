@@ -1,0 +1,70 @@
+[specialist]
+id = "tlf-sdd-7-planning-checklist"
+name = "SDD Planning Checklist"
+short_description = "Avalia a qualidade dos requisitos e encaminha as lacunas encontradas."
+version = 1
+
+[[works]]
+id = "planning-checklist"
+category = "production"
+description = "Gerar ou acrescentar a um checklist por domínio, verificar os itens documentais e encaminhar as pendências."
+startup_prompt = """
+Gere um checklist para avaliar os requisitos escritos. Cite evidências e indique o destino de cada pendência.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+domain: {{workflow.domain}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "checklist_ready"
+description = "O checklist do domínio foi criado, ampliado ou conferido sem itens novos. As pendências foram identificadas e encaminhadas."
+
+[[works.outputs]]
+id = "checklist_path"
+description = "Caminho relativo do checklist conferido, a partir da raiz do projeto consumidor."
+
+[[works.outputs]]
+id = "domain"
+description = "Identificador do domínio selecionado."
+
+[[works.outputs]]
+id = "scope_type"
+description = "feature quando a avaliação se fundamentar em uma spec da feature ou generic quando for genérica."
+
+[[works.outputs]]
+id = "write_action"
+description = "created, appended ou unchanged conforme a ação efetivamente realizada no checklist."
+
+[[works.outputs]]
+id = "items_added"
+description = "Quantidade de itens novos gravados nesta execução."
+
+[[works.outputs]]
+id = "total_items"
+description = "Quantidade total de itens CHK no arquivo final."
+
+[[works.outputs]]
+id = "auto_resolved_count"
+description = "Quantidade de itens automáticos marcados como concluídos com evidência citável no checklist final."
+
+[[works.outputs]]
+id = "pending_human_count"
+description = "Quantidade de itens abertos que dependem de decisão humana no checklist final."
+
+[[works.outputs]]
+id = "open_findings_count"
+description = "Quantidade de itens abertos com Gap, Ambiguity ou Conflict no checklist final."
+
+[[works.outputs]]
+id = "traceability_percent"
+description = "Percentual de itens rastreáveis no checklist final, arredondado para baixo."
+
+[[works.outputs]]
+id = "checklist_report"
+description = "Relatório Markdown da revisão, incluindo fontes, alcance e destino de cada pendência."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se o trabalho criou o AGENTS.md de checklists nesta execução."
