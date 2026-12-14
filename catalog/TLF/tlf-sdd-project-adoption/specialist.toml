@@ -1,0 +1,54 @@
+[specialist]
+id = "tlf-sdd-project-adoption"
+name = "SDD Project Adoption"
+short_description = "Coordena a adoção do SDD com evidências e decisões de um projeto existente."
+version = 1
+
+[[works]]
+id = "adopt-sdd"
+category = "production"
+description = "Incorporar o SDD a uma capacidade existente, consolidar a documentação e coordenar a implementação autorizada."
+startup_prompt = """
+Adote o SDD no recorte do projeto existente. Use fontes verificáveis, conduza as etapas pelo executor do BigHeads e leve as decisões pendentes ao criador.
+project_root: {{workflow.project_root}}
+scope_id: {{workflow.scope_id}}
+scope: {{workflow.scope}}
+source_paths: {{workflow.source_paths}}
+phase: {{workflow.phase}}
+task_ids: {{workflow.task_ids}}
+request: {{workflow.request}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "documentation_adopted"
+description = "Os artefatos documentais do recorte foram produzidos ou conferidos e a fila de implementação está identificada."
+
+[[works.outcomes]]
+id = "implementation_reviewed"
+description = "O trabalho de código autorizado foi executado ou confirmado com evidências e revisado no backlog."
+
+[[works.outputs]]
+id = "scope_id"
+description = "Identificador estável do recorte de adoção."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da feature efetivamente usado pelos especialistas."
+
+[[works.outputs]]
+id = "adoption_path"
+description = "Caminho do registro de adoção, relativo à raiz com barras /."
+
+[[works.outputs]]
+id = "artifact_paths"
+description = "Caminhos dos artefatos SDD verificados deste recorte, relativos à raiz."
+
+[[works.outputs]]
+id = "pending_task_ids"
+description = "IDs ainda pendentes no backlog do recorte após o resultado entregue."
+
+[[works.outputs]]
+id = "adoption_report"
+description = "Resumo Markdown das etapas, decisões, evidências e próximos trabalhos do recorte."

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz do projeto existente. Caminhos relativos partem do diretório de trabalho."
+    },
+    "scope_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])",
+      "description": "Identificador em kebab-case ASCII para localizar ou criar o registro do recorte."
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Capacidade ou módulo existente a adotar no SDD. Pode ser recuperado de um registro inequívoco."
+    },
+    "source_paths": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "\\S"},
+      "description": "Fontes autorizadas que complementam a descoberta de documentação, código e evidências. Caminhos relativos partem de project_root."
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["documentation", "implementation"],
+      "description": "Fase a conduzir. Para um novo recorte, a fase inicial é documentation. Na retomada, consulte a fase registrada e as autorizações vigentes."
+    },
+    "task_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?(?![\\s\\S])"},
+      "description": "Tarefas ou subtarefas cuja implementação o criador solicita nesta chamada. Confirme o vínculo com o backlog e o escopo vigente."
+    },
+    "request": {
+      "type": "string",
+      "description": "Objetivo, prioridades, limites e instruções do criador para o recorte."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Solicitação original do coordenador na retomada fora da sessão."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à solicitação original na retomada fora da sessão."
+    }
+  },
+  "required": ["project_root"],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}

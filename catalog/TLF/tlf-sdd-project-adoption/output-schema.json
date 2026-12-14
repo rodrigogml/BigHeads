@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"status": {"type": "string", "const": "continue"}},
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "enum": ["documentation_adopted", "implementation_reviewed"]},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scope_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+                "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"},
+                "adoption_path": {"type": "string", "pattern": "^docs-tlf/adoption/[a-z0-9]+(?:-[a-z0-9]+)*/adoption\\.md$"},
+                "artifact_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "pending_task_ids": {"type": "array", "items": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?$"}},
+                "adoption_report": {"type": "string", "minLength": 1}
+              },
+              "required": ["scope_id", "feature_short_name", "adoption_path", "artifact_paths", "pending_task_ids", "adoption_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}
