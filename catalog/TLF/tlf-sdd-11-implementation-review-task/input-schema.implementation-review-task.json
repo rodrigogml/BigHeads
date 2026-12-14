@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Um caminho relativo parte do diretório de trabalho."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador opcional da feature em kebab-case ASCII com duas a quatro palavras."
+    },
+    "tasks_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Backlog existente em docs-tlf/tasks/. Aceita caminho absoluto ou relativo a project_root."
+    },
+    "save_report": {
+      "type": "boolean",
+      "description": "Use true para solicitar a gravação do relatório. Use false para manter a entrega somente na resposta."
+    },
+    "report_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Destino explícito do relatório em docs-tlf/task-reviews/. Aceita caminho absoluto ou relativo a project_root."
+    },
+    "request": {
+      "type": "string",
+      "description": "Pedido de revisão, contexto para localizar o backlog e aspectos que merecem atenção."
+    }
+  },
+  "required": ["project_root"]
+}

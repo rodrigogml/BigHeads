@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "done": {"type": "integer", "minimum": 0},
+        "in_progress": {"type": "integer", "minimum": 0},
+        "pending": {"type": "integer", "minimum": 0},
+        "blocked": {"type": "integer", "minimum": 0},
+        "percent_done": {"type": ["integer", "null"], "minimum": 0, "maximum": 100}
+      },
+      "required": ["total", "done", "in_progress", "pending", "blocked", "percent_done"]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"status": {"type": "string", "const": "continue"}},
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "review_completed"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "backlog_path": {"type": "string", "pattern": "^docs-tlf/tasks/(?:(?:\\.{0,2}[^./\\\\\\r\\n]|\\.{3})[^/\\\\\\r\\n]*/)*[^/\\\\\\r\\n]+\\.[mM][dD]$"},
+                "review_report": {"type": "string", "minLength": 1},
+                "metrics": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {"type": "string", "enum": ["shell", "manual"]},
+                    "phase_count": {"type": "integer", "minimum": 0},
+                    "tasks": {"$ref": "#/$defs/status_counts"},
+                    "subtasks": {"$ref": "#/$defs/status_counts"}
+                  },
+                  "required": ["method", "phase_count", "tasks", "subtasks"]
+                },
+                "recommended_task_refs": {
+                  "type": "array",
+                  "items": {"type": "string", "minLength": 1},
+                  "maxItems": 3
+                },
+                "report_action": {"type": "string", "enum": ["conversation_only", "created", "updated", "unchanged"]},
+                "report_path": {
+                  "anyOf": [
+                    {"type": "string", "pattern": "^docs-tlf/task-reviews/(?:(?:\\.{0,2}[^./\\\\\\r\\n]|\\.{3})[^/\\\\\\r\\n]*/)*[^/\\\\\\r\\n]+\\.[mM][dD]$"},
+                    {"type": "null"}
+                  ]
+                },
+                "curation_file_created": {"type": "boolean"}
+              },
+              "required": ["backlog_path", "review_report", "metrics", "recommended_task_refs", "report_action", "report_path", "curation_file_created"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}

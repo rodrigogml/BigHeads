@@ -1,0 +1,51 @@
+[specialist]
+id = "tlf-sdd-11-implementation-review-task"
+name = "SDD Implementation Review Task"
+short_description = "Audita o progresso do backlog, as evidências e as próximas tarefas."
+version = 1
+
+[[works]]
+id = "implementation-review-task"
+category = "audit"
+description = "Revisar progresso, bloqueios e evidências de um backlog, com relatório em Markdown."
+startup_prompt = """
+Revise o backlog em modo somente leitura. Audite as evidências e indique até três tarefas prontas. Grave o relatório apenas quando solicitado na chamada.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+tasks_path: {{workflow.tasks_path}}
+save_report: {{workflow.save_report}}
+report_path: {{workflow.report_path}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "review_completed"
+description = "A revisão do backlog foi concluída e o relatório está disponível no destino solicitado."
+
+[[works.outputs]]
+id = "backlog_path"
+description = "Caminho do backlog revisado, relativo à raiz com barras /."
+
+[[works.outputs]]
+id = "review_report"
+description = "Relatório completo em Markdown, entregue na resposta."
+
+[[works.outputs]]
+id = "metrics"
+description = "Contagens de fases, tarefas e subtarefas por estado registrado, com o método de apuração."
+
+[[works.outputs]]
+id = "recommended_task_refs"
+description = "Até três referências de tarefas prontas, por ordem de recomendação."
+
+[[works.outputs]]
+id = "report_action"
+description = "Destino e efeito da gravação: conversation_only, created, updated ou unchanged."
+
+[[works.outputs]]
+id = "report_path"
+description = "Caminho do relatório gravado ou conferido, relativo à raiz com barras /. Use null para entrega somente na resposta."
+
+[[works.outputs]]
+id = "curation_file_created"
+description = "Indica se a revisão criou o AGENTS.md do diretório de relatórios ao atender à gravação solicitada."
