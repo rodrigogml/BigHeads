@@ -1,0 +1,72 @@
+[specialist]
+id = "tlf-sdd-12-implementation-bugfix"
+name = "SDD Implementation Bugfix"
+short_description = "Rastreia bugs entre camadas, corrige a causa e verifica a regressão."
+version = 1
+
+[[works]]
+id = "implementation-bugfix"
+category = "production"
+description = "Investigar e corrigir um defeito com rastreamento do fluxo, verificação e relatório de causa raiz."
+startup_prompt = """
+Investigue o defeito por todo o fluxo antes de editar. Apresente o plano para mudanças relevantes, aplique a correção autorizada e entregue evidências.
+project_root: {{workflow.project_root}}
+bug_report: {{workflow.bug_report}}
+expected_behavior: {{workflow.expected_behavior}}
+evidence_paths: {{workflow.evidence_paths}}
+environment: {{workflow.environment}}
+mode: {{workflow.mode}}
+feature_short_name: {{workflow.feature_short_name}}
+task_id: {{workflow.task_id}}
+tasks_path: {{workflow.tasks_path}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "bug_fixed"
+description = "A correção foi aplicada e as verificações necessárias confirmaram o comportamento esperado."
+
+[[works.outcomes]]
+id = "bug_investigated"
+description = "A investigação foi entregue com evidências, conclusões e limites observados."
+
+[[works.outcomes]]
+id = "bugfix_partial"
+description = "A correção avançou e permanece uma alteração ou verificação necessária."
+
+[[works.outputs]]
+id = "root_cause"
+description = "Causa raiz sustentada por evidências, ou null se ela continuar inconclusiva."
+
+[[works.outputs]]
+id = "affected_layers"
+description = "Serviços e camadas afetados ou sustentados pelo rastreamento."
+
+[[works.outputs]]
+id = "surface_ids"
+description = "IDs SURF-* dos contratos de superfície afetados."
+
+[[works.outputs]]
+id = "interaction_ids"
+description = "IDs INT-* dos contratos de interação afetados."
+
+[[works.outputs]]
+id = "changed_paths"
+description = "Arquivos do projeto criados ou modificados por esta execução, relativos à raiz."
+
+[[works.outputs]]
+id = "task_id"
+description = "Identificador da tarefa vinculada, ou null se o vínculo não estiver confirmado."
+
+[[works.outputs]]
+id = "backlog_path"
+description = "Caminho relativo do backlog vinculado, ou null se o vínculo não estiver confirmado."
+
+[[works.outputs]]
+id = "verification_status"
+description = "Estado das verificações pós-correção: passed, partial, failed ou not_run."
+
+[[works.outputs]]
+id = "bugfix_report"
+description = "Relatório integral em Markdown com evidências, mudanças, riscos e verificações pós-deploy."

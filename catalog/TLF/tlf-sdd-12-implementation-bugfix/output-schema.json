@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"status": {"type": "string", "const": "continue"}},
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "enum": ["bug_fixed", "bug_investigated", "bugfix_partial"]},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "root_cause": {"type": ["string", "null"], "minLength": 1},
+                "affected_layers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "surface_ids": {"type": "array", "items": {"type": "string", "pattern": "^SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*$"}},
+                "interaction_ids": {"type": "array", "items": {"type": "string", "pattern": "^INT-(?:[A-Z0-9]+-)+[0-9]{3}$"}},
+                "changed_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "task_id": {
+                  "anyOf": [
+                    {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?$"},
+                    {"type": "null"}
+                  ]
+                },
+                "backlog_path": {
+                  "anyOf": [
+                    {"type": "string", "pattern": "^docs-tlf/tasks/(?:(?:\\.{0,2}[^./\\\\\\r\\n]|\\.{3})[^/\\\\\\r\\n]*/)*[^/\\\\\\r\\n]+\\.[mM][dD]$"},
+                    {"type": "null"}
+                  ]
+                },
+                "verification_status": {"type": "string", "enum": ["passed", "partial", "failed", "not_run"]},
+                "bugfix_report": {"type": "string", "pattern": "^## Bug Fix Summary\\r?\\n"}
+              },
+              "required": ["root_cause", "affected_layers", "surface_ids", "interaction_ids", "changed_paths", "task_id", "backlog_path", "verification_status", "bugfix_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}
