@@ -1,0 +1,129 @@
+# Implementation Execute Task
+
+Execute de ponta a ponta uma tarefa ou subtarefa existente. Passe por análise, planejamento, implementação, testes, validação, lint e build conforme o projeto. Confronte o resultado com o backlog e entregue evidências. Encaminhe criação de backlog, especificação, planejamento, auditoria de consistência, revisão de trabalho concluído e investigação avulsa aos trabalhos correspondentes.
+
+## Entradas e localização
+
+- `project_root` aponta para a raiz acessível do projeto consumidor. Resolva um caminho relativo a partir do diretório de trabalho.
+- `task_id` identifica exatamente a tarefa `N.M` ou subtarefa `N.M.K`. Ao executar uma subtarefa, leia a tarefa pai e o contexto das demais. Limite a implementação ao item solicitado.
+- `feature_short_name` é opcional e usa de duas a quatro palavras em kebab-case ASCII. Para a feature indicada, procure em `docs-tlf/tasks/<feature-short-name>/tasks.md`.
+- `tasks_path` é opcional e identifica o backlog existente. Quando informado, prevalece sobre a descoberta. Se também houver feature indicada, confira se o arquivo corresponde à mesma feature.
+- `config_path` é opcional e indica a configuração de tarefas aplicável, inclusive para prefixos de fase personalizados. Use-a conforme a [referência de atualização](backlog-update.md).
+- `request` é opcional e acrescenta contexto ou limites à execução do item.
+
+Resolva os caminhos relativos dos arquivos a partir de `project_root`. Na ausência de caminho e feature explícitos, procure o ID em `docs-tlf/tasks/*/tasks.md`, `docs-tlf/tasks/tasks.md` e `docs-tlf/tasks/tasks-*.md`. Use `tasks_path` para outros destinos autorizados dentro da mesma curadoria. Compare o ID completo no cabeçalho de tarefa ou na linha da subtarefa, conforme o formato do backlog. Confirme que o arquivo contém uma definição inequívoca do item. Se mais de um backlog ou mais de uma definição corresponder ao ID, peça desambiguação com `needs_creator`. Se não houver backlog, encaminhe ao SDD Implementation Create Tasks. Se o backlog existe e o ID não for encontrado, peça uma referência corrigida.
+
+## 0. Confirmar premissas técnicas
+
+Antes de decidir com base numa afirmação sobre runtime, problema técnico, presença de símbolo, versão, schema, tipo, API ou payload, execute uma sonda empírica e guarde o comando e o fragmento literal da saída. Aplique esta regra antes e durante a implementação. Exemplos de sondas úteis seguem na tabela.
+
+| Afirmação | Evidência adequada |
+|-----------|--------------------|
+| Erro de tipo ou compilação | Compilação ou verificação de tipos do stack. |
+| Comportamento de runtime ou CLI | Teste específico, execução controlada da aplicação ou do comando. |
+| Existência de símbolo ou módulo | Busca no código, manifesto, exports ou documentação local. |
+| Payload ou contrato de API | Chamadas controladas com dados reais de teste, complementadas por testes e fixtures. |
+| Schema de banco | Migration, schema versionado ou introspecção autorizada. |
+
+Em tarefa documental, formatação sem efeito semântico, boilerplate de template validado ou alteração mecânica independente de runtime, indique por que a sonda não se aplica. Para decisões apoiadas em comandos, registre também o código de saída. As conclusões devem corresponder à evidência obtida.
+
+## 1. Entender o contexto
+
+Classifique o projeto como documental, código ou misto. Identifique stack, módulos e comandos padrão em README, manifestos, scripts, Makefile, CI e documentação. Leia `README.md`, `AGENTS.md` e instruções do módulo quando existirem. Consulte documentação local e código análogo para determinar taxonomia, arquitetura, interfaces, padrões de testes e convenções de escrita.
+
+Para uma feature, consulte a spec em `docs-tlf/specs/<feature>/spec.md`, o plano e seus anexos em `docs-tlf/planning/<feature>/`, o catálogo em `docs-tlf/planning/interaction-surfaces.md`, a especificação de interface em `docs-tlf/interface-design/<feature>/interface-spec.md` e os checklists em `docs-tlf/checklists/<feature>/`, quando disponíveis. Consulte `docs-tlf/constitution/constitution.md` e as referências reais do backlog. Em um projeto com múltiplos serviços, verifique as instruções, os comandos e a documentação dos serviços envolvidos.
+
+## 2. Confirmar prontidão
+
+Leia o item completo, as subtarefas pertinentes, criticidade, domínio, `Ref:`, matriz e dependências declaradas. Resolva as dependências aplicáveis antes da implementação. Se uma dependência pendente aparentar já existir, verifique o comportamento e registre a evidência. A atualização de uma dependência comprovada segue a [referência de atualização](backlog-update.md). Se a dependência ainda impedir o item, reporte `task_blocked` e preserve o código. Quando uma divergência crítica conhecida bloquear a tarefa, indique o artefato e o responsável pela resolução.
+
+Para trabalho que afete uma interação humana, confirme a especificação e o contrato de cada interação envolvida. Se o plano exigir Interface Design ou o item referenciar `INT-*` e faltar informação indispensável para o comportamento que será implementado, indique o SDD Planning Interface Design antes de alterar a interação. Encaminhe ao SDD Implementation Analyze quando houver necessidade de cruzar os artefatos antes de prosseguir.
+
+Antes de iniciar qualquer implementação, confirme que o backlog está apto à atualização final, conforme a [referência de atualização](backlog-update.md). Se for necessário esclarecer autorização, localização, configuração explícita ou escopo, use `needs_creator` antes da etapa afetada.
+
+## 3. Planejar os arquivos e as verificações
+
+Classifique o item pelo tipo predominante.
+
+| Tipo | Exemplos |
+|------|----------|
+| `documentation` | UC, ADR, modelo ou documento de uso. |
+| `code` | Implementação de comportamento ou correção vinculada à tarefa. |
+| `tests` | Cobertura de comportamento com testes relevantes. |
+| `infrastructure` | CI/CD, configuração ou scripts. |
+
+Identifique os arquivos a consultar, criar ou modificar, as verificações necessárias, os riscos e o rollback lógico quando aplicável. Para `INT-*`, inclua estados, permissões, dados reais, form factors, métodos de entrada e evidência esperada. Quando o trabalho já estiver implementado, confronte o estado existente com os critérios e execute as verificações aplicáveis antes de marcar.
+
+## 4. Implementar
+
+- **Documentação** — Use os templates, os títulos hierárquicos, as tabelas Markdown e a taxonomia do projeto. Use links relativos internos, indique a linguagem dos blocos de código e evite quebras artificiais de parágrafo. Use Mermaid quando pertinente e confira o resultado. Exemplos de convenções locais incluem `UC-{DOMINIO}-NNN`, `ADR-NNN`, `DER-{system}`, `RN-NNN`, `CT-NNN`, `E-NNN`, `RNF-NNN` e `FA{N}`.
+- **Código** — Leia as implementações vizinhas, confira assinaturas e reúse padrões aplicáveis. Trate erros com mensagens acionáveis. Preserve o encoding de arquivos editados e use UTF-8 sem BOM em novos textos quando o projeto adotar UTF-8. Em persistência, confira schema, constraints, migrations e bindings. Em transporte, confira rotas, payloads, códigos e versionamento. Em domínio, confira DTOs, VOs, enums e paridade de tipos.
+- **Interfaces** — Compare o comportamento atual com a mudança declarada. Em UI gráfica, siga estados, padrões adjacentes, permissões, validações, feedback, acessibilidade, localização, responsividade e integração com dados reais. Em CLI/TUI, siga sintaxe, flags, prompts, stdout, stderr, exit codes, modo não interativo, adaptação ao terminal e acessibilidade textual. Encaminhe a atualização de um contrato curado ao especialista responsável.
+- **Múltiplos módulos** — Siga os tipos, enums, contratos e dependências por todos os módulos afetados. Busque referências residuais após renomeações. Divida alterações em passos verificáveis.
+
+Se surgir trabalho em outra camada, interrompa a etapa afetada, revise o plano e prossiga com o que estiver autorizado. Registre trabalho emergente diretamente causado pela execução no backlog conforme a curadoria. Encaminhe separadamente problemas fora do escopo. Ao fechar cada etapa, reconfira internamente o avanço, as verificações e o escopo. Justifique qualquer pendência ao finalizar.
+
+## 5. Testar
+
+Execute os testes existentes pertinentes e acrescente cobertura quando a alteração exigir. Use primeiro os comandos do projeto. Para documentação, confira links internos, Mermaid, tabelas, ortografia e terminologia. Quando faltar ferramenta documental, faça a revisão manual pertinente e declare o método.
+
+Para `INT-*`, combine testes de unidade, componente, integração ou ponta a ponta conforme o risco. Verifique os contratos com dados de teste reais ou com a execução real do comando, complementando os mocks. Renderize a UI gráfica nos form factors declarados e verifique os estados e a acessibilidade. Registre evidência visual quando exigida. Para CLI/TUI, verifique ajuda, stdout, stderr, códigos de saída e modo não interativo quando aplicáveis. Use evidências proporcionais ao risco.
+
+## 6. Validar a qualidade e a consistência
+
+Confira o diff e os critérios da tarefa. Releia seções exigidas, diagramas e links para documentação. Para código, verifique comportamento, erros, problemas de segurança aparentes, compilação e possíveis regressões. Confronte nomenclatura e comportamento entregue com spec, plano, catálogo, interface, backlog e constituição conforme aplicáveis.
+
+## 7. Executar lint e build
+
+Execute os comandos padrão aplicáveis. Se o projeto não documentar comandos, use os que o stack e os componentes instalados sustentarem, como `npm test`, `npx tsc --noEmit`, `pytest`, `ruff check .`, `mvn verify`, `./gradlew build`, `dotnet test`, `go vet ./...` ou `cargo clippy`. Limite os comandos ao projeto ou módulo relevante e declare por que são aplicáveis.
+
+Corrija falhas dentro do escopo e rode novamente. Quando uma falha for preexistente ou externa ao escopo, registre a evidência e seu efeito sobre a conclusão. Registre comando, código de saída e trecho relevante de output para cada verificação executada. Declare um motivo concreto para cada verificação aplicável que ficou sem execução.
+
+## 8. Preparar a conclusão com evidência
+
+Prepare o relatório com o item selecionado, o tipo, os arquivos e a evidência por verificação. Distinga as verificações aprovadas das falhas e omissões. Use o estado efetivamente confirmado após atualizar o backlog.
+
+```markdown
+## Tarefa Executada
+
+**Tarefa**: [ID e nome]
+**Tipo**: [Documentação, Código, Testes ou Infraestrutura]
+**Status**: [Concluída, Parcial ou Bloqueada]
+
+### Arquivos criados
+
+- `caminho`
+
+### Arquivos modificados
+
+- `caminho` — mudança e relação com a tarefa
+
+### Testes e validações
+
+- [x] `comando` — código de saída e evidência
+- [ ] `comando` — falha ou motivo de não execução
+
+### Evidências de interface
+
+- `INT-*` — estados, form factors, acessibilidade, evidência visual ou resultado do comando, conforme aplicável
+
+### Backlog e próximos passos
+
+- Itens confirmados, marcações efetivas, trabalho emergente e riscos ou pendências
+```
+
+## 9. Atualizar e conferir o backlog
+
+Aplique a [referência de atualização](backlog-update.md) como última alteração funcional da execução. Compare os checkboxes com o que foi validado, atualize apenas os itens autorizados e releia o resultado. Uma tarefa com subtarefas está concluída quando os itens necessários e as verificações exigidas tiverem evidência. Ao executar uma única subtarefa, reporte o estado dessa subtarefa e calcule a situação do pai pelo backlog vigente. Depois da conferência, siga as regras de versionamento aplicáveis e entregue o relatório final.
+
+Use os outcomes abaixo quando o item estiver identificado e a tentativa tiver um estado terminal relatável. Nesses casos, `result.status = completed` indica que a execução produziu um relatório com um desses estados.
+
+- **Concluída** (`task_completed`) — O item atende aos critérios e está sincronizado com o backlog, inclusive quando a conclusão anterior foi confirmada sem nova edição.
+- **Parcial** (`task_partial`) — Houve progresso ou alterações, com trabalho, verificação exigida ou sincronização ainda pendente. Registre os itens confirmados e o impedimento.
+- **Bloqueada** (`task_blocked`) — O item identificado tem impedimento concreto e a execução ficou sem progresso verificável. Indique a dependência, artefato ou responsável necessário.
+
+Inclua `task_id`, `task_type`, `backlog_path`, `backlog_update`, `created_paths`, `modified_paths`, `completed_item_ids`, `emergent_item_ids` e `execution_report`. Use caminhos relativos à raiz com `/` e listas sem duplicatas. Liste apenas gravações efetivas desta execução em `created_paths` e `modified_paths`. Inclua em `completed_item_ids` os IDs verificados nesta execução cuja conclusão foi confirmada no backlog. Inclua em `emergent_item_ids` os IDs efetivamente inseridos. Uma lista vazia indica ausência de itens dessa natureza.
+
+Use `needs_creator` quando seleção, esclarecimento ou autorização permitir avançar com segurança. Use `continue` quando puder retomar sem resposta do criador e houver trabalho a realizar. Use `failed` quando não for possível estabelecer um item executável ou prosseguir por um impedimento técnico sem estado de execução relatável. Informe em `summary` o ponto atingido e os efeitos de qualquer gravação já feita.
+
+Para próximos passos, indique a próxima tarefa pendente, o SDD Implementation Review Task para revisão de progresso ou o SDD Implementation Analyze para divergências entre artefatos, conforme o resultado.

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "failed"},
+            "reason": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "reason"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "continue"}
+          },
+          "required": ["status"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "needs_creator"},
+            "message_to_creator": {"type": "string", "minLength": 1}
+          },
+          "required": ["status", "message_to_creator"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "enum": ["task_completed", "task_partial", "task_blocked"]},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "task_id": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?$"},
+                "task_type": {"type": "string", "enum": ["documentation", "code", "tests", "infrastructure"]},
+                "backlog_path": {"type": "string", "pattern": "^docs-tlf/tasks/(?:(?:\\.{0,2}[^./\\\\\\r\\n]|\\.{3})[^/\\\\\\r\\n]*/)*[^/\\\\\\r\\n]+\\.[mM][dD]$"},
+                "backlog_update": {"type": "string", "enum": ["updated", "unchanged"]},
+                "created_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "modified_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "completed_item_ids": {"type": "array", "items": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?$"}},
+                "emergent_item_ids": {"type": "array", "items": {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*(?:\\.[1-9][0-9]*)?$"}},
+                "execution_report": {"type": "string", "minLength": 1}
+              },
+              "required": ["task_id", "task_type", "backlog_path", "backlog_update", "created_paths", "modified_paths", "completed_item_ids", "emergent_item_ids", "execution_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        }
+      ]
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "required": ["result", "summary"]
+}

@@ -1,0 +1,67 @@
+[specialist]
+id = "tlf-sdd-10-implementation-execute-task"
+name = "SDD Implementation Execute Task"
+short_description = "Executa uma tarefa do backlog, verifica a entrega e registra evidências."
+version = 1
+
+[[works]]
+id = "implementation-execute-task"
+category = "production"
+description = "Executar uma tarefa ou subtarefa existente, verificar as mudanças e sincronizar o backlog autorizado."
+startup_prompt = """
+Execute a tarefa ou subtarefa indicada. Verifique dependências, implemente no escopo autorizado e registre no backlog apenas o progresso sustentado por evidências.
+project_root: {{workflow.project_root}}
+task_id: {{workflow.task_id}}
+feature_short_name: {{workflow.feature_short_name}}
+tasks_path: {{workflow.tasks_path}}
+config_path: {{workflow.config_path}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "task_completed"
+description = "O item solicitado atende aos critérios aplicáveis e sua conclusão foi conferida no backlog."
+
+[[works.outcomes]]
+id = "task_partial"
+description = "Há progresso comprovado e permanecem trabalho, verificações ou sincronização pendentes."
+
+[[works.outcomes]]
+id = "task_blocked"
+description = "O item identificado tem um impedimento que bloqueia a execução ou a continuidade sem progresso verificável."
+
+[[works.outputs]]
+id = "task_id"
+description = "ID da tarefa ou subtarefa solicitada."
+
+[[works.outputs]]
+id = "task_type"
+description = "Tipo predominante do item: documentation, code, tests ou infrastructure."
+
+[[works.outputs]]
+id = "backlog_path"
+description = "Caminho do backlog existente, relativo à raiz com barras /."
+
+[[works.outputs]]
+id = "backlog_update"
+description = "Indica se esta execução gravou alterações no backlog existente."
+
+[[works.outputs]]
+id = "created_paths"
+description = "Caminhos dos arquivos do projeto criados por esta execução."
+
+[[works.outputs]]
+id = "modified_paths"
+description = "Caminhos dos arquivos do projeto modificados por esta execução, incluindo o backlog quando alterado."
+
+[[works.outputs]]
+id = "completed_item_ids"
+description = "IDs cuja conclusão foi verificada nesta execução, com evidência no relatório e no backlog."
+
+[[works.outputs]]
+id = "emergent_item_ids"
+description = "IDs de tarefas ou subtarefas emergentes inseridas no backlog nesta execução."
+
+[[works.outputs]]
+id = "execution_report"
+description = "Relatório Markdown com estado, arquivos, comandos, evidências, limitações e pendências."
