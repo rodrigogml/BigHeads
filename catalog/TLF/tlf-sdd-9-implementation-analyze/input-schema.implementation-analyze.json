@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor. Caminhos relativos partem do diretório de trabalho."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador em kebab-case ASCII com duas a quatro palavras."
+    },
+    "spec_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Especificação ou equivalente explícito dentro de docs-tlf/specs/. Aceita caminho absoluto ou relativo a project_root."
+    },
+    "tasks_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Backlog ou equivalente explícito dentro de docs-tlf/tasks/. Aceita caminho absoluto ou relativo a project_root."
+    },
+    "technical_analysis": {
+      "type": "boolean",
+      "description": "Quando true, exige plano técnico. Um pedido textual de análise técnica também exige plano."
+    },
+    "request": {
+      "type": "string",
+      "description": "Pedido de análise e aspectos que merecem atenção especial."
+    }
+  },
+  "required": ["project_root"]
+}

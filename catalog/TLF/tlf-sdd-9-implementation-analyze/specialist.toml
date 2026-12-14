@@ -1,0 +1,39 @@
+[specialist]
+id = "tlf-sdd-9-implementation-analyze"
+name = "SDD Implementation Analyze"
+short_description = "Audita a consistência e a cobertura entre os artefatos SDD."
+version = 1
+
+[[works]]
+id = "implementation-analyze"
+category = "audit"
+description = "Analisar a consistência entre os artefatos SDD de uma feature em modo somente leitura e entregar um relatório."
+startup_prompt = """
+Audite os artefatos SDD da feature em modo somente leitura. Entregue o relatório Markdown com evidências, métricas e recomendações.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+tasks_path: {{workflow.tasks_path}}
+technical_analysis: {{workflow.technical_analysis}}
+request: {{workflow.request}}
+"""
+
+[[works.outcomes]]
+id = "analysis_completed"
+description = "A auditoria foi concluída e o relatório identifica a cobertura, os achados e os próximos passos."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da feature analisada."
+
+[[works.outputs]]
+id = "analysis_report"
+description = "Relatório completo em Markdown, para entrega na resposta."
+
+[[works.outputs]]
+id = "finding_counts"
+description = "Contagens de achados por severidade, linhas de achados exibidas e excedentes resumidos."
+
+[[works.outputs]]
+id = "coverage"
+description = "Métricas de requisitos, tarefas, superfícies e interações da feature."
