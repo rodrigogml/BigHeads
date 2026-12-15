@@ -26,6 +26,8 @@ Se a spec e o plano confirmarem que a feature não afeta interação humana, use
 
 Para uma feature aplicável, verifique se a spec está clara e se o plano já define a stack, a arquitetura e os contratos que afetam as interações. Lacunas funcionais vão ao SDD Specification Clarify. Lacunas de tecnologia, arquitetura, design system ou contrato vão ao SDD Planning Plan. Use `needs_creator` para encaminhar a decisão necessária ou aguardar o insumo revisado. Preserve a spec, o plano, o catálogo e os contratos como fontes de leitura.
 
+Consulte a seção Comunicação com o usuário do plano e a [fundação vigente](../../tlf-sdd-interaction-standards/references/foundation.md). Antes do detalhamento, execute o auxiliar `standards.py gate` com `--plan` relativo à raiz. Use `--adoption` quando a chamada vier da adoção do SDD. Se `blocked` for verdadeiro, retorne `needs_creator`, identifique o canal e encaminhe ao SDD Interaction Standards. Para canais legados em `legacy_channels`, registre a lacuna e prossiga com os contratos vigentes. Quando a seção estiver ausente em um plano anterior, confira o recorte real e encaminhe a atualização ao Planning Plan se houver introdução de canal ou adoção de comunicação existente.
+
 ## Etapa 2 — Contexto e estado atual
 
 Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
@@ -67,7 +69,7 @@ Use `needs_creator` com a pergunta ou ação necessária. Em `summary`, registre
 
 ## Etapa 5 — Especificação
 
-Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente.
+Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente. Refira os IDs das regras de comunicação aplicadas a cada interação e encaminhe novas regras de apresentação ou conteúdo ao SDD Interaction Standards.
 
 Para cada `INT-*`, detalhe:
 

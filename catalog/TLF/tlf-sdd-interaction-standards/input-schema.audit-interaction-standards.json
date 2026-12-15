@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Raiz acessível do projeto consumidor."
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "gui",
+          "console",
+          "reports",
+          "emails",
+          "notifications"
+        ]
+      },
+      "description": "Canais aplicáveis ao pedido. Se omitidos, confirme pelos insumos ou com o criador."
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recorte da definição ou auditoria, como feature, fluxo ou artefato."
+    },
+    "source_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Fontes de leitura indicadas pelo chamador."
+    },
+    "request": {
+      "type": "string",
+      "description": "Contexto, decisões anteriores e instruções do criador."
+    },
+    "message_to_creator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Solicitação original para retomar em nova sessão."
+    },
+    "creator_response": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Resposta do criador à solicitação original."
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID opcional da tarefa em fechamento."
+    },
+    "evidence_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Caminhos de evidências existentes. São fontes de leitura."
+    },
+    "save_report": {
+      "type": "boolean",
+      "description": "Solicita a gravação no destino canônico da auditoria."
+    },
+    "save_evidence": {
+      "type": "boolean",
+      "description": "Autoriza copiar as evidências indicadas para a pasta da auditoria salva."
+    }
+  },
+  "required": [
+    "project_root"
+  ],
+  "dependentRequired": {
+    "message_to_creator": [
+      "creator_response"
+    ],
+    "creator_response": [
+      "message_to_creator"
+    ]
+  }
+}

@@ -6,6 +6,7 @@
 **Spec**: [relative link to docs-tlf/specs/<feature-short-name>/spec.md]
 **Plan**: [relative link to docs-tlf/planning/<feature-short-name>/plan.md]
 **Surface Catalog**: [relative link to docs-tlf/planning/interaction-surfaces.md]
+**Communication Standards**: [relative links to applicable decisions in docs-tlf/interaction-standards/, or status of the baseline for this feature]
 
 ## Interface Coverage
 

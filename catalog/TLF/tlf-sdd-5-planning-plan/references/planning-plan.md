@@ -123,6 +123,12 @@ Quando a feature atravessar fronteiras entre camadas, inclua `## Convenções de
 
 Para uma feature de camada única, registre `N/A — single-layer`.
 
+### Comunicação com o usuário
+
+Preencha a seção do template com os canais que a feature cria ou altera. Use uma linha por canal. Os IDs são `gui`, `console`, `reports`, `emails` e `notifications`. Use `NEW` para a introdução do canal no projeto e `EXISTING` para alterações em canais já existentes. Indique o fluxo, os `SURF-*` quando existirem e o vínculo com a fundação aprovada. Para um recorte sem comunicação ao usuário, use `N/A` nas duas primeiras colunas e justifique na terceira.
+
+Indique a [fundação do Interaction Standards](../../tlf-sdd-interaction-standards/references/foundation.md) como insumo para o detalhamento de um canal novo e de canais em adoção do SDD. A etapa de planejamento publica o plano para orientar a fundação. Relatórios, e-mails e notificações entram nessa tabela quando a feature os afetar. A aplicabilidade de Interface Design conserva seu critério de interação humana.
+
 ## Etapa 6 — Consolidar o plano
 
 Preencha o [template do plano](../templates/plan.md) com o objetivo e a abordagem, o contexto técnico resolvido, a arquitetura das superfícies, o Constitution Check, a documentação associada e a estrutura real do projeto. Confira a existência dos caminhos que o plano apresenta como atuais. Identifique separadamente a estrutura que será criada pela implementação quando isso for necessário para explicar o design. Use links relativos ao arquivo que os contém para os artefatos pertinentes.

@@ -46,6 +46,10 @@ Se o plano marcar `Interface Design Applicability` como `REQUIRED`, confira a ex
 
 Quando Interface Design se aplicar por indicação dos insumos, use a interface spec pertinente da mesma feature. Se o plano indicar `N/A` e a spec exigir mudança em interação humana, esclareça a divergência antes de criar tarefas de interface. A cobertura deve seguir o escopo aprovado e o contrato técnico da interação.
 
+### Padrões de comunicação
+
+Se o plano incluir comunicação com o usuário, execute o `gate` do [Interaction Standards](../../tlf-sdd-interaction-standards/references/foundation.md) sobre esse plano antes de detalhar as tarefas de comunicação. Use `--adoption` durante a adoção. Leve uma fundação obrigatória ausente ou incompleta ao curador com `needs_creator`. Trate ausência em canal legado fora da adoção como lacuna e use os contratos existentes. Quando a comunicação estiver em escopo, vincule os critérios de verificação e os IDs de regras às tarefas, incluindo entregas sem interação operável em Interface Design.
+
 ### Pendências dos checklists
 
 Em checklists da feature, colete itens ainda abertos com `[Gap]`, `[Conflict]`, `[Ambiguity]` ou `{humano}` que impliquem trabalho. Transforme cada pendência pertinente em tarefa explícita de resolução, em geral na fase inicial de requisitos, alinhamento ou fundação. Cite o arquivo e o `CHK` no `Ref:`. Por exemplo:

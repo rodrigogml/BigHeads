@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "failed"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "continue"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "needs_creator"
+            },
+            "message_to_creator": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "message_to_creator"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "outcome": {
+              "type": "string",
+              "const": "foundation_ready"
+            },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "foundation_path": {
+                  "type": "string",
+                  "const": "docs-tlf/interaction-standards/foundation.md"
+                },
+                "artifact_paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^docs-tlf/interaction-standards/(foundation|messages|gui|console|reports|emails|notifications)\\.md$"
+                  }
+                },
+                "catalog_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "foundation_path",
+                "artifact_paths",
+                "catalog_version"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "outcome",
+            "outputs"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "outcome": {
+              "type": "string",
+              "const": "audit_completed"
+            },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit_report": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "rule_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "channel": {
+                        "type": "string",
+                        "enum": [
+                          "gui",
+                          "console",
+                          "reports",
+                          "emails",
+                          "notifications"
+                        ]
+                      },
+                      "location": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "nonconforming",
+                          "unverified"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "recommendation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "blocking": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "rule_id",
+                      "channel",
+                      "location",
+                      "state",
+                      "evidence",
+                      "recommendation",
+                      "blocking"
+                    ]
+                  }
+                },
+                "blocking_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "report_path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^docs-tlf/interaction-standards/audits/[a-z0-9]+(?:-[a-z0-9]+)*/report\\.md$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "audit_report",
+                "findings",
+                "blocking_count",
+                "report_path"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "outcome",
+            "outputs"
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "result",
+    "summary"
+  ]
+}

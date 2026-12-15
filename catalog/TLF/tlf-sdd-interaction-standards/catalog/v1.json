@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "channels": [
+    "gui",
+    "console",
+    "reports",
+    "emails",
+    "notifications"
+  ],
+  "rules": [
+    {
+      "id": "foundation.channels",
+      "document": "foundation",
+      "required": true,
+      "recommendation": "Identifique os canais ativos, os públicos, as superfícies e a fonte das convenções aprovadas.",
+      "check": "Confira se os fluxos e destinatários observados estão cobertos pelo inventário.",
+      "options": []
+    },
+    {
+      "id": "foundation.language",
+      "document": "foundation",
+      "required": true,
+      "recommendation": "Use termos canônicos, idiomas suportados e formatos regionais coerentes com o público.",
+      "check": "Compare rótulos e formatos com o vocabulário e os formatos aprovados para o canal.",
+      "options": []
+    },
+    {
+      "id": "messages.failure",
+      "document": "messages",
+      "required": true,
+      "recommendation": "Identifique o que aconteceu e o item ou operação afetados. Indique a correção conhecida ou o próximo passo disponível.",
+      "check": "Provoque a falha e verifique se a saída identifica o problema e permite saber como prosseguir.",
+      "options": []
+    },
+    {
+      "id": "messages.outcomes",
+      "document": "messages",
+      "required": false,
+      "recommendation": "Comunique o resultado efetivo de sucesso, processamento, impedimento ou falha no momento pertinente.",
+      "check": "Observe o início e o fim da operação e confira os textos e ações disponíveis em cada estado.",
+      "options": []
+    },
+    {
+      "id": "gui.field-states",
+      "document": "gui",
+      "required": true,
+      "recommendation": "Distinga habilitado, desabilitado e somente leitura pelo comportamento. Somente leitura exibe o valor e retira controles de edição, como setas de seleção e botões anexos de alteração. Preserve a leitura e as ações de consulta previstas.",
+      "check": "Compare os três estados e tente interagir por teclado, ponteiro ou toque conforme a superfície.",
+      "options": []
+    },
+    {
+      "id": "gui.disabled-style",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Use borda e texto mais claros que no campo habilitado, respeitando a legibilidade no tema adotado.",
+      "check": "Compare o estado habilitado e desabilitado no tema adotado e confira os tokens aplicáveis.",
+      "options": [
+        "borda e texto mais claros",
+        "variante equivalente do design system"
+      ]
+    },
+    {
+      "id": "gui.action-buttons",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Mantenha a ação disponível quando a pessoa puder corrigir a entrada. Ao acioná-la, valide antes de gravar e indique o ajuste. Durante processamento, dê feedback visível e previna duplicação quando necessário.",
+      "check": "Acione a ação com dados inválidos e observe a validação, a preservação dos dados e o feedback durante processamento.",
+      "options": [
+        "validação ao acionar",
+        "bloqueio com explicação visível e ação de correção"
+      ]
+    },
+    {
+      "id": "gui.page-layout",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Defina navegação global e modelos reutilizáveis para lista, detalhe e formulário conforme as jornadas do projeto.",
+      "check": "Verifique navegação, hierarquia e consistência dos modelos nas telas do recorte.",
+      "options": [
+        "menu lateral",
+        "menu superior",
+        "fluxo sem menu"
+      ]
+    },
+    {
+      "id": "gui.responsive",
+      "document": "gui",
+      "required": true,
+      "recommendation": "Declare os tamanhos e métodos de entrada suportados e como navegação, regiões e ações se adaptam.",
+      "check": "Renderize os tamanhos declarados e verifique acesso, ordem de conteúdo e visibilidade das ações.",
+      "options": []
+    },
+    {
+      "id": "gui.components",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Referencie os componentes e tokens adotados e especifique variantes de ação primária, secundária e destrutiva.",
+      "check": "Compare os componentes e seus estados com a fonte de design indicada.",
+      "options": []
+    },
+    {
+      "id": "console.contract",
+      "document": "console",
+      "required": true,
+      "recommendation": "Defina comandos, ajuda, prompts, uso não interativo, stdout, stderr e códigos de saída conforme os consumidores.",
+      "check": "Execute um comando válido e um inválido, inspecione stdout e stderr e confira os códigos e o modo não interativo.",
+      "options": []
+    },
+    {
+      "id": "reports.context",
+      "document": "reports",
+      "required": true,
+      "recommendation": "Identifique o objeto, período, fuso e unidades quando aplicáveis. Apresente totais e diferencie resultado vazio e parcial.",
+      "check": "Renderize resultados normal, vazio e parcial aplicáveis e compare contexto, unidades e totais.",
+      "options": []
+    },
+    {
+      "id": "emails.content",
+      "document": "emails",
+      "required": true,
+      "recommendation": "Indique o motivo do envio, a informação essencial e a ação esperada quando houver. Defina assunto e idioma adequados ao destinatário.",
+      "check": "Renderize uma prévia e verifique assunto, identificação do evento, campos dinâmicos e ação.",
+      "options": []
+    },
+    {
+      "id": "notifications.content",
+      "document": "notifications",
+      "required": true,
+      "recommendation": "Identifique evento, consequência e ação disponível. Defina a entrega por canal e a regra de repetição quando pertinente.",
+      "check": "Inspecione a prévia e confira evento, ação, agrupamento e comportamento nos estados aplicáveis.",
+      "options": []
+    }
+  ]
+}

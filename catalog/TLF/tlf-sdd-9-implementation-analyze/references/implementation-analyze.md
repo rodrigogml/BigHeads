@@ -14,6 +14,7 @@ Resolva `project_root` a partir do diretório de trabalho, quando relativo. Reso
 | Modelo de dados e contratos | `docs-tlf/planning/<feature>/data-model.md` e `docs-tlf/planning/<feature>/contracts/*.md` | Quando disponíveis e pertinentes. Consulte também os exemplos de payload referenciados. |
 | Interface | `docs-tlf/interface-design/<feature>/interface-spec.md` | Obrigatória quando `Interface Design Applicability` estiver como `REQUIRED` no plano. Consulte a especificação existente e as evidências e wireframes aplicáveis. |
 | Catálogo de superfícies | `docs-tlf/planning/interaction-surfaces.md` | Quando houver catálogo para a análise da feature. |
+| Padrões de interação | `docs-tlf/interaction-standards/foundation.md` e artefatos referenciados | Quando disponíveis e aplicáveis. Cruze os IDs das regras com o plano, os contratos e o backlog. Encaminhe a definição de regras ao SDD Interaction Standards. |
 | Checklists | `docs-tlf/checklists/<feature>/*.md` | Quando disponíveis. |
 | Constituição | `docs-tlf/constitution/constitution.md` | Quando disponível. |
 

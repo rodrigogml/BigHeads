@@ -1,0 +1,75 @@
+[specialist]
+id = "tlf-sdd-interaction-standards"
+name = "SDD Interaction Standards"
+short_description = "Define e audita padrões de comunicação com usuários."
+version = 1
+
+[[works]]
+id = "define-interaction-standards"
+category = "production"
+description = "Criar ou revisar a fundação de interação e as decisões de comunicação do projeto."
+startup_prompt = """
+Defina ou revise os padrões de comunicação com usuários.
+project_root: {{workflow.project_root}}
+channels: {{workflow.channels}}
+scope: {{workflow.scope}}
+source_paths: {{workflow.source_paths}}
+request: {{workflow.request}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "foundation_ready"
+description = "A fundação e os documentos aplicáveis foram validados e conferidos."
+
+[[works.outputs]]
+id = "foundation_path"
+description = "Caminho da fundação relativo à raiz do projeto."
+
+[[works.outputs]]
+id = "artifact_paths"
+description = "Documentos vigentes do recorte na árvore curada."
+
+[[works.outputs]]
+id = "catalog_version"
+description = "Versão de padrões adotada pelo projeto."
+
+[[works]]
+id = "audit-interaction-standards"
+category = "audit"
+description = "Comparar o comportamento observado com as decisões de interação aplicáveis."
+startup_prompt = """
+Audite as comunicações do recorte e informe os bloqueios.
+project_root: {{workflow.project_root}}
+channels: {{workflow.channels}}
+scope: {{workflow.scope}}
+source_paths: {{workflow.source_paths}}
+task_id: {{workflow.task_id}}
+evidence_paths: {{workflow.evidence_paths}}
+save_report: {{workflow.save_report}}
+save_evidence: {{workflow.save_evidence}}
+request: {{workflow.request}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "audit_completed"
+description = "Os resultados da auditoria foram entregues com evidências e contagem de bloqueios."
+
+[[works.outputs]]
+id = "audit_report"
+description = "Relatório Markdown da auditoria."
+
+[[works.outputs]]
+id = "findings"
+description = "Achados por regra e canal, com localização, evidência, recomendação e indicação de bloqueio."
+
+[[works.outputs]]
+id = "blocking_count"
+description = "Quantidade de violações ou verificações sem evidência de regras obrigatórias aplicáveis."
+
+[[works.outputs]]
+id = "report_path"
+description = "Caminho canônico do relatório quando gravado ou null quando entregue na resposta."

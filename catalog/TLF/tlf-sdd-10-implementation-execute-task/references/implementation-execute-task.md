@@ -73,6 +73,12 @@ Para `INT-*`, combine testes de unidade, componente, integração ou ponta a pon
 
 Confira o diff e os critérios da tarefa. Releia seções exigidas, diagramas e links para documentação. Para código, verifique comportamento, erros, problemas de segurança aparentes, compilação e possíveis regressões. Confronte nomenclatura e comportamento entregue com spec, plano, catálogo, interface, backlog e constituição conforme aplicáveis.
 
+### Auditoria da comunicação alterada
+
+Antes de confirmar a conclusão de mudança relevante em GUI, console, relatórios, e-mails ou notificações, chame `audit-interaction-standards` do especialista `tlf-sdd-interaction-standards` pelo executor BigHeads. Envie `project_root`, `task_id`, `scope` e os canais pertinentes, com `source_paths`, `evidence_paths` ou `request` para situar os contratos, comandos e evidências. Use entrega em leitura na chamada padrão. Veja a [referência da auditoria](../../tlf-sdd-interaction-standards/references/audit.md).
+
+Exija o resultado real `audit_completed` e `blocking_count = 0` para marcar os itens dependentes como concluídos. Violação de regra obrigatória e falta de evidência de regra obrigatória bloqueiam a conclusão. Corrija o que for autorizado, ou registre a execução parcial ou bloqueada conforme os efeitos observados. Considere a ausência do executor ou do resultado como verificação pendente. Achados consultivos entram nas observações e deixam os demais critérios de conclusão determinarem o estado. Para canal legado sem fundação, use os contratos já aprovados e registre a lacuna. Encaminhe correções documentais ao curador.
+
 ## 7. Executar lint e build
 
 Execute os comandos padrão aplicáveis. Se o projeto não documentar comandos, use os que o stack e os componentes instalados sustentarem, como `npm test`, `npx tsc --noEmit`, `pytest`, `ruff check .`, `mvn verify`, `./gradlew build`, `dotnet test`, `go vet ./...` ou `cargo clippy`. Limite os comandos ao projeto ou módulo relevante e declare por que são aplicáveis.

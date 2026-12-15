@@ -27,6 +27,12 @@
 |------------|------------------|---------------------|-------------------|-------|
 | SURF-WEB-ADMIN | FULL/PARTIAL/DEFERRED/N/A | [language, framework and runtime] | [real path] | [design system or constraints] |
 
+## Comunicação com o usuário
+
+| Canal | Situação | Recorte |
+|-------|----------|--------|
+| [gui, console, reports, emails ou notifications] | [NEW ou EXISTING] | [Fluxo afetado e referência à fundação quando houver] |
+
 ## Constitution Check
 
 *GATE: Deve passar antes do Phase 0. Rechecar após Phase 1.*
