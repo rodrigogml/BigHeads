@@ -1,0 +1,44 @@
+# Diálogos de mensagem
+
+Use este contrato para `gui.message-dialogs` quando o fluxo exigir uma decisão explícita ou que a pessoa tome ciência antes de continuar. Mensagens tratáveis no campo, painel ou fluxo permanecem no contexto correspondente. Registre em `gui.md` os tipos e as superfícies de uso. Vincule o conteúdo localizado de `messages.md` ao título, à causa, ao efeito e ao próximo passo apresentado.
+
+## Tipos e ações
+
+| Tipo | Quando usar | Ações e foco inicial |
+|---|---|---|
+| Informação importante | Há uma informação que precisa ser reconhecida para que a pessoa prossiga com o contexto correto. | **Entendi** ou **Fechar**. Dê foco à ação quando a mensagem for breve e ao início do conteúdo quando a leitura vier primeiro. |
+| Aviso | Há uma consequência relevante ou uma condição que requer atenção, como alterações ainda não salvas. | Use **Entendi** para ciência. Quando houver decisão, nomeie as consequências e inicie na saída segura. Para descarte de rascunho, ofereça **Continuar editando** e **Descartar alterações** com foco em **Continuar editando**. |
+| Confirmação comum | Uma ação deliberada requer decisão explícita, como reabrir um chamado. | **Cancelar** e o nome da ação, como **Reabrir chamado**. Inicie em **Cancelar**. |
+| Confirmação destrutiva | A ação pode excluir dados, revogar acesso ou causar outra perda relevante. | **Cancelar** e a ação explícita com [estilo de perigo](../buttons.md), como **Excluir 3 registros**. Inicie em **Cancelar**. Identifique o alvo, a quantidade em operações em lote, a consequência e a possibilidade de reversão quando conhecida. |
+| Erro | Uma operação falhou e a pessoa precisa entender a causa ou o próximo passo possível. | **Fechar**, **Voltar** ou uma recuperação pertinente. Dê foco à saída segura ou ao início de um conteúdo que precise ser lido primeiro. Na variante recuperável, use **Cancelar** e **Retentar**, com foco em **Cancelar**, quando repetir for seguro. Na falha inesperada, descreva o efeito em termos compreensíveis e apresente um protocolo de suporte quando existir. |
+| Validação | Problemas em vários campos, abas ou seções exigem um resumo navegável para facilitar a correção. | Inicie no primeiro problema. A seleção de um item abre sua região e conduz ao campo. Disponibilize **Fechar** para voltar ao formulário com os valores preservados. |
+
+Escolha o tipo pela intenção do fluxo. Uma confirmação destrutiva conserva seu tipo mesmo quando tiver uma opção de reversão. Em avisos com decisão, o rótulo da saída segura deve indicar o que a pessoa continua fazendo. Em erros, prefira uma ação nomeada pelo próximo passo disponível quando ele for conhecido. Para a variante de falha inesperada, mantenha os diagnósticos internos no registro técnico e apresente somente informações de suporte apropriadas à pessoa.
+
+## Confirmação, cancelamento e processamento
+
+- Registre resultados distintos para reconhecer a mensagem, confirmar, cancelar, fechar, solicitar nova tentativa e escolher um problema de validação. A confirmação representa a intenção de executar a ação apresentada. Antes de executar, confira se alvo, versão e contexto continuam válidos. Se a seleção, a versão ou a consequência tiver mudado, descarte a intenção anterior e apresente a decisão atualizada.
+- Cancelar encerra a decisão pendente, preservando a seleção e o rascunho. Fechar encerra a leitura pelo caminho seguro. Quando o fluxo exigir registro explícito de ciência, reserve esse resultado à ação **Entendi**. O botão **X**, quando existir, usa a mesma saída segura. O clique no fundo mantém a modal aberta e a decisão em espera.
+- Ao confirmar uma ação assíncrona, previna nova ativação enquanto a operação estiver em curso. Se o diálogo permanecer aberto, aplique o [processamento no acionador](../fundamental-components.md#processamento-em-botão-ou-link), com estado anunciado, caixa estável e dica contextual. Ofereça cancelamento durante a execução quando a operação suportar um cancelamento real e informe seu efeito.
+- Ofereça **Retentar** quando houver uma repetição segura e um próximo passo útil. Em uma gravação de resultado incerto, consulte ou reconcilie o estado antes de oferecer outra tentativa. Se o efeito já estiver confirmado, informe o resultado observado e siga o fluxo aplicável. Se a tentativa falhar, apresente a causa atual e preserve o contexto relevante.
+
+## Foco, teclado e fila
+
+- A modal ativa contém o foco e recebe os atalhos. Mantenha o fundo inerte enquanto o diálogo estiver ativo. `Tab` e `Shift+Tab` percorrem seus elementos operáveis. `Enter` e `Espaço` ativam o controle em foco conforme a sua semântica, respeitando campos editáveis e composição de texto. `Ctrl+Enter` aciona somente um [primário elegível](../buttons.md) da modal ativa. Suspenda o atalho quando faltar um primário elegível. Reserve a confirmação destrutiva à ativação deliberada da ação explícita, inclusive pelo teclado quando o botão de perigo estiver focado.
+- `Escape` atua primeiro no controle sobreposto que tiver seu próprio fechamento, como um seletor aberto dentro da modal. Com o diálogo como contexto ativo, ele equivale a **Cancelar** nas decisões e à ação de saída nas mensagens de ciência ou com fechamento único. Durante o processamento, respeite a disponibilidade da saída e preserve o estado pendente se a operação exigir que o diálogo permaneça aberto.
+- Use uma fila central, com apenas um diálogo de mensagem ativo por contexto. Valide o alvo e o contexto antes de apresentar a próxima solicitação. Ao trocar de tela ou registro, descarte as solicitações obsoletas, inclusive a ativa quando ela perder o contexto. Ignore, para fins de apresentação, resultados atrasados que pertencerem ao fluxo anterior. Quando outro diálogo assumir o fluxo, encaminhe o foco para ele.
+- Ao fechar, retorne ao acionador quando ainda existir, estiver disponível e pertencer ao mesmo contexto. Se uma exclusão remover o acionador, use o próximo registro ou o cabeçalho da lista conforme o estado da superfície. Se a pessoa selecionou um problema de validação, o campo revelado recebe foco. Se o alvo tiver deixado de existir, use o resumo ou outro destino pertinente no formulário e anuncie a situação.
+
+## Conteúdo, validação e acessibilidade
+
+- O título identifica a decisão ou o problema. O corpo indica o alvo, o efeito e o próximo passo em texto localizado. Associe título e descrição à modal e indique urgência também por semântica, texto ou ícone com significado acessível. Reserve o anúncio de alerta urgente para casos que exigirem atenção imediata. Siga o contrato de [apresentação de mensagens](../fundamental-components.md#apresentação-de-mensagens).
+- No diálogo de validação, use a mesma fonte de problemas do [formulário](form.md), preservando as mensagens junto aos campos. Como padrão, apresente inicialmente os três primeiros problemas. Quando existirem outros, mostre a contagem e ofereça **Mostrar todos**. Relacione cada item acionável ao identificador estável do campo, revele a aba ou seção pertinente e mova o foco quando o campo estiver disponível. Mantenha problemas sem campo associado no resumo, com a orientação correspondente e um alvo para o foco inicial se um deles for o primeiro.
+- Em larguras estreitas e com zoom, mantenha legíveis a mensagem, os indicadores de urgência e os nomes das ações. Permita rolagem do conteúdo comprido sem perder acesso às ações e mantenha a região focada visível.
+
+## Critérios de aceitação
+
+1. Abra cada tipo adotado com ponteiro e teclado. Confira o título, a descrição, o foco inicial, a ordem de navegação, o anúncio de urgência e o alcance das ações em largura estreita e com zoom.
+2. Abra uma confirmação destrutiva e pressione `Enter` com o foco inicial. Confira a saída segura. Reabra para testar `Ctrl+Enter` e confirme que apenas um primário elegível da modal pode receber o atalho. A ação de perigo e os comandos de fundo permanecem protegidos. Para confirmar, focalize o botão de perigo e acione-o de forma deliberada.
+3. Em um fluxo com controle sobreposto, pressione `Escape` duas vezes. Confira o fechamento do controle e depois o cancelamento ou fechamento do diálogo. Teste também o clique no fundo, o botão **X** quando houver e a preservação do rascunho.
+4. Teste alteração do alvo ou da versão entre abertura e confirmação. Retenha uma solicitação na fila e troque de tela antes que ela seja mostrada. Sob processamento, tente repetir o comando e exercite falha e retomada. Em um resultado incerto, verifique a reconciliação antes de retentar.
+5. Valide um formulário com mais de três problemas, incluindo um em aba recolhida e um sem campo. Confira a contagem, **Mostrar todos**, a navegação para o campo e o destino alternativo se ele desaparecer. Para uma ação que remover o acionador, verifique o retorno do foco ao próximo registro ou ao cabeçalho da lista.

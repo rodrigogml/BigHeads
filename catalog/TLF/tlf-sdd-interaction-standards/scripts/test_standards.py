@@ -660,6 +660,52 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(finding["rule_id"], finding["state"]) for finding in report["findings"]],
                          [("gui.loading", "nonconforming")])
 
+    def test_v12_routes_message_dialogs_only_for_gui(self):
+        prior = standards.catalog(11)
+        current = standards.catalog(12)
+        self.assertEqual(current["components"], {**prior["components"], "message-dialogs": "Diálogos de mensagem"})
+        self.assertEqual(current["rules"][:-1], prior["rules"])
+        self.assertEqual(current["rules"][-1]["id"], "gui.message-dialogs")
+
+        document = "components/message-dialogs.md"
+        self.assertNotIn(document, standards.draft(["gui"]))
+        self.assertNotIn("gui.message-dialogs", "".join(standards.draft(["console"]).values()))
+        for channels, version in ((["gui"], 11), (["console"], 12)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("message-dialogs",))
+
+        draft = standards.draft(["gui"], components=("message-dialogs",))
+        self.assertIn(f"[Diálogos de mensagem]({document})", draft["gui.md"])
+        self.assertIn("| gui.message-dialogs | pending | required |", draft["gui.md"])
+        self.assertIn("`gui.message-dialogs`", draft[document])
+        self.assertIn("### Foco, atalhos e fila", draft[document])
+
+    def test_v12_publishes_and_audits_message_dialog_capabilities(self):
+        rule = "gui.message-dialogs"
+        document = "components/message-dialogs.md"
+        documents = self.textual_documents(["gui"], components=("message-dialogs",))
+        documents[document] = documents[document].replace("| contrato |", "| retorno-de-foco |") + (
+            "| gui.message-dialogs | cancelamento-seguro | confirmed | Escape cancela. | "
+            "Pressione Escape na confirmação de exclusão. | Demonstração registrada. |\n")
+        without_component = {name: content for name, content in documents.items() if name != document}
+        with self.assertRaisesRegex(ValueError, "Documento aplicável ausente: components/message-dialogs\\.md"):
+            self.publish(without_component)
+
+        result = self.publish(documents)
+        path = (standards.BASE / document).as_posix()
+        self.assertIn(path, result["artifact_paths"])
+        self.assertEqual([item["capability"] for item in result["component_capabilities"][path]],
+                         ["retorno-de-foco", "cancelamento-seguro"])
+        checks = [*self.all_checks("gui"), self.check("gui", rule, capability="retorno-de-foco"),
+                  self.check("gui", rule, "nonconforming", "Escape disparou a exclusão.",
+                             capability="cancelamento-seguro")]
+        payload = {"scope": "Diálogo de exclusão", "channels": ["gui"], "checks": checks}
+        report = standards.audit(self.root, payload, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in report["findings"]],
+                         [(rule, "cancelamento-seguro", "nonconforming")])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

@@ -58,6 +58,10 @@
 
 <!-- Para gui.loading, registre cada região ou ação aplicável, a posição do indicador, o alcance do bloqueio e a retomada. Para botões e links, indique como preservar a geometria e apresentar a dica obrigatória enquanto a ação estiver indisponível. Justifique o bloqueio em modal quando a aplicação inteira precisar ficar indisponível. -->
 
+## Diálogos de mensagem
+
+<!-- Para gui.message-dialogs, registre por superfície os tipos adotados, a ação segura inicial, o efeito de fechar ou cancelar e a restauração do foco. Detalhe a interação no contrato aplicável e registre as mensagens localizadas em messages.md. -->
+
 ## Componentes básicos
 
 | Componente | Onde se aplica | Comportamento e fonte | Verificação |

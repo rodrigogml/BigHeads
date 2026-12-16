@@ -16,6 +16,8 @@
 
 <!-- Registre a passagem de identidade e parâmetros até a frase completa. Cite a apresentação compartilhada e a região escolhida pela interação, como campo, resumo de validação, diálogo ou outro canal. -->
 
+<!-- Quando houver diálogos de mensagem, registre título, corpo e rótulos de ação, incluindo parâmetros de alvo e consequência. As regras de acionamento e foco pertencem ao contrato na GUI. -->
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |

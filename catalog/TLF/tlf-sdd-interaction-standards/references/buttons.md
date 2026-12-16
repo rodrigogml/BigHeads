@@ -12,6 +12,8 @@ A tela pode ter somente ações gerais ou de risco quando o fluxo dispensar uma 
 
 Quando a ação estiver em execução, aplique o [contrato de processamento no acionador](fundamental-components.md#processamento-em-botão-ou-link). Bloqueie a repetição, mantenha o indicador dentro do botão com as mesmas dimensões e ofereça o tooltip de processamento mesmo com a ação desabilitada.
 
+Nos [diálogos de mensagem](components/message-dialogs.md), reserve a confirmação destrutiva à ativação deliberada do botão de perigo e mantenha o atalho de primário restrito ao controle elegível do diálogo.
+
 Toggle buttons, controles de barras de ferramentas e botões sem borda, com ícone, texto ou ambos, seguem contratos próprios de estilo e interação. Registre suas variantes conforme o design system. Preserve a semântica e a identificação acessível da ação.
 
 ## Auditoria

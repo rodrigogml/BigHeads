@@ -1,0 +1,19 @@
+{
+  "version": 12,
+  "extends": 11,
+  "components": {
+    "message-dialogs": "Diálogos de mensagem"
+  },
+  "rules": [
+    {
+      "id": "gui.message-dialogs",
+      "document": "gui",
+      "component": "message-dialogs",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use diálogos de mensagem para decisões ou ciência necessárias. Escolha o tipo pelo efeito, informe a consequência e defina ações, cancelamento, foco inicial, atalhos e destino do foco. Revalide o contexto antes de executar a decisão e só ofereça retentativa quando repetir for seguro.",
+      "check": "Exercite a ação segura, Escape, clique no fundo, proteção de atalhos, retorno de foco, validação em uma região oculta e retentativa após resultado incerto, conforme os tipos aplicáveis. Confirme que uma decisão superada não produz uma ação.",
+      "options": ["informação importante", "aviso", "confirmação comum", "confirmação destrutiva", "erro", "validação"]
+    }
+  ]
+}
