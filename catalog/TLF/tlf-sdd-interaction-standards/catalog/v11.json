@@ -1,0 +1,28 @@
+{
+  "version": 11,
+  "extends": 10,
+  "components": {
+    "language-selection": "Seleção de idioma"
+  },
+  "rules": [
+    {
+      "id": "gui.language-selection",
+      "document": "gui",
+      "component": "language-selection",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando houver seletor de idioma da interface, separe a intenção, a preferência salva e o idioma efetivo. Defina o catálogo, a apresentação, a navegação, a preparação, a aplicação e a recuperação, preservando rascunhos e as demais preferências regionais.",
+      "check": "Exercite seleção, foco e estados disponíveis. Confira a troca efetiva, a preservação do contexto, a falha de preparação, a aplicação pendente e o descarte de respostas superadas conforme as modalidades adotadas.",
+      "options": ["aplicação na sessão", "aplicação com preferência local", "aplicação com preferência da conta"]
+    },
+    {
+      "id": "gui.loading",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Carregue conteúdo no corpo que o exibirá. Durante o processamento de uma ação, desabilite temporariamente o botão ou link, indique a espera dentro do próprio controle e ofereça tooltip obrigatório para explicar a indisponibilidade. Preserve dimensões e espaçamentos. Use modal somente quando toda a interface precisar ficar bloqueada.",
+      "check": "Compare região e dimensões antes, durante e após a espera. Verifique a dica, o nome acessível, o bloqueio de clique, teclado e atalhos, o retorno após êxito ou falha e a contenção de foco e de ações quando houver modal.",
+      "options": ["carregamento no conteúdo", "processamento no acionador", "modal de bloqueio integral"]
+    }
+  ]
+}

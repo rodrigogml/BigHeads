@@ -10,6 +10,8 @@ Registre a política de botões gerais em `gui.md` a partir do catálogo v6. Map
 
 A tela pode ter somente ações gerais ou de risco quando o fluxo dispensar uma ação principal. Uma modal define sua ação principal no próprio contexto e protege a tela de fundo conforme a política de [atalhos](visual-guidelines.md). `Ctrl+Enter` usa o mesmo fluxo de validação e execução do botão visível e respeita permissões, disponibilidade, processamento e composição de texto. Registre as variações aprovadas por plataforma. Para validação corrigível, preserve o padrão de orientar a pessoa ao acionar o botão.
 
+Quando a ação estiver em execução, aplique o [contrato de processamento no acionador](fundamental-components.md#processamento-em-botão-ou-link). Bloqueie a repetição, mantenha o indicador dentro do botão com as mesmas dimensões e ofereça o tooltip de processamento mesmo com a ação desabilitada.
+
 Toggle buttons, controles de barras de ferramentas e botões sem borda, com ícone, texto ou ambos, seguem contratos próprios de estilo e interação. Registre suas variantes conforme o design system. Preserve a semântica e a identificação acessível da ação.
 
 ## Auditoria

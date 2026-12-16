@@ -16,6 +16,8 @@ Registre o tipo de valor, a regra de preenchimento e a fonte do catálogo ou da 
 - Na variante editável, abra com foco na opção atual habilitada ou na primeira disponível. Setas e Home/End navegam, Enter ou Espaço confirma e Escape fecha e devolve foco ao acionador. Preserve o nome apresentado quando houver bandeira ou outro ícone.
 - Em somente leitura, mantenha o nome legível, focável e copiável. Retire menu, acionador e decoração de escolha. Vincule a mudança à preparação dos recursos e ao momento de aplicação efetiva. A seleção no formulário altera a proposta de idioma.
 
+Para um comando que altera o idioma da interface fora do fluxo de formulário, use [Seleção de idioma](language-selection.md).
+
 ## Região
 
 - Use o catálogo publicado de perfis regionais para números, moeda e dados temporais. Apresente os nomes reconhecíveis pelo usuário e publique o código canônico da região selecionada. Preserve idioma e fuso como preferências independentes. Declare o comportamento de códigos inválidos, indisponíveis e previamente salvos.

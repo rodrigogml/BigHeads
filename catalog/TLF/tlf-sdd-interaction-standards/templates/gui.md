@@ -38,6 +38,8 @@
 
 <!-- Quando houver, registre fontes de opções por dimensão, códigos, rótulos, disponibilidade e tratamento de opções salvas despublicadas. -->
 
+<!-- Para gui.language-selection, indique as superfícies com seletor global, a política de aplicação e persistência e o contrato aplicável. -->
+
 ## Entrada e composição de texto
 
 <!-- Registre por tipo de campo o teclado, a máscara, o valor canônico e o tratamento do vazio. Defina foco, seleção, colagem, composição, momento de validação, associação de erros externos e preservação do valor ao limpar a validação. -->
@@ -51,6 +53,10 @@
 | `default` | Comandos gerais do sistema. |
 
 <!-- Registre componentes, tokens, variações de teclado aprovadas e os contratos próprios de toggle buttons, barras de ferramentas e botões sem borda. -->
+
+## Carregamento e processamento
+
+<!-- Para gui.loading, registre cada região ou ação aplicável, a posição do indicador, o alcance do bloqueio e a retomada. Para botões e links, indique como preservar a geometria e apresentar a dica obrigatória enquanto a ação estiver indisponível. Justifique o bloqueio em modal quando a aplicação inteira precisar ficar indisponível. -->
 
 ## Componentes básicos
 

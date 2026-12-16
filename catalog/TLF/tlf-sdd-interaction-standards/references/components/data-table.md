@@ -28,7 +28,7 @@ Para busca ou filtros, aplique o [contrato de busca e filtros](filter.md). Defin
 
 ## Apresentação e ordem manual
 
-- Nomeie tabela, colunas, linhas e controles de marcação de forma acessível. Distinga tabela informativa e grade navegável na semântica da plataforma. Apresente legenda, estado vazio, carregamento e status no contexto da tabela. Declare se a moldura é independente ou embutida. Preserve foco, cabeçalho, largura e marcação com carregamento progressivo ou virtualização.
+- Nomeie tabela, colunas, linhas e controles de marcação de forma acessível. Distinga tabela informativa e grade navegável na semântica da plataforma. Apresente legenda, estado vazio e status no contexto da tabela. Apresente o [carregamento de conteúdo](../fundamental-components.md#carregamento-no-corpo) no próprio corpo da tabela. Declare se a moldura é independente ou embutida. Preserve foco, cabeçalho, largura e marcação com carregamento progressivo ou virtualização.
 - Formate valores conforme tipo e preferências do projeto. Trunque conteúdo comprido sem alterar a largura da coluna. Em célula com imagem e texto, mantenha imagem fixa e texto flexível na mesma linha. Use alternativa localizada para imagem informativa e isole a direção de valores inseridos conforme os [contratos comuns](../fundamental-components.md).
 - Em reordenação manual, indique o alvo de inserção e acompanhe a rolagem nas extremidades. Envie a identidade movida e a da linha antes da qual inserir, com destino explícito para o final. Ignore origem inválida, destino removido durante o gesto, posição inalterada ou gesto cancelado. Após aplicação, devolva foco e cursor à identidade movida e preserve as marcas. Garanta uma alternativa ao arraste por teclado e toque quando a operação for aplicável.
 

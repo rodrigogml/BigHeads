@@ -358,7 +358,8 @@ class InteractionStandardsTest(unittest.TestCase):
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
                 "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
                 "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
-                "gui.regional-selectors", "gui.text-input", "gui.button-types", *BASIC_COMPONENT_RULES, *component_rules,
+                "gui.regional-selectors", "gui.text-input", "gui.button-types", "gui.loading",
+                *BASIC_COMPONENT_RULES, *component_rules,
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
@@ -422,7 +423,7 @@ class InteractionStandardsTest(unittest.TestCase):
         draft = standards.draft(channels)
         gui_rows = [line for line in draft["gui.md"].splitlines()
                     if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |",
-                                        "| gui.text-input |", "| gui.button-types |"))]
+                                        "| gui.text-input |", "| gui.button-types |", "| gui.loading |"))]
         basic_prefixes = tuple(f"| {rule} |" for rule in BASIC_COMPONENT_RULES)
         component_prefixes = tuple(f"| {rule['id']} |" for rule in standards.catalog(standards.VERSION)["rules"]
                                    if rule.get("component") and rule["id"] != "gui.text-input")
@@ -439,7 +440,7 @@ class InteractionStandardsTest(unittest.TestCase):
             self.assertEqual(updated["decisions"][name][code], old["decisions"][name][code])
         self.assertEqual(set(standards.gate(self.root, plan)["issues"]), {
             f"Decisão obrigatória pendente: {code}." for code in (
-                "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "gui.button-types",
+                "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "gui.button-types", "gui.loading",
                 "messages.presentation",
             )
         })
@@ -453,6 +454,7 @@ class InteractionStandardsTest(unittest.TestCase):
         approved_gui = draft_gui.replace("gui.field-presentation | pending", "gui.field-presentation | adopted")
         approved_gui = approved_gui.replace("gui.text-input | pending", "gui.text-input | adopted")
         approved_gui = approved_gui.replace("gui.button-types | pending", "gui.button-types | adopted")
+        approved_gui = approved_gui.replace("gui.loading | pending", "gui.loading | adopted")
         approved_gui = approved_gui.replace(gui_rows[1],
             "| gui.regional-selectors | n/a | required | Idioma e região são fixos no cadastro. | Confira a política regional do projeto. |")
         component = self.confirmed_documents(channels, components=("text-field",))
@@ -572,7 +574,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([code for code in current_rules if current_rules[code] != prior_rules[code]], ["gui.appearance"])
         self.assertIn("falha de armazenamento", standards.draft(["gui"], version=9)["gui.md"])
 
-    def test_v10_publishes_filter_contract_and_preserves_existing_components(self):
+    def test_upgrade_publishes_filter_contract_and_preserves_existing_components(self):
         prior_catalog = standards.catalog(9)
         current_catalog = standards.catalog(10)
         self.assertEqual(current_catalog["components"], {**prior_catalog["components"], "filter": "Busca e filtros"})
@@ -596,11 +598,11 @@ class InteractionStandardsTest(unittest.TestCase):
                                  "Deixe um intervalo incompleto. | Falta execução. |\n")
         update = {name: documents[name] for name in ("foundation.md", "gui.md", component)}
         published = self.publish(update, prior["revision"])
-        self.assertEqual(published["catalog_version"], 10)
+        self.assertEqual(published["catalog_version"], standards.VERSION)
         path = (standards.BASE / component).as_posix()
         self.assertEqual(set(published["artifact_paths"]) - set(prior["artifact_paths"]), {path})
         decisions = published["decisions"]["gui.md"]
-        self.assertEqual({code: rule for code, rule in decisions.items() if code != "gui.filter"},
+        self.assertEqual({code: decisions[code] for code in prior["decisions"]["gui.md"]},
                          prior["decisions"]["gui.md"])
         self.assertEqual((self.curated / "components/data-table.md").read_text(encoding="utf-8"),
                          old_documents["components/data-table.md"])
@@ -618,6 +620,45 @@ class InteractionStandardsTest(unittest.TestCase):
             with self.subTest(channels=channels, version=version):
                 with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
                     standards.draft(channels, version=version, components=("filter",))
+
+    def test_v11_routes_language_selection_and_keeps_loading_in_gui(self):
+        prior = standards.catalog(10)
+        current = standards.catalog(11)
+        self.assertEqual(current["components"], {**prior["components"], "language-selection": "Seleção de idioma"})
+        self.assertEqual(current["rules"][:-2], prior["rules"])
+        self.assertEqual([rule["id"] for rule in current["rules"][-2:]], ["gui.language-selection", "gui.loading"])
+
+        console = standards.draft(["console"])
+        self.assertNotIn("gui.loading", "".join(console.values()))
+        self.assertNotIn("gui.language-selection", "".join(console.values()))
+        with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+            standards.draft(["gui"], version=10, components=("language-selection",))
+
+        document = "components/language-selection.md"
+        draft = standards.draft(["gui"], components=("language-selection",))
+        self.assertIn(f"[Seleção de idioma]({document})", draft["gui.md"])
+        self.assertIn("tooltip obrigatório", draft["gui.md"])
+        self.assertIn("`gui.language-selection`", draft[document])
+
+        documents = self.textual_documents(["gui"], components=("language-selection",))
+        with self.assertRaisesRegex(ValueError, "Documento aplicável ausente"):
+            self.publish({name: contents for name, contents in documents.items() if name != document})
+        result = self.publish(documents)
+        self.assertIn((standards.BASE / document).as_posix(), result["artifact_paths"])
+        self.assertEqual(result["decisions"]["gui.md"]["gui.loading"]["state"], "adopted")
+        self.assertNotIn("components/loading.md", "\n".join(result["artifact_paths"]))
+
+    def test_v11_audits_loading_and_language_selection_as_independent_rules(self):
+        self.publish(self.textual_documents(["gui"], components=("language-selection",)))
+        checks = self.all_checks("gui")
+        for check in checks:
+            if check["rule_id"] == "gui.loading":
+                check.update(state="nonconforming", evidence="O botão desabilitado perdeu a dica e mudou de largura.")
+        checks.append(self.check("gui", "gui.language-selection", capability="contrato"))
+        report = standards.audit(self.root, {"scope": "Barra superior", "channels": ["gui"], "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(finding["rule_id"], finding["state"]) for finding in report["findings"]],
+                         [("gui.loading", "nonconforming")])
 
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))

@@ -12,6 +12,8 @@ Para conferir o comportamento efetivo de um componente, consulte o design system
 - **Rádio (`gui.radio`).** Use para alternativas visíveis e mutuamente exclusivas. Declare obrigatoriedade, início vazio, limpeza e opções indisponíveis. Confira nome do grupo, navegação por teclado, foco, exclusividade e tratamento da ausência de valor.
 - **Select (`gui.select`).** Use valores canônicos estáveis com rótulos localizados. Vincule o catálogo e trate o vazio e opções indisponíveis ou removidas. Confira escolha por teclado, validação e a representação legível e copiável do valor salvo em somente leitura.
 
+Para uma ação indisponível enquanto está em execução, use também a [dica obrigatória de processamento](fundamental-components.md#processamento-em-botão-ou-link).
+
 ## Componentes básicos com contrato próprio
 
 | Componente | Regra | Contrato |
@@ -49,6 +51,8 @@ Para conferir o comportamento efetivo de um componente, consulte o design system
 
 - **Configuração de tema (`gui.appearance`).** Registre as opções e o comportamento por superfície em `gui.md`. Use o [contrato de tema e escalas](fundamentals.md#controle-de-tema-e-escalas).
 - **Busca e filtros (`gui.filter`).** Escolha por superfície busca simples, busca textual com sintaxe ou filtro estruturado. Use o [contrato de busca e filtros](components/filter.md) para definir critérios, edição, aplicação e verificação.
+- **Seleção de idioma (`gui.language-selection`).** Use o [contrato do seletor de idioma da interface](components/language-selection.md) para escolhas fora de formulário, aplicação efetiva e recuperação.
+- **Carregamento (`gui.loading`).** Registre em `gui.md` o [contrato de carregamento e processamento](fundamental-components.md#carregamento-e-processamento), incluindo a posição do indicador e o alcance do bloqueio.
 - **Picker (`gui.picker`).** Use o [contrato de pesquisa rápida e seleção avançada](components/picker.md) para escolher registros planos ou hierárquicos. A [fonte e sessão hierárquica](components/hierarchy-session.md) é referência comum do Picker, da Tabela hierárquica e do ComboBox hierárquico.
 
 ## Registro no projeto
