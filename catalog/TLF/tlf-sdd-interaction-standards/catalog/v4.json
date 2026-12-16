@@ -1,0 +1,24 @@
+{
+  "version": 4,
+  "extends": 3,
+  "rules": [
+    {
+      "id": "gui.typography",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare papéis tipográficos, famílias e alternativas por escrita, tamanhos, pesos, entrelinhas e regras de quebra ou truncamento. Vincule os papéis aos tokens e às escalas do projeto.",
+      "check": "Confira fontes, caracteres, legibilidade, quebra, acesso aos comandos e foco nas escritas suportadas e na maior escala aprovada, inclusive em espaço reduzido.",
+      "options": ["fontes nativas", "fontes distribuídas", "famílias e alternativas por escrita"]
+    },
+    {
+      "id": "gui.shortcuts",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare a política de teclado. Registre atalhos próprios por intenção, combinação, plataforma, escopo, disponibilidade em edição e descoberta. Use a mesma validação e confirmação do comando visível.",
+      "check": "Exercite atalhos com superfícies concorrentes, modal ativa, edição e cancelamento de sequências. Confira alvo elegível, permissões, comportamento nativo e acesso à ação pela interface.",
+      "options": ["comportamento nativo", "atalhos locais", "atalhos de aplicação"]
+    }
+  ]
+}

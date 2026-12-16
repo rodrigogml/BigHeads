@@ -334,7 +334,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(set(gui_issues), {
             f"Decisão obrigatória pendente: {code}." for code in (
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
-                "messages.mixed-text", "gui.appearance", "gui.writing-direction",
+                "messages.mixed-text", "gui.appearance", "gui.writing-direction", "gui.typography", "gui.shortcuts",
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
@@ -379,6 +379,61 @@ class InteractionStandardsTest(unittest.TestCase):
             ("console", "foundation.data-formatting"), ("emails", "messages.localization"),
         })
         self.assertEqual(self.files(), snapshot)
+
+    def test_v4_adds_pending_visual_decisions_on_gui_upgrade_and_keeps_existing_choices(self):
+        channels = ["gui", "console"]
+        prior = self.textual_documents(channels, version=3)
+        prior["gui.md"] += ("\n| gui.appearance | gui | SURF-WEB-ADMIN | required | Tema escuro fixo | "
+                            "Abrir cadastro com foco visível | Decisão de aparência aprovada |\n")
+        self.curated.mkdir(parents=True)
+        for name, contents in prior.items():
+            (self.curated / name).write_text(contents, encoding="utf-8")
+        snapshot = self.files()
+        old = standards.validate(self.root)
+        self.assertEqual(old["catalog_version"], 3)
+        plan = self.write_plan("| gui | EXISTING | Cadastro |\n")
+        self.assertFalse(standards.gate(self.root, plan)["blocked"])
+        self.assertTrue(standards.gate(self.root, plan, adoption=True)["blocked"])
+
+        draft = standards.draft(channels)
+        visual_rows = [line for line in draft["gui.md"].splitlines()
+                       if line.startswith(("| gui.typography |", "| gui.shortcuts |"))]
+        draft_gui = prior["gui.md"].replace("## Variações aprovadas",
+            "\n".join(visual_rows) + "\n\n## Variações aprovadas")
+        foundation = prior["foundation.md"].replace("| Versão do catálogo | 3 |", f"| Versão do catálogo | {standards.VERSION} |")
+        updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui}, old["revision"])
+        self.assertEqual(updated["variations"], old["variations"])
+        self.assertEqual(set(standards.gate(self.root, plan)["issues"]), {
+            "Decisão obrigatória pendente: gui.typography.", "Decisão obrigatória pendente: gui.shortcuts.",
+        })
+        console_plan = self.write_plan("| console | NEW | Consulta |\n")
+        self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
+
+        approved_gui = draft_gui.replace(visual_rows[0],
+            "| gui.typography | adopted | required | Use a fonte nativa nas escalas do projeto. | Confira a leitura no cadastro. |")
+        approved_gui = approved_gui.replace(visual_rows[1],
+            "| gui.shortcuts | adopted | required | O cadastro usa o comportamento nativo. | Confira Tab e Escape em edição. |")
+        self.publish({"gui.md": approved_gui}, updated["revision"])
+        self.assertFalse(standards.gate(self.root, self.write_plan("| gui | EXISTING | Cadastro |\n"), adoption=True)["blocked"])
+        for name in ("messages.md", "console.md", "iconography.md"):
+            path = (standards.BASE / name).as_posix()
+            self.assertEqual(self.files()[path], snapshot[path])
+
+    def test_visual_audit_reports_typography_and_shortcut_violations_for_gui(self):
+        self.publish(self.textual_documents(["gui", "console"]))
+        checks = self.all_checks("gui") + self.all_checks("console")
+        for check in checks:
+            if check["rule_id"] == "gui.typography":
+                check.update(state="nonconforming", evidence="Rótulo ampliado cobre o botão de confirmação.")
+            if check["rule_id"] == "gui.shortcuts":
+                check.update(state="nonconforming", evidence="Ctrl+Enter confirmou o cadastro sob a modal.")
+        audit = standards.audit(self.root, {"scope": "Formulário de cadastro", "channels": ["gui", "console"],
+            "checks": checks}, save=False)
+        self.assertEqual(audit["blocking_count"], 2)
+        self.assertEqual({(finding["channel"], finding["rule_id"]) for finding in audit["findings"]}, {
+            ("gui", "gui.typography"), ("gui", "gui.shortcuts"),
+        })
+        self.assertIsNone(audit["report_path"])
 
 
 if __name__ == "__main__":
