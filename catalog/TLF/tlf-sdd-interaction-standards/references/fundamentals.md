@@ -10,6 +10,21 @@ Use tokens compartilhados por papel visual. Identifique superfície, texto, bord
 
 Para `gui.appearance`, observe uma superfície representativa nos temas e escalas pertinentes. Confira contraste, foco visível, estados, leitura e acesso aos comandos quando o texto cresce. Verifique se as telas consomem a fonte de aparência acordada.
 
+## Controle de tema e escalas
+
+A partir da v9, detalhe o controle de configuração visual de `gui.appearance` quando a pessoa puder alterar a aparência. Registre em `gui.md` as superfícies que oferecem esse controle, as opções de cada uma, os padrões, a aplicação e a persistência. Em projetos com aparência fixa, registre a configuração efetiva, sua fonte e os estados que serão verificados.
+
+- **Tema escolhido e tema efetivo.** Declare se a preferência inicial vem do dispositivo ou do projeto e a precedência da escolha explícita. Na referência do Rinos One, o padrão inicial acompanha o dispositivo. O painel rápido oferece Claro e Escuro e indica qual está efetivamente em uso mesmo quando a preferência armazenada é `system`. Uma escolha explícita prevalece sobre o dispositivo. Se o projeto oferecer uma opção para voltar ao modo automático, nomeie-a e declare o que ela passa a seguir.
+- **Escalas e paletas.** Trate tamanho do texto, espaçamento e tamanho dos controles como dimensões independentes. As escolhas de referência são Compacto, Padrão e Confortável para cada dimensão. Declare as medidas afetadas e o valor padrão. Registre separadamente as opções expostas em cada superfície. O painel rápido do Rinos One oferece tema e as três escalas. A paleta é selecionada na tela completa de configurações e usa a mesma fonte visual.
+- **Aplicação e persistência.** A recomendação é aplicar cada escolha imediatamente na superfície e usar uma fonte de estado compartilhada. Quando houver armazenamento, defina o escopo por sessão, dispositivo ou conta, a restauração na abertura e o retorno ao padrão quando a preferência não puder ser lida. Mantenha a aparência escolhida durante a sessão se a gravação estiver indisponível. A mudança visual preserva idioma, localidade, moeda e fuso. Preserve as demais preferências visuais válidas ao recuperar um valor inválido.
+- **Painel e acessibilidade.** Cada instância mantém identificação, abertura e foco próprios. As escolhas efetivas se refletem nas instâncias da mesma superfície de aplicação. Dê nome ao acionador, anuncie se o painel está aberto e transfira o foco ao abri-lo. Organize as escolhas em grupos com rótulo e seleção exclusiva anunciada. Garanta nome acessível aos botões com ícone, foco visível e navegação por `Tab`. Para o painel de referência, `Escape` e clique fora fecham e devolvem foco ao acionador. Mantenha o painel na área útil, com rolagem interna, alinhamento lógico e posição adequada ao espaço disponível em telas pequenas.
+
+Verifique o controle quando aplicável.
+
+1. Abra duas instâncias e altere uma escala por vez. Confira a aplicação imediata, a indicação nas duas instâncias, a preservação das outras escalas e a independência de idioma e preferências regionais.
+2. Exercite início sem preferência, modo do dispositivo e escolha explícita conforme o projeto. Reabra com armazenamento disponível e repita com armazenamento indisponível ou valor inválido. Compare o tema efetivo e as demais preferências preservadas.
+3. Use o painel por teclado e toque nos tamanhos e direções de escrita adotados. Confira o anúncio da escolha, fechamento, retorno do foco, rolagem e acesso a comandos em temas e escalas distintos.
+
 ## Internacionalização
 
 Em `messages.md`, declare o idioma de referência, as línguas de cada canal, a fonte dos textos e a política de disponibilidade. Em projetos com tradução, defina chaves estáveis, parâmetros nomeados, plurais e responsabilidade editorial. Cubra rótulos, ajuda, nomes acessíveis, erros e demais textos novos ou alterados nos idiomas previstos para a entrega. Registre separadamente cobertura e política de recuperação, incluindo ausência de tradução e falha de carregamento.

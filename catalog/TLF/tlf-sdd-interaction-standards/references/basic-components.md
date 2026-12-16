@@ -45,8 +45,9 @@ O Manual `/dev` do Rinos One é a referência destes contratos. Para conferir um
 | Visualizador de mídia | `gui.media-viewer` | [Reprodução e alternativa autorizada](components/media-viewer.md). |
 | Tabela hierárquica | `gui.tree-table` | [Ramos, consulta e ordem entre irmãs](components/tree-table.md). |
 
-## Componente do sistema
+## Componentes do sistema
 
+- **Configuração de tema (`gui.appearance`).** Registre as opções e o comportamento por superfície em `gui.md`. Use o [contrato de tema e escalas](fundamentals.md#controle-de-tema-e-escalas).
 - **Picker (`gui.picker`).** Use o [contrato de pesquisa rápida e seleção avançada](components/picker.md) para escolher registros planos ou hierárquicos. A [fonte e sessão hierárquica](components/hierarchy-session.md) é referência comum do Picker, da Tabela hierárquica e do ComboBox hierárquico.
 
 ## Registro no projeto

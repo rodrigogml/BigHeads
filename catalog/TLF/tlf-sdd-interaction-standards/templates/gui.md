@@ -10,6 +10,8 @@
 
 <!-- Registre temas, padrão inicial, política de preferência, fonte dos tokens e escalas de texto, espaçamento e controles. -->
 
+<!-- Quando houver configuração visual, indique para cada superfície as opções disponíveis, o tema preferido e o efetivo, o momento de aplicação, o escopo de persistência e a recuperação quando ela falhar. Descreva a navegação e como as instâncias refletem a mesma escolha. -->
+
 ## Tipografia
 
 | Papel | Família e alternativas | Tamanho, peso e entrelinha | Escala, quebra e truncamento | Fonte ou referência |

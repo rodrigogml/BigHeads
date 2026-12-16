@@ -1,0 +1,15 @@
+{
+  "version": 9,
+  "extends": 8,
+  "rules": [
+    {
+      "id": "gui.appearance",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare temas, padrão inicial, precedência, tokens e escalas independentes de texto, espaçamento e controles. Quando houver configuração visual, registre as opções por superfície, a aplicação efetiva, a persistência e o comportamento quando o armazenamento estiver indisponível.",
+      "check": "Confira contraste, foco, estados e acesso aos comandos nos temas e escalas aprovados. Quando houver seletor, verifique opções e estado efetivo, aplicação, sincronização entre instâncias, falha de armazenamento e acesso por teclado e em largura reduzida.",
+      "options": ["tema único", "escolha de tema", "preferência do dispositivo"]
+    }
+  ]
+}

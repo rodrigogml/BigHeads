@@ -562,6 +562,28 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
                          [("gui", "gui.data-table")])
 
+    def test_v9_extends_appearance_without_changing_the_adopted_component_contracts(self):
+        prior_catalog = standards.catalog(8)
+        current_catalog = standards.catalog(9)
+        prior_rules = {rule["id"]: rule for rule in prior_catalog["rules"]}
+        current_rules = {rule["id"]: rule for rule in current_catalog["rules"]}
+        self.assertEqual(current_catalog["components"], prior_catalog["components"])
+        self.assertEqual(current_rules.keys(), prior_rules.keys())
+        self.assertEqual([code for code in current_rules if current_rules[code] != prior_rules[code]], ["gui.appearance"])
+        self.assertIn("falha de armazenamento", standards.draft(["gui"], version=9)["gui.md"])
+
+        documents = self.textual_documents(["gui"], version=8, components=("data-table",))
+        for name, contents in documents.items():
+            path = self.curated / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
+        prior = standards.validate(self.root)
+        foundation = documents["foundation.md"].replace("| Versão do catálogo | 8 |", "| Versão do catálogo | 9 |")
+        updated = self.publish({"foundation.md": foundation}, prior["revision"])
+        self.assertEqual(updated["catalog_version"], 9)
+        self.assertEqual(updated["decisions"], prior["decisions"])
+        self.assertEqual(updated["component_capabilities"], prior["component_capabilities"])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",
