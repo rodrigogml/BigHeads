@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from collections import Counter
@@ -139,7 +140,31 @@ def validate_wireframe(spec_path: Path, requirement: str, value: str) -> str | N
     return None
 
 
-def validate(spec_path: Path) -> list[str]:
+def validate_shared_layout(spec_path: Path, value: str, project_root: Path | None) -> str | None:
+    link = re.fullmatch(
+        r"\[[^\]]+\]\(\.\./\.\./interaction-standards/components/layouts\.md#"
+        r"([a-z0-9]+(?:-[a-z0-9]+)*)\)",
+        value,
+    )
+    if not link:
+        return "Shared Layout must link to a heading in the shared layout catalog"
+
+    docs = project_root / "docs-tlf" if project_root is not None else spec_path.parent.parent.parent
+    catalog = docs / "interaction-standards" / "components" / "layouts.md"
+    try:
+        if catalog.resolve() != catalog:
+            return "shared layout catalog must resolve to its canonical location"
+        layouts = extract_section(catalog.read_text(encoding="utf-8-sig"), "## Fichas de layout")
+    except (OSError, RuntimeError, UnicodeError) as exc:
+        return f"cannot read shared layout catalog: {exc}"
+
+    anchor = link[1]
+    if len(re.findall(rf"^### {re.escape(anchor)}[ \t]*$", layouts, re.MULTILINE)) != 1:
+        return f"shared layout heading is missing or ambiguous: #{anchor}"
+    return None
+
+
+def validate(spec_path: Path, project_root: Path | None = None) -> list[str]:
     errors: list[str] = []
     try:
         text = spec_path.read_text(encoding="utf-8")
@@ -244,6 +269,12 @@ def validate(spec_path: Path) -> list[str]:
             if not re.search(rf"^\|\s*{re.escape(state)}\s*\|", block, re.MULTILINE):
                 errors.append(f"{interaction_id} missing canonical state: {state}")
 
+        shared_layout = extract_label(block, "Shared Layout")
+        if shared_layout is not None:
+            layout_error = validate_shared_layout(spec_path, shared_layout, project_root)
+            if layout_error:
+                errors.append(f"{interaction_id} {layout_error}")
+
         wireframe_requirement = (labels.get("Wireframe Requirement") or "").upper()
         if wireframe_requirement not in ALLOWED_WIREFRAME_REQUIREMENTS:
             errors.append(
@@ -283,11 +314,13 @@ def validate(spec_path: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print("Usage: validate-interface-spec.py INTERFACE_SPEC", file=sys.stderr)
-        return 2
-    spec_path = Path(argv[1]).resolve()
-    errors = validate(spec_path)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("interface_spec", type=Path)
+    parser.add_argument("--project-root", type=Path, help="consumer root for shared layout links")
+    args = parser.parse_args(argv[1:])
+    spec_path = args.interface_spec.resolve()
+    project_root = args.project_root.resolve() if args.project_root is not None else None
+    errors = validate(spec_path, project_root)
     if errors:
         print(f"FAIL: {spec_path}", file=sys.stderr)
         for error in errors:

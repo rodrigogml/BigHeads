@@ -133,12 +133,34 @@ def document(
 
 
 class InterfaceSpecValidatorTest(unittest.TestCase):
-    def run_validator(self, content: str) -> subprocess.CompletedProcess[str]:
+    def run_validator(
+        self,
+        content: str,
+        layout_catalog: str | None = None,
+        *,
+        staged: bool = False,
+        local_wireframe: str | None = None,
+    ) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as temporary_directory:
-            spec_path = Path(temporary_directory) / "interface-spec.md"
+            workspace = Path(temporary_directory)
+            project_root = workspace / "project"
+            spec_root = workspace / "staging" if staged else project_root
+            spec_path = spec_root / "docs-tlf" / "interface-design" / "example-feature" / "interface-spec.md"
+            spec_path.parent.mkdir(parents=True)
             spec_path.write_text(content, encoding="utf-8")
+            if layout_catalog is not None:
+                catalog_path = project_root / "docs-tlf" / "interaction-standards" / "components" / "layouts.md"
+                catalog_path.parent.mkdir(parents=True)
+                catalog_path.write_text(layout_catalog, encoding="utf-8")
+            if local_wireframe is not None:
+                wireframe_path = spec_path.parent / local_wireframe
+                wireframe_path.parent.mkdir(parents=True)
+                wireframe_path.write_text("# Review area\n", encoding="utf-8")
+            command = [sys.executable, str(SCRIPT), str(spec_path)]
+            if staged:
+                command.extend(["--project-root", str(project_root)])
             return subprocess.run(
-                [sys.executable, str(SCRIPT), str(spec_path)],
+                command,
                 check=False,
                 capture_output=True,
                 text=True,
@@ -223,6 +245,66 @@ class InterfaceSpecValidatorTest(unittest.TestCase):
                     )
                 ],
             )
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_accepts_link_to_a_shared_layout_heading(self) -> None:
+        content = document(
+            [("SURF-WEB-ADMIN", "WEB", "FULL")],
+            [("INT-WEB-001", "SURF-WEB-ADMIN", "WEB", "NEW")],
+        ).replace(
+            "**Content and Data**:",
+            "**Shared Layout**: [Review area](../../interaction-standards/components/layouts.md#review-area)\n"
+            "**Content and Data**:",
+        )
+        result = self.run_validator(content, "## Fichas de layout\n\n### review-area\n")
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_rejects_broken_shared_layout_links(self) -> None:
+        content = document(
+            [("SURF-WEB-ADMIN", "WEB", "FULL")],
+            [("INT-WEB-001", "SURF-WEB-ADMIN", "WEB", "NEW")],
+        )
+        catalog = "## Fichas de layout\n\n### review-area\n"
+        target = "../../interaction-standards/components/layouts.md"
+        for href, fixture, message in (
+            (target, catalog, "Shared Layout must link to a heading"),
+            ("../layouts.md#review-area", catalog, "Shared Layout must link to a heading"),
+            (f"{target}#review-area", None, "cannot read shared layout catalog"),
+            (f"{target}#missing", catalog, "shared layout heading is missing or ambiguous"),
+            (f"{target}#review-area", "## Exemplos\n\n### review-area\n", "shared layout heading is missing or ambiguous"),
+            (f"{target}#review-area", catalog + "### review-area\n", "shared layout heading is missing or ambiguous"),
+        ):
+            with self.subTest(href=href, fixture=fixture):
+                linked = content.replace(
+                    "**Content and Data**:",
+                    f"**Shared Layout**: [Review area]({href})\n**Content and Data**:",
+                )
+                result = self.run_validator(linked, fixture)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(f"INT-WEB-001 {message}", result.stderr)
+
+    def test_prepared_spec_uses_project_catalog_and_local_wireframe(self) -> None:
+        artifact = "wireframes/review.md"
+        linked_detail = detail(
+            "INT-WEB-001", "SURF-WEB-ADMIN", "WEB",
+            wireframe_requirement="REQUIRED",
+            wireframe=artifact,
+        ).replace(
+            "**Content and Data**:",
+            "**Shared Layout**: [Review area](../../interaction-standards/components/layouts.md#review-area)\n"
+            "**Content and Data**:",
+        )
+        content = document(
+            [("SURF-WEB-ADMIN", "WEB", "FULL")],
+            [("INT-WEB-001", "SURF-WEB-ADMIN", "WEB", "NEW")],
+            [linked_detail],
+        )
+        result = self.run_validator(
+            content,
+            "## Fichas de layout\n\n### review-area\n",
+            staged=True,
+            local_wireframe=artifact,
         )
         self.assertEqual(0, result.returncode, result.stderr)
 

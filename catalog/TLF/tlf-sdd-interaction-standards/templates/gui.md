@@ -4,6 +4,8 @@
 
 <!-- Referencie o catálogo de superfícies, o design system, a navegação, os modelos e as variações por dispositivo. -->
 
+<!-- Registre navegação e adaptação gerais aqui. Quando houver composições reutilizáveis, indique as superfícies que as usam e vincule o Catálogo de layouts em Contratos de componentes. Para composições exclusivas, registre a decisão nesta seção ou na especificação de interface da feature. -->
+
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
 ## Temas, tokens e escalas

@@ -754,6 +754,59 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in report["findings"]],
                          [(rule, "permanencia-minima", "nonconforming")])
 
+    def test_v14_drafts_project_layout_catalog_only_when_selected_for_gui(self):
+        prior = standards.catalog(13)
+        current = standards.catalog(14)
+        self.assertEqual(current["components"], {**prior["components"], "layouts": "Catálogo de layouts"})
+        self.assertEqual(current["rules"][:-1], prior["rules"])
+        self.assertEqual(current["rules"][-1]["id"], "gui.layout-composition")
+
+        document = "components/layouts.md"
+        self.assertNotIn(document, standards.draft(["gui"]))
+        self.assertNotIn("gui.layout-composition", "".join(standards.draft(["console"]).values()))
+        for channels, version in ((["gui"], 13), (["console"], 14)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("layouts",))
+
+        draft = standards.draft(["gui"], components=("layouts",))
+        self.assertIn(f"[Catálogo de layouts]({document})", draft["gui.md"])
+        self.assertIn("| gui.layout-composition | pending | required |", draft["gui.md"])
+        self.assertIn("## Índice de layouts", draft[document])
+        self.assertIn("## Fichas de layout", draft[document])
+
+    def test_v14_can_share_layouts_without_changing_navigation_decisions(self):
+        initial = self.publish(self.textual_documents(["gui"]))
+        self.assertEqual(initial["decisions"]["gui.md"]["gui.layout-composition"]["state"], "n/a")
+        document = "components/layouts.md"
+        path = (standards.BASE / document).as_posix()
+        self.assertNotIn(path, initial["artifact_paths"])
+
+        documents = self.textual_documents(["gui"], components=("layouts",))
+        documents[document] = documents[document].replace(
+            "## Fichas de layout",
+            "| [Triagem em painéis](#triagem-em-paineis) | Revisar solicitações | SURF-WEB | planned | Plano aprovado |\n\n"
+            "## Fichas de layout").replace("### identificador-do-layout", "### triagem-em-paineis")
+        documents[document] = documents[document].replace("| contrato |", "| ordem-de-leitura |") + (
+            "| gui.layout-composition | painel-opcional | planned | Recolha a região vazia. | "
+            "Abra a listagem sem seleção. | Roteiro de validação. |\n")
+        with self.assertRaisesRegex(ValueError, r"Documento aplicável ausente: components/layouts\.md"):
+            self.publish({"gui.md": documents["gui.md"]}, initial["revision"])
+
+        result = self.publish({"gui.md": documents["gui.md"], document: documents[document]}, initial["revision"])
+        self.assertIn(path, result["artifact_paths"])
+        self.assertEqual((self.root / path).read_text(encoding="utf-8"), documents[document])
+        for code in ("gui.page-layout", "gui.responsive"):
+            self.assertEqual(result["decisions"]["gui.md"][code], initial["decisions"]["gui.md"][code])
+        self.assertEqual([item["capability"] for item in result["component_capabilities"][path]],
+                         ["ordem-de-leitura", "painel-opcional"])
+        checks = [*self.all_checks("gui"), self.check("gui", "gui.layout-composition", capability="ordem-de-leitura")]
+        audit = standards.audit(self.root, {"scope": "Listagem operacional", "channels": ["gui"], "checks": checks},
+                                save=False)
+        self.assertEqual(audit["blocking_count"], 1)
+        self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in audit["findings"]],
+                         [("gui.layout-composition", "painel-opcional", "unverified")])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

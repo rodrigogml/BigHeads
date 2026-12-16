@@ -33,6 +33,7 @@ Consulte a seção Comunicação com o usuário do plano e a [fundação vigente
 Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
 
 - `docs-tlf/planning/interaction-surfaces.md` para IDs e decisões por superfície.
+- `docs-tlf/interaction-standards/gui.md` e o catálogo de layouts da fundação, quando indicado, para as composições compartilhadas aplicáveis à feature.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - `docs-tlf/planning/<feature-short-name>/contracts/*.md` e `data-model.md` para contratos e dados.
 - Telas, componentes, rotas, menus, comandos e handlers existentes no escopo.
@@ -80,14 +81,19 @@ Para cada `INT-*`, detalhe:
 - Estados `initial`, `loading`, `empty`, `ready`, `processing`, `success`, `validation-error`, `remote-error`, `offline`, `access-denied` e `partial-stale`. Registre a apresentação, as ações e a transição de saída. Para estados inaplicáveis, use `N/A — motivo`.
 - Responsividade e adaptação, métodos de entrada, acessibilidade e localização.
 - Componentes e tokens reutilizados ou novos e a origem do design system.
+- Layout compartilhado, quando aplicável. Em `Shared Layout`, vincule a ficha pelo identificador estável, por exemplo, `[Área de revisão](../../interaction-standards/components/layouts.md#area-de-revisao)`. Registre neste `INT-*` o conteúdo das regiões, os estados, a adaptação e as variações da feature. Em uma composição própria da feature ou sem catálogo compartilhado, omita o campo e descreva a composição no detalhe da interação.
 - Integrações, operações e campos consumidos, telemetria e exclusões de dados sensíveis. Aponte o contrato técnico para definições e payloads completos.
 - Necessidade e localização do wireframe e vínculo com stories, requisitos, critérios de sucesso e contratos.
 
 Use [interfaces gráficas](graphical-ui.md) para web, mobile e desktop, e [CLI e TUI](cli-tui.md) para terminal. Aplique [rastreabilidade](traceability.md) a todas as superfícies e interações. Na tabela `Traceability`, cada interação deve mapear para pelo menos uma story ou requisito funcional e para o contrato pertinente quando houver consumo externo.
 
+Se a feature exigir um novo layout compartilhado ou uma mudança material num contrato aprovado, encaminhe a necessidade ao SDD Interaction Standards, com as superfícies, as razões e o impacto da mudança. O catálogo é insumo de leitura. Use `needs_creator` se faltar uma decisão indispensável para especificar o recorte.
+
 ## Etapa 6 — Wireframes
 
 Exija wireframe de baixa fidelidade para tela gráfica nova, alteração estrutural de layout, mudança de navegação ou hierarquia e transformação responsiva que não fique inequívoca em texto. Mudanças isoladas de texto, validação ou estilo simples e CLI/TUI podem ser especificadas em texto. Para uma TUI cuja organização não esteja clara, use a referência de terminal para considerar um mapa textual.
+
+Quando o wireframe usar um layout compartilhado, identifique suas regiões e ilustre o preenchimento, as adaptações e as variações da feature.
 
 Registre `REQUIRED`, `OPTIONAL` ou `N/A` por interação. Para `REQUIRED`, inclua o diagrama no próprio detalhe com `**Wireframe**: EMBEDDED` ou use o caminho relativo do arquivo em `wireframes/`. Verifique que o diagrama incorporado existe e que o arquivo externo, quando usado, resolve dentro da pasta de wireframes da feature. Anote o ID da interação, as regiões e os estados relevantes. A especificação textual governa o comportamento e o wireframe ilustra a organização.
 
@@ -104,11 +110,12 @@ Além da validação estrutural, confira semanticamente:
 - Cada superfície `FULL` ou `PARTIAL` tem ao menos um `INT-*`, e diferenças entre canais estão fundamentadas.
 - Cada item de inventário tem detalhe e rastreabilidade consistente, e os IDs `SURF-*` correspondem ao catálogo.
 - Todos os estados canônicos foram definidos ou têm justificativa, e as regras de acessibilidade, entrada, responsividade e localização são verificáveis.
+- Cada vínculo em `Shared Layout` aponta para a ficha aplicável no catálogo do projeto. As regiões, os estados e as variações declarados para a interação são coerentes com a ficha.
 - Cada wireframe obrigatório realmente existe como diagrama ou arquivo e está associado à interação certa.
 - As decisões respeitam spec, plano, constituição e contratos. Os links para insumos e artefatos apontam para arquivos conferidos.
 - A especificação está livre de `TODO`, placeholders e `[NEEDS CLARIFICATION]` e o `Validation Summary` corresponde à revisão.
 
-Prepare e valide o conjunto antes de publicar. Um conjunto preparado em área temporária de trabalho deve usar os mesmos caminhos relativos entre spec e wireframes. Revise também os links no destino final. Corrija falhas no escopo e repita as verificações afetadas. Se o Python ou o script estiver indisponível, use `failed`. Se uma decisão externa impedir a validação, use `needs_creator` com o impedimento.
+Prepare e valide o conjunto antes de publicar. Um conjunto preparado em área temporária de trabalho deve usar os mesmos caminhos relativos entre spec e wireframes. Para conferir um `Shared Layout` nessa etapa, acrescente `--project-root "<raiz-do-projeto>"` ao comando. O validador consulta o catálogo na raiz consumidora e resolve os wireframes a partir da spec preparada. No destino final, a raiz é inferida pelo caminho canônico da spec. Revise também os links no destino final. Corrija falhas no escopo e repita as verificações afetadas. Se o Python ou o script estiver indisponível, use `failed`. Se uma decisão externa impedir a validação, use `needs_creator` com o impedimento.
 
 Após conferir a autorização e a [curadoria](interface-design-curation.md), grave os arquivos auxiliares antes da spec, preserve o conteúdo fora do escopo e reexecute o validador sobre o documento efetivamente gravado. Se houver mudança concorrente, releia os arquivos e reavalie antes de prosseguir. Se houver falha parcial, informe o que foi gravado e o que ficou pendente. Checklist e backlog dependem da validação estrutural e semântica aprovada.
 

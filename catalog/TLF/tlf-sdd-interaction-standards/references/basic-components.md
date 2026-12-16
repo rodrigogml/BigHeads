@@ -57,6 +57,10 @@ Para uma ação indisponível enquanto está em execução, use também a [dica 
 - **Mensagens toast (`gui.toast-messages`).** Use o [contrato de toasts](components/toast-messages.md) para sucessos confirmados e informações que permitem continuar a tarefa. Defina posição, duração, fila e dispensa.
 - **Picker (`gui.picker`).** Use o [contrato de pesquisa rápida e seleção avançada](components/picker.md) para escolher registros planos ou hierárquicos. A [fonte e sessão hierárquica](components/hierarchy-session.md) é referência comum do Picker, da Tabela hierárquica e do ComboBox hierárquico.
 
+## Layouts do projeto
+
+- **Composição de layouts (`gui.layout-composition`).** Use o [método de descoberta, composição e documentação](components/layouts.md) para registrar arranjos reutilizáveis que atendam às jornadas do próprio sistema. Vincule o catálogo em `gui.md` quando houver composições compartilhadas.
+
 ## Registro no projeto
 
 Para cada regra de componente com contrato próprio adotada ou ajustada, publique um Markdown em `docs-tlf/interaction-standards/components/` e vincule-o na seção **Contratos de componentes** de `gui.md`. Um arquivo compartilhado cobre só as regras efetivas do projeto. Use o nome do arquivo da referência correspondente. As referências acima definem o padrão de partida. Os documentos do projeto registram as capacidades aplicáveis, suas decisões efetivas, as verificações e as evidências. Cite decisões e testes canônicos do projeto quando já existirem. Encaminhe requisitos novos ou incompatibilidades ao criador e registre as variações aprovadas em `gui.md`.

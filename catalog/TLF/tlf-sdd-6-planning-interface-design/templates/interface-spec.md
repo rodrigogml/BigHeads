@@ -42,6 +42,7 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 **Purpose**: [user outcome]
 **Actors and Permissions**: [roles, visibility and authorization]
 **Entry and Navigation**: [route, menu, deep link, prior and next destinations]
+**Shared Layout**: [layout name](../../interaction-standards/components/layouts.md#layout-id)
 **Content and Data**: [hierarchy, fields, values and source]
 **Actions and Behavior**: [actions, transitions, confirmations and destructive behavior]
 **Validation and Feedback**: [client/server validation, messages, retry and success feedback]
@@ -70,7 +71,7 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 | access-denied | [behavior or N/A — reason] | [actions] | [transition] |
 | partial-stale | [behavior or N/A — reason] | [actions] | [transition] |
 
-Duplicate the `### INT-*` section for each inventory item.
+Duplicate the `### INT-*` section for each inventory item. Omit `Shared Layout` when the interaction uses a feature-specific composition or when there is no applicable shared layout. When a layout applies, link to its stable heading and describe the feature-specific regions, states and adaptations in the interaction detail.
 
 ## Cross-Surface Rules
 

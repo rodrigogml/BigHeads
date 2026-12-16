@@ -1,0 +1,19 @@
+{
+  "version": 14,
+  "extends": 13,
+  "components": {
+    "layouts": "Catálogo de layouts"
+  },
+  "rules": [
+    {
+      "id": "gui.layout-composition",
+      "document": "gui",
+      "component": "layouts",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando houver composições reutilizáveis, derive os layouts das jornadas e superfícies do próprio projeto. Registre onde se aplicam, regiões e responsabilidades, adaptação, foco, estados, exemplos e evidências. Descreva as composições exclusivas no recorte da interação.",
+      "check": "Compare telas consumidoras com o layout vinculado. Confira região opcional ausente, adaptação de largura, ordem de leitura e foco, rolagem, carregamento e preservação de contexto conforme o contrato. Distinga implementação observada de proposta.",
+      "options": ["layout compartilhado", "layout compartilhado com variantes"]
+    }
+  ]
+}

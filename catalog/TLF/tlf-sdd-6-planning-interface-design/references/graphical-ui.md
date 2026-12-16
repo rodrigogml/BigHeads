@@ -8,6 +8,7 @@ Consultar esta referência para web, mobile web, desktop, Android e iOS.
 - Registrar rota, deep link, origem da navegação, retorno e comportamento do botão voltar.
 - Para modificação, separar estado atual e mudança desejada.
 - Referenciar design system e tokens existentes; justificar componente novo.
+- Reaproveitar as composições compartilhadas registradas no catálogo de layouts do projeto, quando aplicáveis. Registrar no detalhe da interação como a feature ocupa as regiões, quem controla a rolagem e o foco e quais variações se aplicam. Para uma mudança material da composição compartilhada, encaminhar a decisão ao SDD Interaction Standards.
 
 ## Estados
 

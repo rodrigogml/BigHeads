@@ -2,7 +2,7 @@
 id = "tlf-sdd-6-planning-interface-design"
 name = "SDD Planning Interface Design"
 short_description = "Detalha as interações humanas de uma feature e valida o contrato de interface."
-version = 1
+version = 2
 
 [[works]]
 id = "planning-interface-design"
