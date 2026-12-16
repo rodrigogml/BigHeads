@@ -18,4 +18,6 @@ Use como prioridade inicial a modal superior, a superfície ativa e os comandos 
 
 Para sequências, indique quando o prefixo é reconhecido, quais destinos podem receber a etapa seguinte e como encerrar a sequência. Preveja `Escape`, perda de foco, troca de contexto e tempo limite. Identifique as teclas de forma compreensível para a plataforma e mantenha um meio acessível de descoberta e acionamento.
 
+A partir da v6, use `Ctrl+Enter` como atalho padrão para o botão primário elegível do contexto ativo. Registre o vínculo com a [política de tipos de botão](buttons.md).
+
 Para `gui.shortcuts`, exercite dois formulários com ação equivalente e uma modal aberta, quando esse cenário for suportado. Confira o destino elegível, a proteção do fundo e a retomada do contexto após fechar a modal. Inclua um campo em edição, digitação ou seleção, comandos nativos e cancelamento de sequência. Compare os efeitos, o estado e as permissões com a ação acionada pela interface.

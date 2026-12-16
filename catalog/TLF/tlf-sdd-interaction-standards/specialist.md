@@ -14,6 +14,7 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 - Ambos os trabalhos — Leia [fundamentos de apresentação e comunicação](references/fundamentals.md) para definir ou verificar as decisões do catálogo v3.
 - Ambos os trabalhos — Leia [tipografia e atalhos](references/visual-guidelines.md) ao definir ou auditar uma GUI a partir da v4.
 - Ambos os trabalhos — Leia [contratos comuns de mensagens e campos](references/fundamental-components.md) para definição ou auditoria dos componentes fundamentais a partir da v5.
+- Ambos os trabalhos — Leia [tipos de botão](references/buttons.md) ao definir ou auditar os botões gerais de uma GUI a partir da v6.
 - Ambos os trabalhos — Leia [iconografia](references/iconography.md) para registrar a aplicabilidade, o inventário e a política técnica, ou verificar seu cumprimento.
 - `define-interaction-standards` — Use a referência da fundação e os [templates](templates/foundation.md) para registrar as regras do projeto.
 - `audit-interaction-standards` — Leia [auditoria de interações](references/audit.md) para avaliar evidências e entregar o relatório.

@@ -40,6 +40,16 @@
 
 <!-- Registre o controle nativo, foco, seleção e colagem. Indique quando validar, formatar, iniciar busca e confirmar, incluindo composição por método de entrada. -->
 
+## Tipos de botão
+
+| Tipo | Uso padrão |
+|---|---|
+| `primary` | Ação principal, com no máximo uma por tela e `Ctrl+Enter` como atalho padrão. |
+| `danger` | Ações de risco, geralmente com destaque vermelho. |
+| `default` | Comandos gerais do sistema. |
+
+<!-- Registre componentes, tokens, variações de teclado aprovadas e os contratos próprios de toggle buttons, barras de ferramentas e botões sem borda. -->
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |

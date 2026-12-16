@@ -336,7 +336,7 @@ class InteractionStandardsTest(unittest.TestCase):
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
                 "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
                 "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
-                "gui.regional-selectors", "gui.text-input",
+                "gui.regional-selectors", "gui.text-input", "gui.button-types",
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
@@ -399,7 +399,8 @@ class InteractionStandardsTest(unittest.TestCase):
 
         draft = standards.draft(channels)
         gui_rows = [line for line in draft["gui.md"].splitlines()
-                    if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |", "| gui.text-input |"))]
+                    if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |",
+                                        "| gui.text-input |", "| gui.button-types |"))]
         message_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.presentation |"))
         draft_gui = prior["gui.md"].replace("## Variações aprovadas",
             "\n".join(gui_rows) + "\n\n## Variações aprovadas")
@@ -411,7 +412,8 @@ class InteractionStandardsTest(unittest.TestCase):
             self.assertEqual(updated["decisions"][name][code], old["decisions"][name][code])
         self.assertEqual(set(standards.gate(self.root, plan)["issues"]), {
             f"Decisão obrigatória pendente: {code}." for code in (
-                "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "messages.presentation",
+                "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "gui.button-types",
+                "messages.presentation",
             )
         })
         console_plan = self.write_plan("| console | NEW | Consulta |\n")
@@ -423,6 +425,7 @@ class InteractionStandardsTest(unittest.TestCase):
 
         approved_gui = draft_gui.replace("gui.field-presentation | pending", "gui.field-presentation | adopted")
         approved_gui = approved_gui.replace("gui.text-input | pending", "gui.text-input | adopted")
+        approved_gui = approved_gui.replace("gui.button-types | pending", "gui.button-types | adopted")
         approved_gui = approved_gui.replace(gui_rows[1],
             "| gui.regional-selectors | n/a | required | Idioma e região são fixos no cadastro. | Confira a política regional do projeto. |")
         self.publish({"gui.md": approved_gui}, updated["revision"])
@@ -474,6 +477,24 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual({(item["channel"], item["rule_id"]) for item in report["findings"]}, {
             ("gui", "gui.text-input"), ("emails", "messages.mixed-text"),
         })
+
+    def test_button_types_scope_and_approved_activation_policy(self):
+        button_rule_id = "gui.button-types"
+        old = {rule["id"]: rule for rule in standards.catalog(5)["rules"]}
+        current = {rule["id"]: rule for rule in standards.catalog(6)["rules"]}
+        self.assertEqual(current[button_rule_id]["options"], ["primary", "danger", "default"])
+        self.assertEqual(old["gui.action-buttons"], current["gui.action-buttons"])
+
+        self.publish(self.textual_documents(["gui", "console"]))
+        checks = self.all_checks("gui") + self.all_checks("console")
+        for check in checks:
+            if check["rule_id"] == button_rule_id:
+                check.update(state="nonconforming", evidence="Salvar e Pré-visualizar são primários na mesma tela.")
+        report = standards.audit(self.root, {"scope": "Ações do editor", "channels": ["gui", "console"],
+            "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
+                         [("gui", button_rule_id)])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "extends": 5,
+  "rules": [
+    {
+      "id": "gui.button-types",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Classifique botões gerais como primary, danger ou default. Use no máximo um primary por tela com Ctrl+Enter como atalho padrão. Use danger para ações de risco, geralmente com vermelho, e default para as ações gerais. Controles especializados seguem estilo próprio.",
+      "check": "Confira a classificação e a quantidade de primários por tela e prove que Ctrl+Enter aciona apenas o primário elegível no contexto ativo. Confira o sentido das ações de risco e os contratos dos controles especializados.",
+      "options": ["primary", "danger", "default"]
+    },
+    {
+      "id": "gui.components",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Referencie os componentes e tokens adotados. Vincule os botões gerais à política gui.button-types e documente os contratos dos controles especializados.",
+      "check": "Compare os componentes e seus estados com a fonte de design indicada.",
+      "options": []
+    }
+  ]
+}
