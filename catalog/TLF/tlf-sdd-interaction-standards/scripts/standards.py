@@ -18,7 +18,7 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 2
+VERSION = 3
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
@@ -127,7 +127,12 @@ def draft(active, version=VERSION):
         lines = []
         for rule in rules:
             severity = "required" if rule["required"] else "recommended"
-            lines.append(f'| {rule["id"]} | adopted | {severity} | {rule["recommendation"]} | {rule["check"]} |')
+            state = rule.get("initial_state", "adopted")
+            recommendation = rule["recommendation"]
+            if not active and state == "pending":
+                state = "n/a"
+                recommendation = "Projeto sem canais de comunicação com usuários."
+            lines.append(f'| {rule["id"]} | {state} | {severity} | {recommendation} | {rule["check"]} |')
         out[name] = (template.replace("{{version}}", str(version))
                      .replace("{{channels}}", ", ".join(active))
                      .replace("\n{{iconography_reference}}", f"\n{iconography_reference}" if iconography_reference else "")
@@ -368,7 +373,7 @@ def publish(root, payload):
     if candidate is None:
         raise ValueError("A primeira gravação exige foundation.md.")
     if candidate["version"] != VERSION:
-        raise ValueError(f"A publicação exige o catálogo v{VERSION} e a iconografia correspondente.")
+        raise ValueError(f"A publicação exige o catálogo v{VERSION} e os documentos correspondentes.")
     destination(root, "AGENTS.md")
     for name in supplied:
         destination(root, name)
@@ -440,8 +445,8 @@ def gate(root, plan_path, adoption=False):
     active = set(model["channels"] if model else [])
     issues, legacy = [], []
     iconography_path = (BASE / ICONOGRAPHY).as_posix() if model and model["iconography"] is not None else None
-    if not iconography_path and (adoption or (model and "NEW" in tracked.values())):
-        issues.append("Atualize a fundação para o catálogo vigente e registre iconography.md."
+    if (model is None or model["version"] < VERSION) and (adoption or (model and "NEW" in tracked.values())):
+        issues.append(f"Atualize a fundação para o catálogo v{VERSION} e complete as decisões aplicáveis."
                       + (f" {problem}" if problem and not tracked else ""))
     for channel, state in tracked.items():
         if channel not in active:

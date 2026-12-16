@@ -43,15 +43,19 @@ class InteractionStandardsTest(unittest.TestCase):
         return [self.check(channel, rule["id"]) for name, document in rules.items() for rule in document
                 if name != standards.ICONOGRAPHY or iconography_applies or rule["id"] == "iconography.scope"]
 
-    def textual_documents(self, channels):
-        documents = standards.draft(channels)
+    def confirmed_documents(self, channels, version=standards.VERSION):
+        return {name: contents.replace(" | pending | required | ", " | adopted | required | ")
+                for name, contents in standards.draft(channels, version).items()}
+
+    def textual_documents(self, channels, version=standards.VERSION):
+        documents = self.confirmed_documents(channels, version)
         name = standards.ICONOGRAPHY
         documents[name] = documents[name].replace("pending | Confira as superfícies e os artefatos do canal.",
                                                  "n/a | As superfícies aprovadas exibem apenas texto.")
         return documents
 
     def illustrated_documents(self, channels):
-        documents = standards.draft(channels)
+        documents = self.confirmed_documents(channels)
         name = standards.ICONOGRAPHY
         channels = ", ".join(channels)
         documents[name] = (documents[name]
@@ -255,26 +259,26 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertFalse(standards.gate(self.root, plan)["blocked"])
         self.assertTrue(standards.gate(self.root, plan, adoption=True)["blocked"])
         new = self.illustrated_documents(["gui"])
-        upgraded = self.publish({"foundation.md": new["foundation.md"], "iconography.md": new["iconography.md"]},
-                                result["revision"])
-        self.assertEqual(upgraded["catalog_version"], 2)
-        self.assertEqual((self.curated / "gui.md").read_text(encoding="utf-8"), custom)
+        new["gui.md"] = new["gui.md"].replace("Defina navegação global", "Use navegação lateral para consultas")
+        upgraded = self.publish(new, result["revision"])
+        self.assertEqual(upgraded["catalog_version"], standards.VERSION)
+        self.assertEqual(upgraded["decisions"]["gui.md"]["gui.page-layout"], result["decisions"]["gui.md"]["gui.page-layout"])
         gate = standards.gate(self.root, plan, adoption=True)
         self.assertFalse(gate["blocked"])
         self.assertEqual(gate["iconography_path"], "docs-tlf/interaction-standards/iconography.md")
 
     def test_publication_requires_current_catalog_and_refuses_downgrade(self):
-        old = standards.draft([], version=1)
-        with self.assertRaisesRegex(ValueError, "A publicação exige o catálogo v2"):
+        old = standards.draft([], version=2)
+        with self.assertRaisesRegex(ValueError, f"A publicação exige o catálogo v{standards.VERSION}"):
             self.publish(old)
         self.assertFalse(self.curated.exists())
         current = self.publish(standards.draft([]))
-        with self.assertRaisesRegex(ValueError, "A publicação exige o catálogo v2"):
+        with self.assertRaisesRegex(ValueError, f"A publicação exige o catálogo v{standards.VERSION}"):
             self.publish(old, current["revision"])
         self.assertEqual(standards.validate(self.root)["revision"], current["revision"])
 
     def test_iconography_requires_explicit_applicability_and_consistent_technical_fields(self):
-        draft = standards.draft(["gui"])
+        draft = self.confirmed_documents(["gui"])
         plan = self.write_plan("| gui | NEW | Superfície de exportação |\n")
         stage = self.publish(draft)
         self.assertEqual(stage["iconography"], {"gui": "pending"})
@@ -318,6 +322,63 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertTrue(gate["blocked"])
         self.assertEqual(gate["legacy_channels"], [])
         self.assertIn("Documento aplicável ausente: iconography.md", gate["issues"][0])
+
+    def test_fundamentals_require_project_decisions_and_apply_only_to_their_channels(self):
+        documents = self.textual_documents(["console", "gui"])
+        draft = standards.draft(["console", "gui"])
+        for name in ("foundation.md", "messages.md", "gui.md"):
+            documents[name] = draft[name]
+        stage = self.publish(documents)
+        gui_plan = self.write_plan("| gui | NEW | Formulário |\n")
+        gui_issues = standards.gate(self.root, gui_plan)["issues"]
+        self.assertEqual(set(gui_issues), {
+            f"Decisão obrigatória pendente: {code}." for code in (
+                "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
+                "messages.mixed-text", "gui.appearance", "gui.writing-direction",
+            )
+        })
+        console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
+        console_issues = standards.gate(self.root, console_plan)["issues"]
+        self.assertEqual(len(console_issues), 4)
+        self.assertTrue(all("gui." not in issue for issue in console_issues))
+        self.publish(self.textual_documents(["console", "gui"]), stage["revision"])
+        self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
+
+    def test_migrate_v2_with_its_iconography_and_channel_artifacts_preserved(self):
+        prior = self.textual_documents(["console"], version=2)
+        self.curated.mkdir(parents=True)
+        for name, contents in prior.items():
+            (self.curated / name).write_text(contents, encoding="utf-8")
+        result = standards.validate(self.root)
+        self.assertEqual(result["catalog_version"], 2)
+        plan = self.write_plan("| console | EXISTING | Consulta |\n")
+        self.assertFalse(standards.gate(self.root, plan)["blocked"])
+        self.assertTrue(standards.gate(self.root, plan, adoption=True)["blocked"])
+        snapshot = self.files()
+        current = self.textual_documents(["console"])
+        upgraded = self.publish({name: current[name] for name in ("foundation.md", "messages.md")}, result["revision"])
+        self.assertEqual(upgraded["catalog_version"], standards.VERSION)
+        self.assertFalse(standards.gate(self.root, plan, adoption=True)["blocked"])
+        for name in ("iconography.md", "console.md"):
+            path = (standards.BASE / name).as_posix()
+            self.assertEqual(self.files()[path], snapshot[path])
+
+    def test_localization_and_formatting_findings_block_only_for_the_affected_channels(self):
+        self.publish(self.textual_documents(["console", "emails"]))
+        snapshot = self.files()
+        checks = self.all_checks("console") + self.all_checks("emails")
+        for check in checks:
+            if (check["channel"], check["rule_id"]) == ("console", "foundation.data-formatting"):
+                check.update(state="nonconforming", evidence="A saída automatizada serializou o decimal com vírgula.")
+            if (check["channel"], check["rule_id"]) == ("emails", "messages.localization"):
+                check.update(state="unverified", evidence="A tradução usada pelo destinatário não foi conferida.")
+        report = standards.audit(self.root, {"scope": "Valores e idiomas", "channels": ["console", "emails"],
+            "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 2)
+        self.assertEqual({(item["channel"], item["rule_id"]) for item in report["findings"]}, {
+            ("console", "foundation.data-formatting"), ("emails", "messages.localization"),
+        })
+        self.assertEqual(self.files(), snapshot)
 
 
 if __name__ == "__main__":

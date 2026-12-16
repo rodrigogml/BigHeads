@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "extends": 2,
+  "rules": [
+    {
+      "id": "gui.appearance",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare os temas suportados, o padrão inicial, os tokens compartilhados e quais escalas de texto, espaçamento ou controles são fixas ou configuráveis.",
+      "check": "Observe contraste, foco, estados semânticos e acesso aos comandos nos temas e escalas aprovados. Confira a origem dos tokens utilizados.",
+      "options": ["tema único", "escolha de tema", "preferência do dispositivo"]
+    },
+    {
+      "id": "messages.localization",
+      "document": "messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare idioma de referência, idiomas por canal, fonte dos textos e recuperação de recursos. Versione chaves, parâmetros e plurais e cubra as mensagens novas ou alteradas em todos os idiomas previstos para a entrega.",
+      "check": "Confira rótulos, ajuda, nomes acessíveis, erros e plurais em cada idioma da entrega. Teste troca de idioma e falhas de recursos quando aplicáveis, preservando o estado das interações.",
+      "options": ["idioma único", "idiomas disponíveis por canal"]
+    },
+    {
+      "id": "foundation.regional-preferences",
+      "document": "foundation",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare idioma, localidade de formatação e fuso como decisões independentes. Registre suas fontes, precedência e momento de aplicação, preservando moeda e fuso de domínio.",
+      "check": "Confira a precedência e o efeito de cada decisão. Se houver preferências editáveis, altere uma dimensão durante uma interação e verifique as demais dimensões, o rascunho e o contexto efetivo.",
+      "options": ["valores fixos", "preferências configuráveis"]
+    },
+    {
+      "id": "foundation.data-formatting",
+      "document": "foundation",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare por tipo de dado a representação canônica, o formato de leitura, a entrada em edição, a precisão e a política para valores ausentes ou inválidos. Distinga datas civis, instantes e agendamentos com fuso.",
+      "check": "Compare valores digitados, apresentados e transmitidos. Verifique precisão, zero, data civil, zona do evento e o formato da saída automatizada conforme o recorte.",
+      "options": []
+    },
+    {
+      "id": "gui.writing-direction",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare escritas e direções suportadas. Faça navegação, ancoragem e ordem de leitura acompanharem a direção da interface. Espelhe os ícones com significado direcional quando pertinente.",
+      "check": "Compare navegação, menus, foco e legibilidade nas direções adotadas. Teste conteúdo misto e confirme o significado dos ícones nos dois sentidos quando aplicáveis.",
+      "options": ["LTR", "RTL", "LTR e RTL"]
+    },
+    {
+      "id": "messages.mixed-text",
+      "document": "messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Preserve nomes, códigos e texto livre ao montar mensagens e artefatos. Trate a direção do valor independentemente da direção do conteúdo em que aparece.",
+      "check": "Confira textos que misturam escritas, identificadores e sinais. Verifique ordem visual, parâmetros e integridade do valor exibido ou exportado nos canais pertinentes.",
+      "options": []
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 ## Referências
 
 - Ambos os trabalhos — Leia [fundação e curadoria](references/foundation.md) para usar o catálogo, selecionar canais e conferir os destinos.
+- Ambos os trabalhos — Leia [fundamentos de apresentação e comunicação](references/fundamentals.md) para definir ou verificar as decisões do catálogo v3.
 - Ambos os trabalhos — Leia [iconografia](references/iconography.md) para registrar a aplicabilidade, o inventário e a política técnica, ou verificar seu cumprimento.
 - `define-interaction-standards` — Use a referência da fundação e os [templates](templates/foundation.md) para registrar as regras do projeto.
 - `audit-interaction-standards` — Leia [auditoria de interações](references/audit.md) para avaliar evidências e entregar o relatório.

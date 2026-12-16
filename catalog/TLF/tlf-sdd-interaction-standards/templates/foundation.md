@@ -12,6 +12,20 @@
 
 <!-- Registre públicos e fontes verificadas. -->
 
+## Preferências regionais
+
+| Dimensão | Valor inicial | Fontes e precedência | Escopo e aplicação |
+|---|---|---|---|
+
+<!-- Registre idioma, localidade e fuso de forma independente. Se houver edição, indique proposta, valor salvo e contexto efetivo. Cite os contratos de domínio pertinentes. -->
+
+## Formatação e entrada de dados
+
+| Tipo e canal | Valor canônico | Leitura | Entrada | Precisão, unidades e validação |
+|---|---|---|---|---|
+
+<!-- Inclua os tipos pertinentes, tratamento de ausente, zero e inválido, representação civil e temporal e saídas usadas por automação. -->
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |
