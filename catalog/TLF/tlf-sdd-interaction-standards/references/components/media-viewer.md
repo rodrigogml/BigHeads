@@ -13,4 +13,4 @@ Use para consultar imagem e reproduzir vídeo ou áudio na superfície designada
 
 - Verifique imagem, vídeo e áudio reais nos formatos declarados, controles nativos, foco, leitor de tela, toque e espaço útil. Exercite ausência de fonte, formato incompatível, erro de leitura ou decodificação e apresentação de alternativa apenas onde houver autorização.
 - Alterne itens e estados durante reprodução e espera, volte à superfície anterior e confirme encerramento da reprodução, descarte de eventos atrasados e recuperação ao carregar uma fonte nova.
-- No Rinos One, o Manual `/dev` demonstra imagem, vídeo e áudio sintéticos locais. Registre essa evidência separadamente da homologação dos formatos e codecs suportados, da acessibilidade e da responsividade, que permanece pendente no item 4.3.4 daquele projeto.
+- Registre demonstrações com mídia sintética separadamente da homologação dos formatos e codecs suportados, da acessibilidade e da responsividade.

@@ -2,7 +2,7 @@
 
 Use este índice para definir e auditar controles básicos, compostos e o Picker. Aplique os [estados e contratos comuns de campos](fundamental-components.md) e os [tipos e atalhos de botão](buttons.md) conforme o controle. Em `gui.md`, registre onde cada componente é usado ou previsto, a fonte de design e a regra efetiva. Justifique `n/a` com o cenário que está fora do projeto. O catálogo v7 usa as decisões básicas em `gui.md`. A partir da v8 os contratos detalhados abaixo orientam também a publicação e a auditoria por capacidade.
 
-O Manual `/dev` do Rinos One é a referência destes contratos. Para conferir um comportamento de origem, consulte em leitura os guias em `resources/js/developer-guide/`, os componentes em `resources/js/design-system/` e os testes em `tests/js/design-system/`. A definição e a auditoria usam os destinos curados do projeto consumidor em escopo.
+Para conferir o comportamento efetivo de um componente, consulte o design system, a implementação, as superfícies e os testes do projeto consumidor em escopo. A definição e a auditoria registram seus resultados nos destinos curados daquele projeto.
 
 ## Controles simples
 

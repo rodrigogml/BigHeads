@@ -20,7 +20,7 @@ Use os comandos, os estados e a hierarquia de [botões](../buttons.md). A tela f
 
 - Use para oferecer uma ação imediata e alternativas diretamente relacionadas. A entrada contém exatamente uma ação principal e um conjunto de alternativas, ou um modelo central com essa mesma estrutura. O botão principal executa sua ação. Um acionador separado abre o [menu contextual](context-menu.md) de alternativas.
 - Nomeie o acionador e exponha seu estado aberto ou fechado. Ao abrir, dê foco à primeira alternativa disponível. Setas e Home/End navegam. Escape devolve o foco ao acionador. Clique fora preserva o destino normal do foco.
-- A ação escolhida produz a intenção de comando para o consumidor. Por exemplo, o modelo de alternância do Rinos One oferece alternar como ação imediata, Ativar como alternativa primária e Inativar como alternativa de perigo. Registre o efeito e a variante semântica de cada opção quando adotar um modelo semelhante.
+- A ação escolhida produz a intenção de comando para o consumidor. Em um controle de ativação, a ação imediata pode alternar o estado. O menu pode oferecer Ativar como alternativa primária e Inativar como alternativa de perigo. Registre o efeito e a variante semântica de cada opção.
 
 ## Critérios de aceitação
 

@@ -18,4 +18,4 @@ Use para apresentar imagens, vídeos, áudios e álbuns em cartões adaptáveis.
 
 - Exercite seleção e abertura independentes, comandos por capacidade, seleção preservada entre páginas, carregamento e erro globais, falha de prévia isolada, falha de página com espera e recuperação. Confirme que agrupar e carregar mais preservam identidades.
 - Verifique reflow, zoom, navegação por teclado e toque, nomes por item, anúncios de estado e disponibilidade dos comandos. Registre superfícies, tipos de mídia, evidências da implementação e limites da homologação realizada.
-- No Rinos One, o Manual `/dev` demonstra o componente compartilhado com dados sintéticos. A homologação visual e de acessibilidade dessa referência segue pendente no item 4.2.4. Registre demonstração, teste de integração e homologação de produção como evidências distintas.
+- Registre demonstrações com dados sintéticos, testes de integração e homologação visual e de acessibilidade em produção como evidências distintas.
