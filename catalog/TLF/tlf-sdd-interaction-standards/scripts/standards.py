@@ -18,10 +18,11 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 7
+VERSION = 8
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
+COMPONENT_STATES = {"confirmed", "planned", "unverified", "n/a"}
 
 
 def literal_path(root, relative):
@@ -114,10 +115,31 @@ def documents_for(ruleset, active):
     }
 
 
-def draft(active, version=VERSION):
+def component_documents(ruleset, active):
+    if "gui" not in active:
+        return {}
+    return {
+        f"components/{slug}.md": [rule for rule in ruleset["rules"] if rule.get("component") == slug]
+        for slug in ruleset.get("components", {})
+    }
+
+
+def draft(active, version=VERSION, components=()):
     ruleset = catalog(version)
     active = channels(active, ruleset)
     documents = documents_for(ruleset, active)
+    available = component_documents(ruleset, active)
+    selected = [f"components/{slug}.md" for slug in components]
+    if len(set(selected)) != len(selected) or set(selected) - available.keys():
+        raise ValueError("Informe componentes únicos do catálogo adotado e inclua o canal gui.")
+    index = ""
+    if available:
+        lines = [
+            "## Contratos de componentes", "",
+            "| Contrato |", "|---|",
+            *(f'| [{ruleset["components"][Path(name).stem]}]({name}) |' for name in selected),
+        ]
+        index = "\n".join(lines)
     iconography_reference = "| Iconografia | [Iconografia](iconography.md) |" if ICONOGRAPHY in documents else ""
     iconography_channels = "\n".join(
         f"| {channel} | pending | Confira as superfícies e os artefatos do canal. |" for channel in active
@@ -138,7 +160,14 @@ def draft(active, version=VERSION):
                      .replace("{{channels}}", ", ".join(active))
                      .replace("\n{{iconography_reference}}", f"\n{iconography_reference}" if iconography_reference else "")
                      .replace("{{iconography_channels}}", iconography_channels)
+                      .replace("\n{{component_index}}\n\n", f"\n{index}\n\n" if index else "")
                      .replace("{{decisions}}", "\n".join(lines)))
+    if selected:
+        template = (PACKAGE / "templates" / "component.md").read_text(encoding="utf-8")
+        for name in selected:
+            rule_ids = ", ".join(f'`{rule["id"]}`' for rule in available[name])
+            out[name] = (template.replace("{{title}}", ruleset["components"][Path(name).stem])
+                         .replace("{{rule_ids}}", rule_ids))
     return out
 
 
@@ -251,6 +280,43 @@ def approved_variations(content, name, active, decisions):
     return variations
 
 
+def component_index(content, available, decisions):
+    relevant = {
+        name: {rule["id"] for rule in rules if decisions[rule["id"]]["state"] in {"adopted", "adjusted"}}
+        for name, rules in available.items()
+    }
+    expected = {name: codes for name, codes in relevant.items() if codes}
+    links = set()
+    for row in section_rows(content, "Contratos de componentes"):
+        link = re.fullmatch(r"\[[^\]]+\]\((?:\./)?(components/[a-z0-9-]+\.md)\)", row[0]) if len(row) == 1 else None
+        if link is None or link[1] not in expected or link[1] in links:
+            raise ValueError("Vínculo de componente inválido, duplicado ou sem decisão adotada em gui.md.")
+        links.add(link[1])
+    if missing := expected.keys() - links:
+        raise ValueError(f"Vincule os contratos de componentes em gui.md: {', '.join(sorted(missing))}")
+    return expected
+
+
+def component_capabilities(content, name, expected):
+    capabilities = {}
+    covered = set()
+    for row in section_rows(content, "Capacidades"):
+        if len(row) != 6:
+            raise ValueError(f"A tabela de capacidades exige seis colunas: {name}")
+        code, capability, state, decision, check, evidence = row
+        code, capability, state = (value.strip(chr(96)) for value in (code, capability, state))
+        key = (code, capability)
+        if (code not in expected or not ID.fullmatch(capability) or key in capabilities
+                or state not in COMPONENT_STATES or any(value in {"", "-"} for value in (decision, check, evidence))):
+            raise ValueError(f"Capacidade inválida ou duplicada em {name}: {code}/{capability}")
+        if state != "n/a":
+            covered.add(code)
+        capabilities[key] = dict(state=state, decision=decision, verification=check, evidence=evidence)
+    if missing := expected - covered:
+        raise ValueError(f"Registre as capacidades aplicáveis de {', '.join(sorted(missing))} em {name}.")
+    return capabilities
+
+
 def foundation(root, supplied=None):
     supplied = supplied or {}
     current = read_optional(destination(root, "foundation.md"))
@@ -263,36 +329,54 @@ def foundation(root, supplied=None):
     expected = documents_for(ruleset, active)
     if ICONOGRAPHY in expected and not re.fullmatch(r"\[[^\]]+\]\((?:\./)?iconography\.md\)", iconography_reference):
         raise ValueError("Vincule iconography.md no campo Iconografia de foundation.md.")
-    if unexpected := supplied.keys() - expected.keys():
+    available = component_documents(ruleset, active)
+    if unexpected := supplied.keys() - expected.keys() - available.keys():
         raise ValueError(f"Documentos fora do escopo adotado: {', '.join(sorted(unexpected))}")
     records, snapshots, variations = {}, {}, {}
+    contracts = {}
     iconography = None
-    for name, rules in expected.items():
+
+    def contents(name):
         snapshots[name] = read_optional(destination(root, name))
         text = supplied.get(name)
         if text is None:
             if snapshots[name] is None:
                 raise ValueError(f"Documento aplicável ausente: {name}")
             text = decode(snapshots[name])
+        return text
+
+    for name, rules in expected.items():
+        text = contents(name)
         records[name] = accepted_decisions(text, rules)
         variations.update(approved_variations(text, name, active, records[name]))
         if name == ICONOGRAPHY:
             iconography = validate_iconography(text, active)
+        if name == "gui.md" and available:
+            contracts = component_index(text, available, records[name])
+    if inactive := supplied.keys() - expected.keys() - contracts.keys():
+        raise ValueError(f"Contratos de componentes fora do escopo adotado: {', '.join(sorted(inactive))}")
+    capabilities = {
+        name: component_capabilities(contents(name), name, codes) for name, codes in contracts.items()
+    }
     return {"version": version, "channels": active, "records": records,
-            "snapshots": snapshots, "variations": variations, "iconography": iconography}
+            "snapshots": snapshots, "variations": variations, "iconography": iconography,
+            "capabilities": capabilities}
 
 
 def revision(root):
     ruleset = catalog(VERSION)
+    active = ruleset["channels"]
+    components = component_documents(ruleset, active)
+    optional = {ICONOGRAPHY, *components}
     files = {
         name: read_optional(destination(root, name))
-        for name in documents_for(ruleset, ruleset["channels"])
+        for name in (*documents_for(ruleset, active), *sorted(components))
     }
     if all(value is None for value in files.values()):
         return None
     digest = hashlib.sha256()
     for name, value in files.items():
-        if name == ICONOGRAPHY and value is None:
+        if name in optional and value is None:
             continue
         digest.update(name.encode("utf-8"))
         digest.update(b"-" if value is None else hashlib.sha256(value).digest())
@@ -309,8 +393,13 @@ def validate(root):
         return {"status": "missing", "revision": current_revision}
     return {"status": "valid", "catalog_version": model["version"], "iconography": model["iconography"],
             "channels": model["channels"], "revision": current_revision,
-            "artifact_paths": [(BASE / name).as_posix() for name in model["records"]],
+            "artifact_paths": [(BASE / name).as_posix() for name in (*model["records"], *model["capabilities"])],
             "decisions": model["records"],
+            "component_capabilities": {
+                (BASE / name).as_posix(): [
+                    dict(rule_id=code, capability=capability, **item) for (code, capability), item in rules.items()
+                ] for name, rules in model["capabilities"].items()
+            },
             "variations": [dict(channel=channel, surface=surface, rule_id=code, **rule)
                            for (channel, surface, code), rule in model["variations"].items()]}
 
@@ -321,6 +410,14 @@ def encode(content, previous):
     if b"\r\n" in previous:
         content = content.replace("\r\n", "\n").replace("\n", "\r\n")
     return content.encode("utf-8-sig" if previous.startswith(b"\xef\xbb\xbf") else "utf-8")
+
+
+def check_curation_owner(existing):
+    if existing is None:
+        return
+    owner = re.search(r"sob curadoria do especialista [^\n]+ \(`([^`]+)`\)", decode(existing))
+    if owner and owner[1] != OWNER:
+        raise ValueError(f"Curadoria atribuída a outro especialista: {owner[1]}")
 
 
 def ensure_curation(root):
@@ -334,9 +431,7 @@ def ensure_curation(root):
             return
         except FileExistsError:
             existing = destination(root, "AGENTS.md").read_bytes()
-    owner = re.search(r"sob curadoria do especialista [^\n]+ \(`([^`]+)`\)", decode(existing))
-    if owner and owner[1] != OWNER:
-        raise ValueError(f"Curadoria atribuída a outro especialista: {owner[1]}")
+    check_curation_owner(existing)
 
 
 def replace_file(root, name, data, previous):
@@ -363,7 +458,8 @@ def publish(root, payload):
         raise ValueError("Informe somente documents e expected_revision.")
     supplied = payload["documents"]
     ruleset = catalog(VERSION)
-    allowed = documents_for(ruleset, ruleset["channels"])
+    active = ruleset["channels"]
+    allowed = documents_for(ruleset, active) | component_documents(ruleset, active)
     if not isinstance(supplied, dict) or not supplied or not all(
         name in allowed and isinstance(body, str) for name, body in supplied.items()
     ):
@@ -378,12 +474,14 @@ def publish(root, payload):
     destination(root, "AGENTS.md")
     for name in supplied:
         destination(root, name)
+    if supplied.keys() & candidate["capabilities"].keys():
+        check_curation_owner(read_optional(destination(root, "components/AGENTS.md")))
     if payload["expected_revision"] != revision(root):
         raise ValueError("A fundação foi alterada. Releia e concilie as decisões.")
     written = {}
     ensure_curation(root)
     try:
-        for name in sorted(supplied, key=lambda name: name == "foundation.md"):
+        for name in sorted(supplied, key=lambda name: (name == "foundation.md", name == "gui.md")):
             previous = candidate["snapshots"][name]
             data = encode(supplied[name], previous)
             if previous != data:
@@ -492,6 +590,11 @@ def audit(root, payload, save):
     model = foundation(root)
     adopted = set(model["channels"] if model else [])
     effective = {}
+    capabilities = {}
+    if model and "gui" in active:
+        for component in model["capabilities"].values():
+            for (code, capability), item in component.items():
+                capabilities.setdefault(code, {})[capability] = item
     for channel in active:
         if channel in adopted:
             records = model["records"]
@@ -502,36 +605,49 @@ def audit(root, payload, save):
                     continue
                 by_channel = model["variations"].get((channel, "-", code), item)
                 for surface in surfaces.get(channel, ["-"]):
-                    effective[channel, surface, code] = model["variations"].get((channel, surface, code), by_channel)
+                    rule = model["variations"].get((channel, surface, code), by_channel)
+                    if code in capabilities:
+                        for capability, detail in capabilities[code].items():
+                            if detail["state"] != "n/a":
+                                verification = rule["verification"] if rule is not item else detail["verification"]
+                                effective[channel, surface, code, capability] = {**rule, "verification": verification}
+                    else:
+                        effective[channel, surface, code, "-"] = rule
     for rule in payload.get("legacy_rules", []):
         channel, code = rule["channel"], rule["rule_id"]
         if (channel not in active or channel in adopted or not ID.fullmatch(code)
                 or type(rule["required"]) is not bool or not rule["location"].strip()
-                or (channel, "-", code) in effective):
+                or (channel, "-", code, "-") in effective):
             raise ValueError(f"Regra legada inválida: {channel}/{code}")
-        effective[channel, "-", code] = {"state": "adopted", "required": rule["required"],
-                                         "verification": f'Consulte o contrato {rule["location"]}.'}
+        effective[channel, "-", code, "-"] = {"state": "adopted", "required": rule["required"],
+                                              "verification": f'Consulte o contrato {rule["location"]}.'}
     checks = {}
     for check in payload["checks"]:
-        key = (check["channel"], check.get("surface", "-"), check["rule_id"])
+        capability = check.get("capability", "-")
+        if not isinstance(capability, str):
+            raise ValueError("Informe o ID da capacidade como texto.")
+        key = (check["channel"], check.get("surface", "-"), check["rule_id"], capability)
         if (key not in effective or key in checks or check["state"] not in CHECK_STATES
                 or not check["location"].strip() or not check["evidence"].strip()):
             raise ValueError(f"Verificação inválida ou duplicada: {key}")
         checks[key] = check
     findings = []
-    for (channel, surface, code), rule in sorted(effective.items()):
-        check = checks.get((channel, surface, code), {})
+    for (channel, surface, code, capability), rule in sorted(effective.items()):
+        check = checks.get((channel, surface, code, capability), {})
         state = check.get("state", "unverified")
         evidence = check.get("evidence", "Evidência de conformidade ausente.")
         if rule["state"] == "pending" and state != "n/a":
             state = "unverified"
             evidence = f"A decisão de interação está pendente. {evidence}"
         if state in {"nonconforming", "unverified"}:
-            findings.append({"rule_id": code, "channel": channel, "state": state,
-                             "location": check.get("location", scope) + (f" — {surface}" if surface != "-" else ""),
-                             "evidence": evidence,
-                             "recommendation": check.get("recommendation") or rule["verification"],
-                             "blocking": rule["required"]})
+            finding = {"rule_id": code, "channel": channel, "state": state,
+                       "location": check.get("location", scope) + (f" — {surface}" if surface != "-" else ""),
+                       "evidence": evidence,
+                       "recommendation": check.get("recommendation") or rule["verification"],
+                       "blocking": rule["required"]}
+            if capability != "-":
+                finding["capability"] = capability
+            findings.append(finding)
     legacy = sorted(set(active) - adopted)
     blockers = sum(finding["blocking"] for finding in findings)
     report = ["# Auditoria de interação", "", scope, ""]
@@ -549,13 +665,19 @@ def audit(root, payload, save):
         report.append("")
     for finding in findings:
         impact = "Bloqueio" if finding["blocking"] else "Recomendação"
-        report.extend([f"## {finding['rule_id']} — {finding['channel']}", "",
+        title = f"{finding['rule_id']} — {finding['channel']}"
+        if "capability" in finding:
+            title += f" — {finding['capability']}"
+        report.extend([f"## {title}", "",
                        f"{impact} · `{finding['state']}`", "",
                        f"{finding['location']} — {finding['evidence']}", "", finding["recommendation"], ""])
     if checks:
         report.extend(["## Verificações examinadas", ""])
-        for (channel, surface, code), check in sorted(checks.items()):
-            report.append(f"- {channel}/{surface}/{code} — {check['state']} — {check['location']} — {check['evidence']}")
+        for (channel, surface, code, capability), check in sorted(checks.items()):
+            label = f"{channel}/{surface}/{code}"
+            if capability != "-":
+                label += f"/{capability}"
+            report.append(f"- {label} — {check['state']} — {check['location']} — {check['evidence']}")
         report.append("")
     attachments = payload.get("attachments", [])
     if attachments and not save:
@@ -618,6 +740,7 @@ def main():
     parser.add_argument("project_root", type=Path)
     parser.add_argument("--channels", nargs="*", default=[])
     parser.add_argument("--catalog-version", type=int, default=VERSION)
+    parser.add_argument("--components", nargs="*", default=[])
     parser.add_argument("--plan")
     parser.add_argument("--adoption", action="store_true")
     parser.add_argument("--save", action="store_true")
@@ -626,7 +749,7 @@ def main():
     if not root.is_dir():
         raise ValueError("project_root precisa ser um diretório.")
     if args.command == "draft":
-        result = draft(args.channels, args.catalog_version)
+        result = draft(args.channels, args.catalog_version, args.components)
     elif args.command == "validate":
         result = validate(root)
     elif args.command == "publish":

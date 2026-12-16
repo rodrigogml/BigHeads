@@ -47,14 +47,29 @@ class InteractionStandardsTest(unittest.TestCase):
     def all_checks(self, channel, iconography_applies=False):
         rules = standards.documents_for(standards.catalog(standards.VERSION), [channel])
         return [self.check(channel, rule["id"]) for name, document in rules.items() for rule in document
-                if name != standards.ICONOGRAPHY or iconography_applies or rule["id"] == "iconography.scope"]
+                if not rule.get("component")
+                and (name != standards.ICONOGRAPHY or iconography_applies or rule["id"] == "iconography.scope")]
 
-    def confirmed_documents(self, channels, version=standards.VERSION):
-        return {name: contents.replace(" | pending | required | ", " | adopted | required | ")
-                for name, contents in standards.draft(channels, version).items()}
+    def confirmed_documents(self, channels, version=standards.VERSION, components=()):
+        documents = {name: contents.replace(" | pending | required | ", " | adopted | required | ")
+                     for name, contents in standards.draft(channels, version, components).items()}
+        if "gui" in channels:
+            for rule in standards.catalog(version)["rules"]:
+                if not (component := rule.get("component")):
+                    continue
+                code = rule["id"]
+                if component in components:
+                    documents[f"components/{component}.md"] += (
+                        f"| {code} | contrato | confirmed | Adote o contrato do catálogo. | "
+                        "Execute o cenário da superfície. | Demonstração registrada. |\n")
+                else:
+                    documents["gui.md"] = documents["gui.md"].replace(
+                        f"| {code} | adopted | required | {rule['recommendation']} | {rule['check']} |",
+                        f"| {code} | n/a | required | O componente está fora do recorte. | Inspecione a superfície. |")
+        return documents
 
-    def textual_documents(self, channels, version=standards.VERSION):
-        documents = self.confirmed_documents(channels, version)
+    def textual_documents(self, channels, version=standards.VERSION, components=()):
+        documents = self.confirmed_documents(channels, version, components)
         name = standards.ICONOGRAPHY
         documents[name] = documents[name].replace("pending | Confira as superfícies e os artefatos do canal.",
                                                  "n/a | As superfícies aprovadas exibem apenas texto.")
@@ -337,12 +352,13 @@ class InteractionStandardsTest(unittest.TestCase):
         stage = self.publish(documents)
         gui_plan = self.write_plan("| gui | NEW | Formulário |\n")
         gui_issues = standards.gate(self.root, gui_plan)["issues"]
+        component_rules = {rule["id"] for rule in standards.catalog(standards.VERSION)["rules"] if rule.get("component")}
         self.assertEqual(set(gui_issues), {
             f"Decisão obrigatória pendente: {code}." for code in (
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
                 "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
                 "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
-                "gui.regional-selectors", "gui.text-input", "gui.button-types", *BASIC_COMPONENT_RULES,
+                "gui.regional-selectors", "gui.text-input", "gui.button-types", *BASIC_COMPONENT_RULES, *component_rules,
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
@@ -408,11 +424,13 @@ class InteractionStandardsTest(unittest.TestCase):
                     if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |",
                                         "| gui.text-input |", "| gui.button-types |"))]
         basic_prefixes = tuple(f"| {rule} |" for rule in BASIC_COMPONENT_RULES)
-        basic_rows = [line.replace(" | pending | required | ", " | adopted | required | ")
-                      for line in draft["gui.md"].splitlines() if line.startswith(basic_prefixes)]
+        component_prefixes = tuple(f"| {rule['id']} |" for rule in standards.catalog(standards.VERSION)["rules"]
+                                   if rule.get("component") and rule["id"] != "gui.text-input")
+        excluded = self.confirmed_documents(channels)["gui.md"]
+        component_rows = [line for line in excluded.splitlines() if line.startswith(basic_prefixes + component_prefixes)]
         message_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.presentation |"))
         draft_gui = prior["gui.md"].replace("## Variações aprovadas",
-            "\n".join(gui_rows + basic_rows) + "\n\n## Variações aprovadas")
+            "\n".join(gui_rows + component_rows) + "\n\n## Variações aprovadas")
         draft_messages = prior["messages.md"].replace("## Variações aprovadas", message_row + "\n\n## Variações aprovadas")
         foundation = prior["foundation.md"].replace("| Versão do catálogo | 4 |", f"| Versão do catálogo | {standards.VERSION} |")
         updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui, "messages.md": draft_messages}, old["revision"])
@@ -437,7 +455,13 @@ class InteractionStandardsTest(unittest.TestCase):
         approved_gui = approved_gui.replace("gui.button-types | pending", "gui.button-types | adopted")
         approved_gui = approved_gui.replace(gui_rows[1],
             "| gui.regional-selectors | n/a | required | Idioma e região são fixos no cadastro. | Confira a política regional do projeto. |")
-        self.publish({"gui.md": approved_gui}, updated["revision"])
+        component = self.confirmed_documents(channels, components=("text-field",))
+        link = "| [Campo de texto](components/text-field.md) |"
+        self.assertIn(link, component["gui.md"])
+        approved_gui = approved_gui.replace("## Variações aprovadas", "## Contratos de componentes\n\n"
+                                           f"| Contrato |\n|---|\n{link}\n\n## Variações aprovadas")
+        self.publish({"gui.md": approved_gui, "components/text-field.md": component["components/text-field.md"]},
+                     updated["revision"])
         self.assertFalse(standards.gate(self.root, self.write_plan("| gui | EXISTING | Cadastro |\n"), adoption=True)["blocked"])
         for name in ("console.md", "iconography.md"):
             path = (standards.BASE / name).as_posix()
@@ -473,8 +497,9 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertIsNone(audit["report_path"])
 
     def test_component_audit_checks_text_input_in_gui_and_mixed_text_in_other_channels(self):
-        self.publish(self.textual_documents(["gui", "emails"]))
+        self.publish(self.textual_documents(["gui", "emails"], components=("text-field",)))
         checks = self.all_checks("gui") + self.all_checks("emails")
+        checks.append(self.check("gui", "gui.text-input", capability="contrato"))
         for check in checks:
             if (check["channel"], check["rule_id"]) == ("gui", "gui.text-input"):
                 check.update(state="nonconforming", evidence="Enter enviou o formulário durante a composição do nome.")
@@ -516,7 +541,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertIn("erro externo", current["gui.text-input"]["check"])
 
     def test_table_audit_checks_selection_scope_and_respects_component_applicability(self):
-        docs = self.textual_documents(["gui", "console"])
+        docs = self.textual_documents(["gui", "console"], components=("data-table",))
         omitted = BASIC_COMPONENT_RULES - {"gui.data-table"}
         for rule in omitted:
             docs["gui.md"] = docs["gui.md"].replace(f"| {rule} | adopted | required |",
@@ -527,6 +552,7 @@ class InteractionStandardsTest(unittest.TestCase):
 
         checks = [check for check in self.all_checks("gui") if check["rule_id"] not in omitted]
         checks.extend(self.all_checks("console"))
+        checks.append(self.check("gui", "gui.data-table", capability="contrato"))
         for check in checks:
             if check["rule_id"] == "gui.data-table":
                 check.update(state="nonconforming", evidence="O comando anuncia a consulta e marca apenas a página.")
@@ -535,6 +561,108 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(report["blocking_count"], 1)
         self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
                          [("gui", "gui.data-table")])
+
+    def test_v8_draft_routes_only_selected_gui_components(self):
+        draft = standards.draft(["gui"], components=("data-table", "form"))
+        self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",
+                                      "components/data-table.md", "components/form.md"})
+        self.assertIn("[Tabela de dados](components/data-table.md)", draft["gui.md"])
+        self.assertIn("`gui.form`, `gui.form-control`", draft["components/form.md"])
+        self.assertIn("gui.form | pending | required", draft["gui.md"])
+        for channels, components in ((["console"], ("form",)), (["gui"], ("form", "form")),
+                                     (["gui"], ("unknown",)), (["gui"], ("../gui",))):
+            with self.subTest(channels=channels, components=components):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, components=components)
+        self.assertEqual(self.files(), {})
+
+    def test_component_publication_includes_paths_capabilities_and_revision(self):
+        documents = self.textual_documents(["gui"], components=("data-table",))
+        name = "components/data-table.md"
+        documents["gui.md"] = documents["gui.md"].replace("gui.data-table | adopted", "gui.data-table | adjusted")
+        published = self.publish(documents)
+        path = (standards.BASE / name).as_posix()
+        self.assertIn(path, published["artifact_paths"])
+        self.assertEqual((self.root / path).read_text(encoding="utf-8"), documents[name])
+        self.assertEqual(published["component_capabilities"], {path: [{
+            "rule_id": "gui.data-table", "capability": "contrato", "state": "confirmed",
+            "decision": "Adote o contrato do catálogo.", "verification": "Execute o cenário da superfície.",
+            "evidence": "Demonstração registrada.",
+        }]})
+        amended = documents[name].replace("Demonstração registrada.", "Execução com a consulta inteira registrada.")
+        updated = self.publish({name: amended}, published["revision"])
+        self.assertNotEqual(updated["revision"], published["revision"])
+        self.assertEqual((self.curated / "gui.md").read_text(encoding="utf-8"), documents["gui.md"])
+        with self.assertRaisesRegex(ValueError, "fundação foi alterada"):
+            self.publish({name: documents[name]}, published["revision"])
+        (self.root / path).unlink()
+        self.assertIn(f"Documento aplicável ausente: {name}", standards.validate(self.root)["reason"])
+
+    def test_component_contract_requires_matching_index_and_complete_capability_rows(self):
+        documents = self.textual_documents(["gui"], components=("form",))
+        name = "components/form.md"
+        gui, form = documents["gui.md"], documents[name]
+        row = "| [Formulário e controle de formulário](components/form.md) |\n"
+        capability = next(line for line in form.splitlines(keepends=True) if line.startswith("| gui.form |"))
+        invalid = (
+            ({"gui.md": gui.replace(row, "")}, "Vincule os contratos"),
+            ({"gui.md": gui.replace(row, row + row)}, "Vínculo de componente inválido"),
+            ({"gui.md": gui.replace("(components/form.md)", "(../components/form.md)")}, "Vínculo de componente inválido"),
+            ({"gui.md": gui.replace("gui.form | adopted", "gui.form | pending")
+              .replace("gui.form-control | adopted", "gui.form-control | n/a")}, "Vínculo de componente inválido"),
+            ({name: form.replace(capability, "")}, "Registre as capacidades aplicáveis de gui.form"),
+            ({name: form.replace(capability, capability.replace("confirmed", "n/a"))}, "Registre as capacidades aplicáveis de gui.form"),
+            ({name: form.replace(capability, capability.replace(" | Demonstração registrada. |", " |"))},
+             "tabela de capacidades exige seis colunas"),
+            ({name: form.replace(capability, capability + capability)}, "Capacidade inválida ou duplicada"),
+            ({name: form.replace(capability, capability.replace("confirmed", "adopted"))}, "Capacidade inválida"),
+            ({"components/other.md": form}, "documentos canônicos"),
+        )
+        for changes, reason in invalid:
+            with self.subTest(changes=tuple(changes), reason=reason):
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.publish({**documents, **changes})
+                self.assertEqual(self.files(), {})
+
+    def test_v8_audit_identifies_capabilities_and_preserves_their_distinct_results(self):
+        documents = self.textual_documents(["gui"], components=("data-table",))
+        name = "components/data-table.md"
+        documents[name] = documents[name].replace("| contrato |", "| largura-da-marcacao |") + (
+            "| gui.data-table | marcacao-global | confirmed | Marque toda a consulta. | Examine outra página. | Teste do catálogo. |\n"
+            "| gui.data-table | ordem-manual | planned | Permita mover itens. | Simule o arraste. | Decisão registrada. |\n"
+            "| gui.data-table | modo-informativo | n/a | Apenas tabela interativa. | Inspecione a tela. | Escopo aprovado. |\n")
+        self.publish(documents)
+        snapshot = self.files()
+        generic = self.all_checks("gui")
+        checks = [*generic,
+                  self.check("gui", "gui.data-table", capability="largura-da-marcacao"),
+                  self.check("gui", "gui.data-table", "nonconforming", "O comando marcou só a página.",
+                             capability="marcacao-global")]
+        payload = {"scope": "Tabela da consulta", "channels": ["gui"], "checks": checks}
+        report = standards.audit(self.root, payload, save=False)
+        self.assertEqual(report["blocking_count"], 2)
+        self.assertEqual([(item["capability"], item["state"], item["recommendation"]) for item in report["findings"]],
+                         [("marcacao-global", "nonconforming", "Examine outra página."),
+                          ("ordem-manual", "unverified", "Simule o arraste.")])
+        self.assertIn("gui/-/gui.data-table/largura-da-marcacao", report["audit_report"])
+        self.assertNotIn("modo-informativo", report["audit_report"])
+        for invalid in (self.check("gui", "gui.data-table"), checks[-1],
+                        self.check("gui", "gui.data-table", capability="modo-informativo")):
+            with self.subTest(check=invalid):
+                with self.assertRaisesRegex(ValueError, "Verificação inválida ou duplicada"):
+                    standards.audit(self.root, {**payload, "checks": [*checks, invalid]}, save=False)
+        self.assertEqual(self.files(), snapshot)
+
+    def test_component_publication_respects_nested_curation(self):
+        documents = self.textual_documents(["gui"], components=("data-table",))
+        directory = self.curated / "components"
+        directory.mkdir(parents=True)
+        (directory / "AGENTS.md").write_text(
+            "Esta pasta está sob curadoria do especialista Outro (`outro-especialista`).\n", encoding="utf-8")
+        snapshot = self.files()
+        with self.assertRaisesRegex(ValueError, "Curadoria atribuída a outro especialista"):
+            self.publish(documents)
+        self.assertEqual(self.files(), snapshot)
 
 
 if __name__ == "__main__":

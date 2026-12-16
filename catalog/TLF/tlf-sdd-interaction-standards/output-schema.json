@@ -78,7 +78,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^docs-tlf/interaction-standards/(foundation|messages|gui|console|reports|emails|notifications|iconography)\\.md$"
+                    "pattern": "^docs-tlf/interaction-standards/(foundation|messages|gui|console|reports|emails|notifications|iconography|components/(action-composition|collection-editor|combobox|context-menu|data-table|file-selection|file-upload|form|media-gallery|media-viewer|picker|repeater|specialized-fields|tabs|tag-input|text-field|tree-combobox|tree-table))\\.md$"
                   }
                 },
                 "catalog_version": {
@@ -128,6 +128,10 @@
                       "rule_id": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "capability": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
                       },
                       "channel": {
                         "type": "string",

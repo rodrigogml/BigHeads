@@ -2,7 +2,7 @@
 id = "tlf-sdd-interaction-standards"
 name = "SDD Interaction Standards"
 short_description = "Define e audita padrões de comunicação com usuários."
-version = 7
+version = 8
 
 [[works]]
 id = "define-interaction-standards"
@@ -29,7 +29,7 @@ description = "Caminho da fundação relativo à raiz do projeto."
 
 [[works.outputs]]
 id = "artifact_paths"
-description = "Documentos vigentes do recorte na árvore curada, inclusive iconography.md a partir da v2."
+description = "Documentos vigentes na árvore curada, incluindo iconografia e contratos de componentes aplicáveis."
 
 [[works.outputs]]
 id = "catalog_version"
@@ -64,7 +64,7 @@ description = "Relatório Markdown da auditoria."
 
 [[works.outputs]]
 id = "findings"
-description = "Achados por regra e canal, com localização, evidência, recomendação e indicação de bloqueio."
+description = "Achados por regra, canal e capacidade quando aplicável, com localização, evidência, recomendação e indicação de bloqueio."
 
 [[works.outputs]]
 id = "blocking_count"

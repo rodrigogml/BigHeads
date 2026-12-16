@@ -1,0 +1,266 @@
+{
+  "version": 8,
+  "extends": 7,
+  "components": {
+    "tag-input": "Entrada de tags",
+    "data-table": "Tabela de dados",
+    "tabs": "Abas",
+    "text-field": "Campo de texto",
+    "action-composition": "Composição de ações",
+    "context-menu": "Menu contextual",
+    "specialized-fields": "Campos especializados",
+    "form": "Formulário e controle de formulário",
+    "collection-editor": "Editor de coleção",
+    "repeater": "Repetidor",
+    "file-selection": "Seleção de arquivos",
+    "file-upload": "Upload de arquivos",
+    "media-gallery": "Galeria de mídia",
+    "media-viewer": "Visualizador de mídia",
+    "combobox": "ComboBox",
+    "tree-combobox": "ComboBox hierárquico",
+    "tree-table": "Tabela hierárquica",
+    "picker": "Picker"
+  },
+  "rules": [
+    {
+      "id": "gui.tag-input",
+      "document": "gui",
+      "component": "tag-input",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Defina reconhecimento, rascunho, seleção, cópia canônica e as operações de arraste entre coleções.",
+      "check": "Confira entrada parcial, seleção, recorte e cópia, colagem, reordenação e transferência, inclusive nos estados sem edição.",
+      "options": []
+    },
+    {
+      "id": "gui.data-table",
+      "document": "gui",
+      "component": "data-table",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Na tabela interativa, separe foco, intervalo e marcação. Adote seleção sobre toda a consulta exibida, ordenação múltipla e colunas configuráveis. Reserve a coluna fixa de marcação fora da distribuição de largura.",
+      "check": "Verifique a consulta além das linhas carregadas, o isolamento da coluna de marcação, a ordenação múltipla, as preferências e o retorno de foco.",
+      "options": [
+        "toda a consulta",
+        "escopo alternativo aprovado"
+      ]
+    },
+    {
+      "id": "gui.tabs",
+      "document": "gui",
+      "component": "tabs",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Separe navegação de ativação. Preserve rascunhos, validação e foco por instância. Revele painéis ocultos antes de focar erros.",
+      "check": "Exercite teclado, painel inválido oculto, espaço reduzido e retorno ao rascunho.",
+      "options": [
+        "ativação manual",
+        "ativação ao focar"
+      ]
+    },
+    {
+      "id": "gui.text-input",
+      "document": "gui",
+      "component": "text-field",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Defina teclado, máscara, vazio, valor canônico e validação por tipo de campo. Preserve edição e seleção durante composição e associe o erro externo à identidade do campo.",
+      "check": "Exercite digitação, colagem, composição, formatação, erro externo e reset de validação sem perda de valor.",
+      "options": [
+        "validação ao confirmar",
+        "validação ao sair do campo",
+        "validação durante a edição após composição"
+      ]
+    },
+    {
+      "id": "gui.action-bar",
+      "document": "gui",
+      "component": "action-composition",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Organize os comandos no início, centro e fim lógicos, preservando os grupos na adaptação responsiva.",
+      "check": "Confira ordem, alinhamento, foco e grupos em largura reduzida e nas direções de escrita suportadas.",
+      "options": []
+    },
+    {
+      "id": "gui.associations",
+      "document": "gui",
+      "component": "action-composition",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Agrupe controles que compõem uma mesma ação, com contorno, alturas e separações coerentes. Preserve os estados originais dos controles.",
+      "check": "Confira agrupamento, divisórias, alternadores, foco e rolagem nas escalas adotadas.",
+      "options": []
+    },
+    {
+      "id": "gui.split-button",
+      "document": "gui",
+      "component": "action-composition",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Separe a execução da ação principal da abertura das alternativas, com nomes e focos próprios.",
+      "check": "Acione cada parte por teclado e ponteiro. Feche o menu e confira o retorno ao acionador correto.",
+      "options": []
+    },
+    {
+      "id": "gui.context-menu",
+      "document": "gui",
+      "component": "context-menu",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Associe os comandos ao alvo ativo por identidade e preserve a navegação e a posição do foco ao abrir e fechar.",
+      "check": "Abra por ponteiro e teclado, confira alvo e comandos disponíveis e feche pelo gesto apropriado.",
+      "options": []
+    },
+    {
+      "id": "gui.cep-field",
+      "document": "gui",
+      "component": "specialized-fields",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Para CEP brasileiro, preserve oito dígitos como texto canônico. Separe edição, validação e consulta explícita.",
+      "check": "Teste vazio, entrada parcial, colagem, consulta bem-sucedida e falha sem substituir outros campos indevidamente.",
+      "options": []
+    },
+    {
+      "id": "gui.language-field",
+      "document": "gui",
+      "component": "specialized-fields",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use códigos canônicos e o catálogo de idiomas publicados. Distinga escolha da aplicação da preferência.",
+      "check": "Confira idioma salvo indisponível, nomes das opções, validação e falha ao aplicar a preferência.",
+      "options": []
+    },
+    {
+      "id": "gui.region-field",
+      "document": "gui",
+      "component": "specialized-fields",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use o catálogo de perfis regionais para números, moeda e valores temporais. Preserve a independência de idioma e fuso.",
+      "check": "Altere o perfil, compare a apresentação e confira que os outros valores e preferências permanecem coerentes.",
+      "options": []
+    },
+    {
+      "id": "gui.form",
+      "document": "gui",
+      "component": "form",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Coordene registro, validação, revelação de erros e submissão explícita. Preserve composição de texto, rascunhos embutidos e guardas contra repetição.",
+      "check": "Confira falhas por campo e grupo, foco após revelar a região, Enter em edição e repetição durante submissão.",
+      "options": []
+    },
+    {
+      "id": "gui.form-control",
+      "document": "gui",
+      "component": "form",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Registre o controle composto como um campo, com rótulo, ajuda, erro, foco, valor e participação próprios.",
+      "check": "Confira alteração e correção pelo comando do controle, bem como foco e validação pelo formulário.",
+      "options": []
+    },
+    {
+      "id": "gui.collection-editor",
+      "document": "gui",
+      "component": "collection-editor",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Trate adição, remoção confirmada e reordenação como intenções sobre o rascunho. Use identidades estáveis e restaure o foco.",
+      "check": "Exercite escolha, limites, cancelamento e reordenação equivalentes por gesto e comando.",
+      "options": []
+    },
+    {
+      "id": "gui.repeater",
+      "document": "gui",
+      "component": "repeater",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Dê identidade a cada instância, preserve seus valores e erros e propague os estados de leitura e edição.",
+      "check": "Inclua e remova itens, confira o destino do foco e preserve o vínculo de valores e erros.",
+      "options": []
+    },
+    {
+      "id": "gui.file-selection",
+      "document": "gui",
+      "component": "file-selection",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Ofereça seletor nativo e recepção por arraste compatíveis, com as mesmas restrições de seleção e alternativa acessível.",
+      "check": "Confira cancelamento, seleção múltipla, pasta detectável, estados de formulário e equivalência entre entrada nativa e arraste.",
+      "options": []
+    },
+    {
+      "id": "gui.file-upload",
+      "document": "gui",
+      "component": "file-upload",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Represente uma fila controlada com limites, validação, progresso, falha, nova tentativa, cancelamento e conclusão por arquivo.",
+      "check": "Confira a fila durante mudanças concorrentes, progresso indeterminado, erros locais e de transferência e o resultado efetivamente confirmado.",
+      "options": []
+    },
+    {
+      "id": "gui.media-gallery",
+      "document": "gui",
+      "component": "media-gallery",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Separe abertura, seleção e ações por item. Defina prévia, adaptação, paginação e recuperação da coleção.",
+      "check": "Confira estados, nomes acessíveis, ações por toque e teclado, continuação da paginação e retenção da seleção.",
+      "options": []
+    },
+    {
+      "id": "gui.media-viewer",
+      "document": "gui",
+      "component": "media-viewer",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Apresente prévia e reprodução com controles adequados, estados de falha e alternativa autorizada para o original.",
+      "check": "Exercite formatos suportados, fallback, foco e encerramento de mídia ao trocar de item ou fechar.",
+      "options": []
+    },
+    {
+      "id": "gui.combobox",
+      "document": "gui",
+      "component": "combobox",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Separe texto de busca, opção ativa, proposta e escolha. Preserve valores canônicos, rótulos e filtros quando a consulta é paginada.",
+      "check": "Confira busca local e remota, respostas superadas, foco, limites, cancelamento e confirmação nos modos suportados.",
+      "options": []
+    },
+    {
+      "id": "gui.tree-combobox",
+      "document": "gui",
+      "component": "tree-combobox",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Busque caminhos na fonte hierárquica, separe expansão de seleção e confirme apenas referências elegíveis na revisão atual.",
+      "check": "Exercite referências contextuais, elegibilidade por finalidade, mudança de sessão e publicação íntegra.",
+      "options": []
+    },
+    {
+      "id": "gui.tree-table",
+      "document": "gui",
+      "component": "tree-table",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Aplique o contrato de colunas da tabela e apresente expansão, consulta e paginação dos ramos. Distinga ancestrais contextuais, foco e marcações.",
+      "check": "Confira a coluna estrutural, expansão por identidade, falha localizada, busca global, ordenação e reordenação entre irmãs.",
+      "options": []
+    },
+    {
+      "id": "gui.picker",
+      "document": "gui",
+      "component": "picker",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Unifique a elegibilidade na busca rápida e no diálogo avançado. Preserve o valor anterior até confirmar a escolha e devolver o conjunto íntegro.",
+      "check": "Compare as duas consultas, propostas iniciais, cancelamento, duplo clique, limites e falha ou revisão superada na confirmação.",
+      "options": []
+    }
+  ]
+}

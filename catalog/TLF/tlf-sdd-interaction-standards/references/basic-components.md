@@ -1,24 +1,56 @@
-# Componentes básicos da GUI
+# Componentes da GUI
 
-Use este contrato a partir do catálogo v7. Em `gui.md`, registre os componentes existentes ou previstos com a fonte de design, o comportamento efetivo e a verificação. Para um componente fora do escopo da GUI, justifique `n/a`. Para componentes aplicáveis, vincule os contratos comuns de [campos](fundamental-components.md) e [botões](buttons.md) conforme o controle.
+Use este índice para definir e auditar controles básicos, compostos e o Picker. Aplique os [estados e contratos comuns de campos](fundamental-components.md) e os [tipos e atalhos de botão](buttons.md) conforme o controle. Em `gui.md`, registre onde cada componente é usado ou previsto, a fonte de design e a regra efetiva. Justifique `n/a` com o cenário que está fora do projeto. O catálogo v7 usa as decisões básicas em `gui.md`. A partir da v8 os contratos detalhados abaixo orientam também a publicação e a auditoria por capacidade.
 
-## Tooltip e entrada de tags
+O Manual `/dev` do Rinos One é a referência destes contratos. Para conferir um comportamento de origem, consulte em leitura os guias em `resources/js/developer-guide/`, os componentes em `resources/js/design-system/` e os testes em `tests/js/design-system/`. A definição e a auditoria usam os destinos curados do projeto consumidor em escopo.
 
-- **Tooltip (`gui.tooltip`).** Use texto curto e complementar. O controle conserva nome e identificação essenciais por conta própria, e erros ou instruções de correção ficam disponíveis na própria interação. Registre gatilhos, disponibilidade e fechamento para os modos de interação suportados. Quando houver toque longo para ler a dica, a soltura preserva o comando para um acionamento deliberado. Verifique com a dica fechada e teste a sequência completa nos dispositivos pertinentes.
-- **Entrada de tags (`gui.tag-input`).** Defina separadores ou confirmação, duplicatas, entrada parcial, ordenação e quais dados a cópia usa. Distinga o rótulo exibido do valor de cópia. Para arraste, declare o efeito na origem e no destino, como reordenar no mesmo campo ou copiar entre campos. Teste digitação, colagem, remoção e transferência conforme o contrato.
+## Controles simples
 
-## Controles de escolha
+- **Tooltip (`gui.tooltip`).** Use texto curto e complementar. O controle conserva seu nome e as instruções de correção ficam na interação. Defina gatilhos e fechamento para os meios suportados. Na referência, o ponteiro estacionário abre a dica após 1 s. Movimento reinicia a espera e sair do alvo fecha a dica. Quando habilitado, o toque longo abre após 500 ms e mantém a dica por até 1,5 s após soltar. Movimento acima de 10 px, rolagem, cancelamento ou perda da janela interrompem o gesto. O foco por teclado preserva o nome acessível e `Escape` fecha a dica aberta quando o menu não detém a tecla. A soltura após um toque longo informativo preserva a ação para um acionamento deliberado. Verifique identificação com a dica fechada e reproduza a sequência por dispositivo.
+- **Checkbox (`gui.checkbox`).** Use para escolhas independentes ou múltiplas. Em seleção em massa, declare o conjunto afetado, derive o estado indeterminado da marcação parcial e defina a transição entre nenhum, alguns e todos. Confira os estados visível e anunciado e a ativação por teclado.
+- **Switch (`gui.switch`).** Use rótulo estável para uma configuração ligada ou desligada. Em gravação assíncrona, indique o processamento e apresente, por padrão, o estado confirmado até o resultado. Confira aceitação, recusa e teclado.
+- **Rádio (`gui.radio`).** Use para alternativas visíveis e mutuamente exclusivas. Declare obrigatoriedade, início vazio, limpeza e opções indisponíveis. Confira nome do grupo, navegação por teclado, foco, exclusividade e tratamento da ausência de valor.
+- **Select (`gui.select`).** Use valores canônicos estáveis com rótulos localizados. Vincule o catálogo e trate o vazio e opções indisponíveis ou removidas. Confira escolha por teclado, validação e a representação legível e copiável do valor salvo em somente leitura.
 
-- **Checkbox (`gui.checkbox`).** Use para escolhas independentes ou múltiplas. Em seleção em massa, declare o conjunto abrangido e o efeito da ativação em cada estado. Derive o indeterminado do conjunto parcialmente marcado. Confira a transição entre nenhum, alguns e todos e o anúncio do estado.
-- **Switch (`gui.switch`).** Use um rótulo estável para uma configuração ligada ou desligada. Defina se a mudança vale imediatamente ou depende de confirmação. Se houver gravação assíncrona, o padrão é mostrar a solicitação pendente mantendo o estado confirmado até o resultado. Verifique processamento, aceitação e recusa.
-- **Radio (`gui.radio`).** Use para escolher uma única opção de um grupo visível. Declare obrigatoriedade, início vazio, limpeza e opções indisponíveis. Confira nome do grupo, foco, navegação por teclado e exclusividade.
-- **Select (`gui.select`).** Use valores canônicos estáveis e rótulos próprios. Vincule a fonte das opções e declare o que acontece quando a escolha está vazia, indisponível ou deixa de existir depois de salva. Confira validação na edição e a representação legível e copiável em somente leitura, inclusive para um valor salvo fora da lista atual.
+## Componentes básicos com contrato próprio
 
-## Tabelas e abas
+| Componente | Regra | Contrato |
+|---|---|---|
+| Botões | `gui.button-types` | [Tipos, comando primário e atalho](buttons.md), registrados em `gui.md`. |
+| Entrada de tags | `gui.tag-input` | [Tags, listas e transferência](components/tag-input.md). |
+| Tabela de dados | `gui.data-table` | [Colunas, ordenação, navegação e seleção](components/data-table.md). |
+| Abas | `gui.tabs` | [Ativação, foco e preservação dos painéis](components/tabs.md). |
+| Campo de texto | `gui.text-input` | [Valor, edição e validação](components/text-field.md). |
 
-- **Tabela (`gui.data-table`).** Em tabelas interativas, registre separadamente o cursor de navegação, a seleção visual e a marcação usada por comandos. Nomeie o escopo de **Selecionar tudo** e faça a operação corresponder à página, aos itens carregados ou à consulta inteira conforme a decisão. Declare o tratamento de marcações fora do filtro. Use a identidade da linha ao alterar a ordenação, filtrar ou voltar de uma edição. Audite uma consulta com linhas além da página e compare o alcance anunciado com o conjunto efetivo.
-- **Abas (`gui.tabs`).** Declare a política de foco e ativação e use identidades estáveis para as abas. Preserve rascunhos e validações ao alternar painéis. Revele o painel de um campo com erro antes de mover o foco. Verifique o caminho de teclado, o retorno ao rascunho e o acesso a rótulos e alvos em largura reduzida.
+## Componentes compostos
 
-## Campo de texto
+| Componente | Regra | Contrato |
+|---|---|---|
+| Barra de ações | `gui.action-bar` | [Composição de ações, barra](components/action-composition.md#barra-de-ações). |
+| Associações | `gui.associations` | [Composição de ações, associações](components/action-composition.md#associações). |
+| Split Button | `gui.split-button` | [Composição de ações, Split Button](components/action-composition.md#split-button). |
+| CEP | `gui.cep-field` | [Campos especializados, CEP](components/specialized-fields.md#cep). |
+| Idioma | `gui.language-field` | [Campos especializados, idioma](components/specialized-fields.md#idioma). |
+| Região | `gui.region-field` | [Campos especializados, região](components/specialized-fields.md#região). |
+| Editor de coleção | `gui.collection-editor` | [Rascunho, rótulos e reordenação](components/collection-editor.md). |
+| Repetidor | `gui.repeater` | [Instâncias, campos e foco](components/repeater.md). |
+| ComboBox | `gui.combobox` | [Pesquisa, opções e confirmação](components/combobox.md). |
+| ComboBox hierárquico | `gui.tree-combobox` | [Pesquisa por caminho e elegibilidade](components/tree-combobox.md). |
+| Menu contextual | `gui.context-menu` | [Alvo, comandos e foco](components/context-menu.md). |
+| Seleção de arquivos | `gui.file-selection` | [Seletor nativo, arraste e campo](components/file-selection.md). |
+| Upload | `gui.file-upload` | [Fila, progresso e recuperação](components/file-upload.md). |
+| Formulário | `gui.form` | [Validação, foco e submissão](components/form.md). |
+| Controle de formulário | `gui.form-control` | [Controle associado ao formulário](components/form.md#controle-de-formulário). |
+| Galeria de mídia | `gui.media-gallery` | [Prévia, seleção e paginação](components/media-gallery.md). |
+| Visualizador de mídia | `gui.media-viewer` | [Reprodução e alternativa autorizada](components/media-viewer.md). |
+| Tabela hierárquica | `gui.tree-table` | [Ramos, consulta e ordem entre irmãs](components/tree-table.md). |
 
-Para `gui.text-input`, complete o contrato comum de entrada por tipo de campo. Registre teclado, entrada de uma ou várias linhas conforme o tipo, máscara ou formatação, valor canônico, vazio e momento de validação. Reutilize os contratos regionais da fundação quando aplicáveis. Preserve o rascunho, o cursor e a seleção durante composição por método de entrada. Relacione cada erro externo à identidade do campo e limpe o estado de validação preservando o valor. Teste entrada parcial, colagem, composição, erro externo e a limpeza do erro.
+## Componente do sistema
+
+- **Picker (`gui.picker`).** Use o [contrato de pesquisa rápida e seleção avançada](components/picker.md) para escolher registros planos ou hierárquicos. A [fonte e sessão hierárquica](components/hierarchy-session.md) é referência comum do Picker, da Tabela hierárquica e do ComboBox hierárquico.
+
+## Registro no projeto
+
+Para cada regra de componente com contrato próprio adotada ou ajustada, publique um Markdown em `docs-tlf/interaction-standards/components/` e vincule-o na seção **Contratos de componentes** de `gui.md`. Um arquivo compartilhado cobre só as regras efetivas do projeto. Use o nome do arquivo da referência correspondente. As referências acima definem o padrão de partida. Os documentos do projeto registram as capacidades aplicáveis, suas decisões efetivas, as verificações e as evidências. Cite decisões e testes canônicos do projeto quando já existirem. Encaminhe requisitos novos ou incompatibilidades ao criador e registre as variações aprovadas em `gui.md`.
+
+Na adoção, confronte cada capacidade com interfaces, código, testes e documentação existentes. Registre os comportamentos preservados e as lacunas por capacidade, inclusive quando a implementação ou a homologação estiver pendente. Leia os [procedimentos de geração e publicação](foundation.md) e os [critérios da auditoria](audit.md).

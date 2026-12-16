@@ -57,6 +57,8 @@
 
 <!-- Registre os componentes usados ou previstos. Para tooltip e tags, indique gatilhos e operações. Para checkbox, switch, radio e select, indique escolha, estados e valores. Para tabela e abas, indique navegação, alcance de seleção e preservação de estado. Justifique n/a na decisão correspondente quando o componente estiver fora do escopo. -->
 
+{{component_index}}
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |
