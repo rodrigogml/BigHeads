@@ -48,6 +48,7 @@ O Manual `/dev` do Rinos One é a referência destes contratos. Para conferir um
 ## Componentes do sistema
 
 - **Configuração de tema (`gui.appearance`).** Registre as opções e o comportamento por superfície em `gui.md`. Use o [contrato de tema e escalas](fundamentals.md#controle-de-tema-e-escalas).
+- **Busca e filtros (`gui.filter`).** Escolha por superfície busca simples, busca textual com sintaxe ou filtro estruturado. Use o [contrato de busca e filtros](components/filter.md) para definir critérios, edição, aplicação e verificação.
 - **Picker (`gui.picker`).** Use o [contrato de pesquisa rápida e seleção avançada](components/picker.md) para escolher registros planos ou hierárquicos. A [fonte e sessão hierárquica](components/hierarchy-session.md) é referência comum do Picker, da Tabela hierárquica e do ComboBox hierárquico.
 
 ## Registro no projeto

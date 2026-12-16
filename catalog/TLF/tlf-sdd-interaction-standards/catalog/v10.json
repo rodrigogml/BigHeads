@@ -1,0 +1,19 @@
+{
+  "version": 10,
+  "extends": 9,
+  "components": {
+    "filter": "Busca e filtros"
+  },
+  "rules": [
+    {
+      "id": "gui.filter",
+      "document": "gui",
+      "component": "filter",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Escolha por superfície busca simples, busca textual com sintaxe ou filtro estruturado. Declare entradas, tipos, critérios, combinação, aplicação, recuperação e alcance sobre o conjunto consultado. Registre separadamente rascunho e critérios aplicados quando houver edição provisória.",
+      "check": "Exercite a modalidade adotada com consulta válida, entrada incompleta ou inválida quando aplicável, limpeza, vazio, falha e resposta superada. Compare os critérios aplicados com os resultados, a contagem, a paginação e a seleção em massa quando disponível.",
+      "options": ["busca simples", "busca textual com sintaxe", "filtro estruturado"]
+    }
+  ]
+}

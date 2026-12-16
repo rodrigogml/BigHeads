@@ -562,7 +562,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
                          [("gui", "gui.data-table")])
 
-    def test_v9_extends_appearance_without_changing_the_adopted_component_contracts(self):
+    def test_v9_extends_only_appearance(self):
         prior_catalog = standards.catalog(8)
         current_catalog = standards.catalog(9)
         prior_rules = {rule["id"]: rule for rule in prior_catalog["rules"]}
@@ -572,17 +572,52 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([code for code in current_rules if current_rules[code] != prior_rules[code]], ["gui.appearance"])
         self.assertIn("falha de armazenamento", standards.draft(["gui"], version=9)["gui.md"])
 
-        documents = self.textual_documents(["gui"], version=8, components=("data-table",))
-        for name, contents in documents.items():
+    def test_v10_publishes_filter_contract_and_preserves_existing_components(self):
+        prior_catalog = standards.catalog(9)
+        current_catalog = standards.catalog(10)
+        self.assertEqual(current_catalog["components"], {**prior_catalog["components"], "filter": "Busca e filtros"})
+        self.assertEqual(current_catalog["rules"][:-1], prior_catalog["rules"])
+        self.assertEqual(current_catalog["rules"][-1]["id"], "gui.filter")
+
+        old_documents = self.textual_documents(["gui"], version=9, components=("data-table",))
+        for name, contents in old_documents.items():
             path = self.curated / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(contents, encoding="utf-8")
         prior = standards.validate(self.root)
-        foundation = documents["foundation.md"].replace("| Versão do catálogo | 8 |", "| Versão do catálogo | 9 |")
-        updated = self.publish({"foundation.md": foundation}, prior["revision"])
-        self.assertEqual(updated["catalog_version"], 9)
-        self.assertEqual(updated["decisions"], prior["decisions"])
-        self.assertEqual(updated["component_capabilities"], prior["component_capabilities"])
+        self.assertEqual(prior["catalog_version"], 9)
+
+        documents = self.textual_documents(["gui"], components=("data-table", "filter"))
+        component = "components/filter.md"
+        self.assertIn("[Busca e filtros](components/filter.md)", documents["gui.md"])
+        for modality in ("Busca simples", "Busca textual com sintaxe", "Filtro estruturado"):
+            self.assertIn(f"### {modality}", documents[component])
+        documents[component] += ("| gui.filter | rascunho-invalido | unverified | Preserve os resultados anteriores. | "
+                                 "Deixe um intervalo incompleto. | Falta execução. |\n")
+        update = {name: documents[name] for name in ("foundation.md", "gui.md", component)}
+        published = self.publish(update, prior["revision"])
+        self.assertEqual(published["catalog_version"], 10)
+        path = (standards.BASE / component).as_posix()
+        self.assertEqual(set(published["artifact_paths"]) - set(prior["artifact_paths"]), {path})
+        decisions = published["decisions"]["gui.md"]
+        self.assertEqual({code: rule for code, rule in decisions.items() if code != "gui.filter"},
+                         prior["decisions"]["gui.md"])
+        self.assertEqual((self.curated / "components/data-table.md").read_text(encoding="utf-8"),
+                         old_documents["components/data-table.md"])
+
+        checks = self.all_checks("gui") + [self.check("gui", "gui.data-table", capability="contrato"),
+                                          self.check("gui", "gui.filter", capability="contrato")]
+        report = standards.audit(self.root, {"scope": "Busca na grade", "channels": ["gui"], "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual({(item["rule_id"], item["capability"], item["state"]) for item in report["findings"]},
+                         {("gui.filter", "rascunho-invalido", "unverified")})
+
+    def test_v10_draft_only_enables_filter_for_the_gui_of_the_current_catalog(self):
+        self.assertNotIn("components/filter.md", standards.draft(["gui"]))
+        for channels, version in ((["gui"], 9), (["console"], 10)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("filter",))
 
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))

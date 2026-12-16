@@ -2,6 +2,8 @@
 
 Use este contrato para `gui.data-table`. Uma tabela informativa apresenta dados e legenda acessível. Uma tabela interativa acrescenta navegação, marcação e comandos sobre registros conforme a finalidade da tela. Para dados com expansão por parentesco, aplique também [Tabela hierárquica](tree-table.md).
 
+Para busca ou filtros, aplique o [contrato de busca e filtros](filter.md). Defina se os critérios são da listagem ou de uma coluna e alinhe o conjunto da tabela, a contagem, a paginação e a seleção em massa aos critérios efetivos.
+
 ## Entradas e saídas
 
 - Receba identidades estáveis das linhas na ordem da consulta, células por identidade, catálogo de colunas e regras de seleção. O catálogo identifica rótulo localizado, largura preferida, visibilidade e capacidades de cada coluna. A consulta interpreta os critérios por identificadores públicos do catálogo.

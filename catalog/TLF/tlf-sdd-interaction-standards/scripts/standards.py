@@ -18,7 +18,7 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 9
+VERSION = 10
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
@@ -71,6 +71,8 @@ def catalog(version):
         raise ValueError(f"Versão-base inválida para o catálogo {version}.")
     inherited = catalog(parent)
     rules_by_id = {rule["id"]: rule for rule in [*inherited["rules"], *data["rules"]]}
+    if "components" in data:
+        data["components"] = inherited.get("components", {}) | data["components"]
     return {**inherited, **data, "rules": list(rules_by_id.values())}
 
 
@@ -163,8 +165,11 @@ def draft(active, version=VERSION, components=()):
                       .replace("\n{{component_index}}\n\n", f"\n{index}\n\n" if index else "")
                      .replace("{{decisions}}", "\n".join(lines)))
     if selected:
-        template = (PACKAGE / "templates" / "component.md").read_text(encoding="utf-8")
+        templates = PACKAGE / "templates"
+        default_template = (templates / "component.md").read_text(encoding="utf-8")
         for name in selected:
+            custom_template = templates / name
+            template = custom_template.read_text(encoding="utf-8") if custom_template.is_file() else default_template
             rule_ids = ", ".join(f'`{rule["id"]}`' for rule in available[name])
             out[name] = (template.replace("{{title}}", ruleset["components"][Path(name).stem])
                          .replace("{{rule_ids}}", rule_ids))
