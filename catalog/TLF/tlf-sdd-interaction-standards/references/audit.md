@@ -6,6 +6,7 @@ Para uma mudança que afete comunicação, avalie as regras aplicáveis ao compo
 
 - GUI — Observe os estados habilitado, desabilitado e somente leitura, as affordances de edição, o resultado da ativação de botões e as variações nos tamanhos ou métodos de entrada relevantes.
 - Botões — Para `gui.button-types`, use os [cenários de classificação e ativação](buttons.md). Confira o limite de primários, o atalho no contexto ativo e a comunicação das ações de risco.
+- Componentes básicos — Use os [cenários dos controles](basic-components.md) para verificar dicas, tags, escolhas, marcação em tabelas, foco e preservação de estado em abas, além de edição e erros externos em campos de texto.
 - Tipografia e atalhos — Use os [cenários das diretrizes de GUI](visual-guidelines.md) quando o recorte alterar texto, fontes, escalas, ações ou comportamento de teclado. Confira legibilidade e foco na escala e escrita pertinentes. Reproduza a resolução do atalho no contexto ativo e compare com o comando visível quando houver atalhos próprios.
 - Console — Execute cenários controlados com comandos, argumentos válidos e inválidos e, quando aplicável, modo sem interação. Registre saída e código efetivamente observados.
 - Relatórios, e-mails e notificações — Renderize ou consulte uma prévia local com entradas controladas. Verifique cabeçalhos, períodos, totais, vazio, motivo do envio e ação esperada conforme o artefato.

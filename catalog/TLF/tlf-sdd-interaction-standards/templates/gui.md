@@ -38,7 +38,7 @@
 
 ## Entrada e composição de texto
 
-<!-- Registre o controle nativo, foco, seleção e colagem. Indique quando validar, formatar, iniciar busca e confirmar, incluindo composição por método de entrada. -->
+<!-- Registre por tipo de campo o teclado, a máscara, o valor canônico e o tratamento do vazio. Defina foco, seleção, colagem, composição, momento de validação, associação de erros externos e preservação do valor ao limpar a validação. -->
 
 ## Tipos de botão
 
@@ -49,6 +49,13 @@
 | `default` | Comandos gerais do sistema. |
 
 <!-- Registre componentes, tokens, variações de teclado aprovadas e os contratos próprios de toggle buttons, barras de ferramentas e botões sem borda. -->
+
+## Componentes básicos
+
+| Componente | Onde se aplica | Comportamento e fonte | Verificação |
+|---|---|---|---|
+
+<!-- Registre os componentes usados ou previstos. Para tooltip e tags, indique gatilhos e operações. Para checkbox, switch, radio e select, indique escolha, estados e valores. Para tabela e abas, indique navegação, alcance de seleção e preservação de estado. Justifique n/a na decisão correspondente quando o componente estiver fora do escopo. -->
 
 ## Decisões
 

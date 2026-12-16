@@ -9,6 +9,12 @@ from pathlib import Path
 import standards
 
 
+BASIC_COMPONENT_RULES = {
+    "gui.tooltip", "gui.tag-input", "gui.checkbox", "gui.switch", "gui.radio", "gui.select",
+    "gui.data-table", "gui.tabs",
+}
+
+
 class InteractionStandardsTest(unittest.TestCase):
     def setUp(self):
         workspace = Path.cwd().resolve()
@@ -336,7 +342,7 @@ class InteractionStandardsTest(unittest.TestCase):
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
                 "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
                 "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
-                "gui.regional-selectors", "gui.text-input", "gui.button-types",
+                "gui.regional-selectors", "gui.text-input", "gui.button-types", *BASIC_COMPONENT_RULES,
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
@@ -401,9 +407,12 @@ class InteractionStandardsTest(unittest.TestCase):
         gui_rows = [line for line in draft["gui.md"].splitlines()
                     if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |",
                                         "| gui.text-input |", "| gui.button-types |"))]
+        basic_prefixes = tuple(f"| {rule} |" for rule in BASIC_COMPONENT_RULES)
+        basic_rows = [line.replace(" | pending | required | ", " | adopted | required | ")
+                      for line in draft["gui.md"].splitlines() if line.startswith(basic_prefixes)]
         message_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.presentation |"))
         draft_gui = prior["gui.md"].replace("## Variações aprovadas",
-            "\n".join(gui_rows) + "\n\n## Variações aprovadas")
+            "\n".join(gui_rows + basic_rows) + "\n\n## Variações aprovadas")
         draft_messages = prior["messages.md"].replace("## Variações aprovadas", message_row + "\n\n## Variações aprovadas")
         foundation = prior["foundation.md"].replace("| Versão do catálogo | 4 |", f"| Versão do catálogo | {standards.VERSION} |")
         updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui, "messages.md": draft_messages}, old["revision"])
@@ -495,6 +504,37 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(report["blocking_count"], 1)
         self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
                          [("gui", button_rule_id)])
+
+    def test_v7_preserves_buttons_and_refines_the_existing_text_input_rule(self):
+        prior = {rule["id"]: rule for rule in standards.catalog(6)["rules"]}
+        rules = standards.catalog(7)["rules"]
+        current = {rule["id"]: rule for rule in rules}
+        self.assertEqual(len(rules), len(current))
+        self.assertEqual(current.keys() - prior.keys(), BASIC_COMPONENT_RULES)
+        self.assertEqual(current["gui.button-types"], prior["gui.button-types"])
+        self.assertIn("valor canônico", current["gui.text-input"]["recommendation"])
+        self.assertIn("erro externo", current["gui.text-input"]["check"])
+
+    def test_table_audit_checks_selection_scope_and_respects_component_applicability(self):
+        docs = self.textual_documents(["gui", "console"])
+        omitted = BASIC_COMPONENT_RULES - {"gui.data-table"}
+        for rule in omitted:
+            docs["gui.md"] = docs["gui.md"].replace(f"| {rule} | adopted | required |",
+                f"| {rule} | n/a | required | O componente está fora do escopo desta interface. ")
+        self.publish(docs)
+        plan = self.write_plan("| gui | NEW | Tabela interativa |\n")
+        self.assertFalse(standards.gate(self.root, plan)["blocked"])
+
+        checks = [check for check in self.all_checks("gui") if check["rule_id"] not in omitted]
+        checks.extend(self.all_checks("console"))
+        for check in checks:
+            if check["rule_id"] == "gui.data-table":
+                check.update(state="nonconforming", evidence="O comando anuncia a consulta e marca apenas a página.")
+        report = standards.audit(self.root, {"scope": "Marcação em uma tabela paginada", "channels": ["gui", "console"],
+            "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(finding["channel"], finding["rule_id"]) for finding in report["findings"]],
+                         [("gui", "gui.data-table")])
 
 
 if __name__ == "__main__":

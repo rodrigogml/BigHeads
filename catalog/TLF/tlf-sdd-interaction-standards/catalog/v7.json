@@ -1,0 +1,87 @@
+{
+  "version": 7,
+  "extends": 6,
+  "rules": [
+    {
+      "id": "gui.tooltip",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use tooltip para informação complementar. Mantenha a identificação essencial e as instruções de correção na interação. Declare como abrir e fechar por dispositivo. Um toque longo informativo preserva a ação para um acionamento deliberado.",
+      "check": "Confira o nome do controle sem o tooltip e teste abertura, fechamento e acesso por ponteiro, teclado ou toque nos meios suportados. Se houver toque longo, verifique que a soltura não aciona o comando.",
+      "options": []
+    },
+    {
+      "id": "gui.tag-input",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Defina quando uma entrada vira tag, o tratamento de duplicatas e entradas parciais, a ordem e o valor copiado. Declare se o arraste reordena, copia ou move itens.",
+      "check": "Exercite entrada parcial, duplicata, seleção, remoção e cópia. Confira a identidade, a ordem, o valor transferido e o efeito na origem quando houver arraste.",
+      "options": []
+    },
+    {
+      "id": "gui.checkbox",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use checkbox para escolhas independentes e seleção múltipla. Em seleção em massa, declare o conjunto afetado e derive o estado indeterminado da seleção parcial.",
+      "check": "Teste nenhuma, algumas e todas as opções. Confira o estado anunciado e quais itens o comando em massa altera.",
+      "options": []
+    },
+    {
+      "id": "gui.switch",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use switch para ligar ou desligar uma configuração com rótulo estável. Declare quando a mudança vale e como sinalizar processamento ou recusa. Em gravação assíncrona, mantenha por padrão o estado confirmado até o resultado.",
+      "check": "Exercite alternância, processamento, sucesso e recusa. Confira a relação entre estado exibido, estado confirmado e feedback por teclado e ponteiro quando suportados.",
+      "options": []
+    },
+    {
+      "id": "gui.radio",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use radio para alternativas visíveis e mutuamente exclusivas. Declare obrigatoriedade, valor inicial e se o grupo permite esvaziar uma escolha.",
+      "check": "Confira nome do grupo, navegação por teclado e seleção única. Exercite início vazio, limpeza ou opções indisponíveis conforme a política adotada.",
+      "options": []
+    },
+    {
+      "id": "gui.select",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Defina uma fonte de opções com valores estáveis e rótulos próprios. Declare o tratamento de valor vazio, indisponível ou removido. Em somente leitura, preserve a representação legível e copiável.",
+      "check": "Compare o valor selecionado com o rótulo e o valor armazenado. Verifique opções que perderam disponibilidade, validação e leitura do valor salvo.",
+      "options": []
+    },
+    {
+      "id": "gui.data-table",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Distinga foco, seleção visual e marcação para ações. Declare se Selecionar tudo abrange a página, os itens carregados ou toda a consulta. Preserve a identidade das linhas ao ordenar, filtrar e retornar de uma edição.",
+      "check": "Navegue sem alterar marcações, execute Selecionar tudo com uma página parcial e compare o conjunto efetivo com o escopo anunciado. Ordene, filtre e retorne de uma edição usando a identidade da linha.",
+      "options": ["página", "itens carregados", "toda a consulta"]
+    },
+    {
+      "id": "gui.tabs",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare se mover o foco ativa o painel. Preserve rascunhos e validação ao alternar, revele o painel de um campo inválido antes de focá-lo e mantenha as abas acessíveis em largura reduzida.",
+      "check": "Alterne por teclado com edição em andamento, localize um erro em painel oculto e confira os rótulos e o foco em espaço reduzido.",
+      "options": ["ativação manual", "ativação ao focar"]
+    },
+    {
+      "id": "gui.text-input",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use entrada nativa quando compatível. Defina por tipo o teclado, a máscara ou formatação, o valor canônico, o vazio e quando validar ou buscar. Associe erros externos ao campo correto e preserve rascunho, cursor e seleção durante composição.",
+      "check": "Edite, cole e componha antes de confirmar. Confira o valor canônico, o momento da validação e a ausência de efeitos antecipados durante a composição. Aplique e limpe um erro externo, conferindo o campo e a preservação do valor.",
+      "options": ["validação ao confirmar", "validação ao sair do campo", "validação durante a edição após composição"]
+    }
+  ]
+}
