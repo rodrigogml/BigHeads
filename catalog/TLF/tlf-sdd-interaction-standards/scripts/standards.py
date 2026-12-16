@@ -18,7 +18,7 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 4
+VERSION = 5
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
@@ -69,7 +69,8 @@ def catalog(version):
     if type(parent) is not int or not 1 <= parent < version:
         raise ValueError(f"Versão-base inválida para o catálogo {version}.")
     inherited = catalog(parent)
-    return {**inherited, **data, "rules": [*inherited["rules"], *data["rules"]]}
+    rules_by_id = {rule["id"]: rule for rule in [*inherited["rules"], *data["rules"]]}
+    return {**inherited, **data, "rules": list(rules_by_id.values())}
 
 
 def channels(value, ruleset):

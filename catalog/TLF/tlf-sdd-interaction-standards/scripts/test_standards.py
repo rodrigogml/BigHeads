@@ -334,12 +334,14 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(set(gui_issues), {
             f"Decisão obrigatória pendente: {code}." for code in (
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
-                "messages.mixed-text", "gui.appearance", "gui.writing-direction", "gui.typography", "gui.shortcuts",
+                "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
+                "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
+                "gui.regional-selectors", "gui.text-input",
             )
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
         console_issues = standards.gate(self.root, console_plan)["issues"]
-        self.assertEqual(len(console_issues), 4)
+        self.assertEqual(len(console_issues), 5)
         self.assertTrue(all("gui." not in issue for issue in console_issues))
         self.publish(self.textual_documents(["console", "gui"]), stage["revision"])
         self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
@@ -380,9 +382,9 @@ class InteractionStandardsTest(unittest.TestCase):
         })
         self.assertEqual(self.files(), snapshot)
 
-    def test_v4_adds_pending_visual_decisions_on_gui_upgrade_and_keeps_existing_choices(self):
+    def test_v5_upgrade_preserves_adopted_choices_and_tracks_new_decisions_by_channel(self):
         channels = ["gui", "console"]
-        prior = self.textual_documents(channels, version=3)
+        prior = self.textual_documents(channels, version=4)
         prior["gui.md"] += ("\n| gui.appearance | gui | SURF-WEB-ADMIN | required | Tema escuro fixo | "
                             "Abrir cadastro com foco visível | Decisão de aparência aprovada |\n")
         self.curated.mkdir(parents=True)
@@ -390,34 +392,57 @@ class InteractionStandardsTest(unittest.TestCase):
             (self.curated / name).write_text(contents, encoding="utf-8")
         snapshot = self.files()
         old = standards.validate(self.root)
-        self.assertEqual(old["catalog_version"], 3)
+        self.assertEqual(old["catalog_version"], 4)
         plan = self.write_plan("| gui | EXISTING | Cadastro |\n")
         self.assertFalse(standards.gate(self.root, plan)["blocked"])
         self.assertTrue(standards.gate(self.root, plan, adoption=True)["blocked"])
 
         draft = standards.draft(channels)
-        visual_rows = [line for line in draft["gui.md"].splitlines()
-                       if line.startswith(("| gui.typography |", "| gui.shortcuts |"))]
+        gui_rows = [line for line in draft["gui.md"].splitlines()
+                    if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |", "| gui.text-input |"))]
+        message_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.presentation |"))
         draft_gui = prior["gui.md"].replace("## Variações aprovadas",
-            "\n".join(visual_rows) + "\n\n## Variações aprovadas")
-        foundation = prior["foundation.md"].replace("| Versão do catálogo | 3 |", f"| Versão do catálogo | {standards.VERSION} |")
-        updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui}, old["revision"])
+            "\n".join(gui_rows) + "\n\n## Variações aprovadas")
+        draft_messages = prior["messages.md"].replace("## Variações aprovadas", message_row + "\n\n## Variações aprovadas")
+        foundation = prior["foundation.md"].replace("| Versão do catálogo | 4 |", f"| Versão do catálogo | {standards.VERSION} |")
+        updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui, "messages.md": draft_messages}, old["revision"])
         self.assertEqual(updated["variations"], old["variations"])
+        for name, code in (("gui.md", "gui.typography"), ("gui.md", "gui.field-states"), ("messages.md", "messages.mixed-text")):
+            self.assertEqual(updated["decisions"][name][code], old["decisions"][name][code])
         self.assertEqual(set(standards.gate(self.root, plan)["issues"]), {
-            "Decisão obrigatória pendente: gui.typography.", "Decisão obrigatória pendente: gui.shortcuts.",
+            f"Decisão obrigatória pendente: {code}." for code in (
+                "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "messages.presentation",
+            )
         })
         console_plan = self.write_plan("| console | NEW | Consulta |\n")
+        self.assertEqual(standards.gate(self.root, console_plan)["issues"], ["Decisão obrigatória pendente: messages.presentation."])
+        messages = draft_messages.replace(message_row,
+            "| messages.presentation | adopted | required | Forme a frase inteira com os dados da consulta. | Confira o total em stdout. |")
+        updated = self.publish({"messages.md": messages}, updated["revision"])
         self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
 
-        approved_gui = draft_gui.replace(visual_rows[0],
-            "| gui.typography | adopted | required | Use a fonte nativa nas escalas do projeto. | Confira a leitura no cadastro. |")
-        approved_gui = approved_gui.replace(visual_rows[1],
-            "| gui.shortcuts | adopted | required | O cadastro usa o comportamento nativo. | Confira Tab e Escape em edição. |")
+        approved_gui = draft_gui.replace("gui.field-presentation | pending", "gui.field-presentation | adopted")
+        approved_gui = approved_gui.replace("gui.text-input | pending", "gui.text-input | adopted")
+        approved_gui = approved_gui.replace(gui_rows[1],
+            "| gui.regional-selectors | n/a | required | Idioma e região são fixos no cadastro. | Confira a política regional do projeto. |")
         self.publish({"gui.md": approved_gui}, updated["revision"])
         self.assertFalse(standards.gate(self.root, self.write_plan("| gui | EXISTING | Cadastro |\n"), adoption=True)["blocked"])
-        for name in ("messages.md", "console.md", "iconography.md"):
+        for name in ("console.md", "iconography.md"):
             path = (standards.BASE / name).as_posix()
             self.assertEqual(self.files()[path], snapshot[path])
+
+    def test_v5_refines_existing_rules_without_changing_prior_catalogs_or_duplicating_ids(self):
+        old = {rule["id"]: rule for rule in standards.catalog(4)["rules"]}
+        current_rules = standards.catalog(5)["rules"]
+        current = {rule["id"]: rule for rule in current_rules}
+        self.assertEqual(len(current), len(current_rules))
+        self.assertEqual(set(current) - set(old), {
+            "messages.presentation", "gui.field-presentation", "gui.regional-selectors", "gui.text-input",
+        })
+        self.assertIn("direção automática", current["messages.mixed-text"]["recommendation"])
+        self.assertIn("precedência", current["gui.field-states"]["recommendation"])
+        self.assertNotEqual(current["messages.mixed-text"], old["messages.mixed-text"])
+        self.assertNotEqual(current["gui.field-states"], old["gui.field-states"])
 
     def test_visual_audit_reports_typography_and_shortcut_violations_for_gui(self):
         self.publish(self.textual_documents(["gui", "console"]))
@@ -434,6 +459,21 @@ class InteractionStandardsTest(unittest.TestCase):
             ("gui", "gui.typography"), ("gui", "gui.shortcuts"),
         })
         self.assertIsNone(audit["report_path"])
+
+    def test_component_audit_checks_text_input_in_gui_and_mixed_text_in_other_channels(self):
+        self.publish(self.textual_documents(["gui", "emails"]))
+        checks = self.all_checks("gui") + self.all_checks("emails")
+        for check in checks:
+            if (check["channel"], check["rule_id"]) == ("gui", "gui.text-input"):
+                check.update(state="nonconforming", evidence="Enter enviou o formulário durante a composição do nome.")
+            if (check["channel"], check["rule_id"]) == ("emails", "messages.mixed-text"):
+                check.update(state="nonconforming", evidence="A cópia reorganizou a pontuação do valor incorporado.")
+        report = standards.audit(self.root, {"scope": "Nome no cadastro e no e-mail", "channels": ["gui", "emails"],
+            "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 2)
+        self.assertEqual({(item["channel"], item["rule_id"]) for item in report["findings"]}, {
+            ("gui", "gui.text-input"), ("emails", "messages.mixed-text"),
+        })
 
 
 if __name__ == "__main__":

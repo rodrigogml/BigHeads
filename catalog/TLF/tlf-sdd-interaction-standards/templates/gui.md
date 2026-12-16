@@ -28,6 +28,18 @@
 | Intenção | Combinação por plataforma | Escopo e prioridade | Disponibilidade em edição | Descoberta e alternativa |
 |---|---|---|---|---|
 
+## Estrutura e estados dos campos
+
+<!-- Registre vínculos de rótulo, ajuda, obrigatoriedade e erro. Defina precedência dos estados, controles de edição, leitura, cópia e explicação das restrições. -->
+
+## Seletores de idioma e região
+
+<!-- Quando houver, registre fontes de opções por dimensão, códigos, rótulos, disponibilidade e tratamento de opções salvas despublicadas. -->
+
+## Entrada e composição de texto
+
+<!-- Registre o controle nativo, foco, seleção e colagem. Indique quando validar, formatar, iniciar busca e confirmar, incluindo composição por método de entrada. -->
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |

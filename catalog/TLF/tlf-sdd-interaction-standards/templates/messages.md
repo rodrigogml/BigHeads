@@ -10,7 +10,11 @@
 
 ## Valores e escritas em mensagens
 
-<!-- Registre como nomes, códigos, e-mails e textos mistos preservam conteúdo e direção nos canais pertinentes. -->
+<!-- Registre como isolar nomes, códigos, e-mails e outros valores incorporados, preservando seu conteúdo e direção na apresentação, cópia e exportação. -->
+
+## Apresentação de mensagens
+
+<!-- Registre a passagem de identidade e parâmetros até a frase completa. Cite a apresentação compartilhada e a região escolhida pela interação, como campo, resumo de validação, diálogo ou outro canal. -->
 
 ## Decisões
 

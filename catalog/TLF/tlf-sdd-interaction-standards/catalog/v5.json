@@ -1,0 +1,60 @@
+{
+  "version": 5,
+  "extends": 4,
+  "rules": [
+    {
+      "id": "messages.mixed-text",
+      "document": "messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Isole cada nome, código, e-mail ou outro valor incorporado conforme sua própria direção de escrita. Preserve o conteúdo original e use direção automática para texto livre com orientação desconhecida.",
+      "check": "Apresente uma frase ou linha com valores em direções diferentes e pontuação adjacente. Compare a ordem visual e os valores copiados ou exportados com os dados originais.",
+      "options": []
+    },
+    {
+      "id": "messages.presentation",
+      "document": "messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Defina a resolução compartilhada da frase completa a partir da identidade e dos parâmetros. Preserve os valores incorporados como texto. A interação define a região do feedback.",
+      "check": "Compare a mesma mensagem em contextos pertinentes, como erro de campo e resumo de validação. Confira o sentido, os parâmetros, a leitura e a identificação do destino.",
+      "options": []
+    },
+    {
+      "id": "gui.field-states",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Distinga edição, indisponibilidade, carregamento e somente leitura. Somente leitura exibe o valor, preserva sua semântica e a cópia pertinente e retira controles de edição, como setas de seleção e botões anexos de alteração. Declare a precedência quando os estados se combinarem.",
+      "check": "Compare campos editáveis, indisponíveis, em carregamento e somente leitura. Teste cópia, foco e tentativa de alteração nos controles aplicáveis, inclusive com estados combinados.",
+      "options": []
+    },
+    {
+      "id": "gui.field-presentation",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Associe rótulo, ajuda, obrigatoriedade, estado inválido e erro persistente ao controle ou grupo que recebe a interação. Declare como apresentar o motivo de uma restrição de edição.",
+      "check": "Inspecione nome e descrição acessíveis no alvo focável. Provoque um erro, confirme o vínculo e a persistência do feedback e verifique a remoção quando a condição for corrigida.",
+      "options": ["ajuda contextual", "indicação visual de somente leitura adotada pelo projeto"]
+    },
+    {
+      "id": "gui.regional-selectors",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando houver seletores de idioma ou região, use as opções publicadas para a dimensão correspondente, com código estável, nome e disponibilidade. Declare o tratamento de uma opção já salva que deixe de estar disponível.",
+      "check": "Altere uma dimensão por vez. Confira o código selecionado, o rótulo e a acessibilidade, a preservação das demais preferências e o tratamento de opções indisponíveis.",
+      "options": []
+    },
+    {
+      "id": "gui.text-input",
+      "document": "gui",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use entrada nativa quando compatível com o campo. Declare os momentos de validação, formatação e busca. Preserve texto intermediário, cursor e seleção durante composição por método de entrada.",
+      "check": "Edite, cole e componha texto até a confirmação. Confira os efeitos de digitação e foco, a integridade do rascunho e a ausência de busca, reformatação ou envio antecipados durante a composição.",
+      "options": ["validação ao confirmar", "validação ao sair do campo", "validação durante a edição após composição"]
+    }
+  ]
+}

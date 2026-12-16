@@ -9,6 +9,7 @@ Para uma mudança que afete comunicação, avalie as regras aplicáveis ao compo
 - Console — Execute cenários controlados com comandos, argumentos válidos e inválidos e, quando aplicável, modo sem interação. Registre saída e código efetivamente observados.
 - Relatórios, e-mails e notificações — Renderize ou consulte uma prévia local com entradas controladas. Verifique cabeçalhos, períodos, totais, vazio, motivo do envio e ação esperada conforme o artefato.
 - Mensagens — Em uma falha, confirme se a mensagem identifica o que aconteceu, onde isso afeta a pessoa e a correção ou o próximo passo disponível. Cite a saída observada.
+- Campos e mensagens — Use os [cenários dos componentes fundamentais](fundamental-components.md) para conferir isolamento de valores, contexto da mensagem, rótulo e erro vinculados, transições de estado, seleção regional e edição com composição quando incidirem.
 - Fundamentos — Aplique os cenários de auditoria da [referência de fundamentos](fundamentals.md) às regras efetivas do recorte. Confira tema e escalas na GUI, cobertura e recuperação de traduções, contexto regional, valores em edição e saída, direção e integridade de textos mistos conforme a incidência.
 - Iconografia — Confira a [política de iconografia](iconography.md) na fundação vigente. Verifique a aplicabilidade em cada canal do recorte e, quando incidir, confira chave, ativo efetivo, sentido, variante carregada e identificação acessível. Uma chave em contexto incorreto, um ativo quebrado ou uma violação da política de tamanho gera achado obrigatório.
 
