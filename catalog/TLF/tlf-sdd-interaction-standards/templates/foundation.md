@@ -6,6 +6,7 @@
 |---|---|
 | Versão do catálogo | {{version}} |
 | Canais | {{channels}} |
+{{iconography_reference}}
 
 ## Referências do projeto
 

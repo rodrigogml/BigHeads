@@ -78,7 +78,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^docs-tlf/interaction-standards/(foundation|messages|gui|console|reports|emails|notifications)\\.md$"
+                    "pattern": "^docs-tlf/interaction-standards/(foundation|messages|gui|console|reports|emails|notifications|iconography)\\.md$"
                   }
                 },
                 "catalog_version": {

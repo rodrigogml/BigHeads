@@ -18,9 +18,10 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 1
+VERSION = 2
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
+ICONOGRAPHY = "iconography.md"
 
 
 def literal_path(root, relative):
@@ -61,7 +62,14 @@ def catalog(version):
     path = PACKAGE / "catalog" / f"v{version}.json"
     if not path.is_file():
         raise ValueError(f"Versão de catálogo indisponível: {version}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    parent = data.get("extends")
+    if parent is None:
+        return data
+    if type(parent) is not int or not 1 <= parent < version:
+        raise ValueError(f"Versão-base inválida para o catálogo {version}.")
+    inherited = catalog(parent)
+    return {**inherited, **data, "rules": [*inherited["rules"], *data["rules"]]}
 
 
 def channels(value, ruleset):
@@ -91,11 +99,11 @@ def adopted_contract(text):
         active = [value.strip() for value in values["Canais"].split(",") if value.strip()]
     except (KeyError, ValueError) as error:
         raise ValueError("Informe a versão e os canais em Contrato adotado.") from error
-    return version, active
+    return version, active, values.get("Iconografia", "")
 
 
 def documents_for(ruleset, active):
-    files = {"foundation"}
+    files = {"foundation", *ruleset.get("project_documents", [])}
     if active:
         files.add("messages")
         files.update(active)
@@ -108,8 +116,13 @@ def documents_for(ruleset, active):
 def draft(active, version=VERSION):
     ruleset = catalog(version)
     active = channels(active, ruleset)
+    documents = documents_for(ruleset, active)
+    iconography_reference = "| Iconografia | [Iconografia](iconography.md) |" if ICONOGRAPHY in documents else ""
+    iconography_channels = "\n".join(
+        f"| {channel} | pending | Confira as superfícies e os artefatos do canal. |" for channel in active
+    ) if active else "| N/A | n/a | O projeto declarou ausência de canais de comunicação com usuários. |"
     out = {}
-    for name, rules in documents_for(ruleset, active).items():
+    for name, rules in documents.items():
         template = (PACKAGE / "templates" / name).read_text(encoding="utf-8")
         lines = []
         for rule in rules:
@@ -117,6 +130,8 @@ def draft(active, version=VERSION):
             lines.append(f'| {rule["id"]} | adopted | {severity} | {rule["recommendation"]} | {rule["check"]} |')
         out[name] = (template.replace("{{version}}", str(version))
                      .replace("{{channels}}", ", ".join(active))
+                     .replace("\n{{iconography_reference}}", f"\n{iconography_reference}" if iconography_reference else "")
+                     .replace("{{iconography_channels}}", iconography_channels)
                      .replace("{{decisions}}", "\n".join(lines)))
     return out
 
@@ -137,6 +152,8 @@ def accepted_decisions(content, rules):
             raise ValueError(f"Regra desconhecida ou duplicada: {code}")
         if state not in STATES or weight not in {"required", "recommended"}:
             raise ValueError(f"Estado ou obrigatoriedade inválidos: {code}")
+        if code.startswith("iconography.") and (weight != "required" or state == "n/a"):
+            raise ValueError(f"{code} é obrigatória. Registre exclusões de escopo em Aplicabilidade.")
         if not decision or not verification:
             raise ValueError(f"Registre a decisão e a verificação de {code}.")
         decisions[code] = {"state": state, "required": weight == "required",
@@ -144,6 +161,69 @@ def accepted_decisions(content, rules):
     if missing := expected - decisions.keys():
         raise ValueError(f"Regras sem decisão: {', '.join(sorted(missing))}")
     return decisions
+
+
+def iconography_applicability(content, active):
+    expected = set(active) if active else {"N/A"}
+    states = {}
+    for row in section_rows(content, "Aplicabilidade"):
+        if len(row) != 3:
+            raise ValueError("A aplicabilidade da iconografia exige canal, estado e justificativa.")
+        channel, state, reason = row
+        channel, state = (value.strip(chr(96)) for value in (channel, state))
+        if (channel not in expected or channel in states or not reason or reason == "-"
+                or state not in {"applies", "pending", "n/a"} or (channel == "N/A" and state != "n/a")):
+            raise ValueError(f"Aplicabilidade da iconografia inválida para {channel}.")
+        states[channel] = state
+    if missing := expected - states.keys():
+        raise ValueError(f"Declare a aplicabilidade da iconografia em {', '.join(sorted(missing))}.")
+    return states
+
+
+def validate_iconography(content, active):
+    states = iconography_applicability(content, active)
+    families = set()
+    for row in section_rows(content, "Famílias e formatos"):
+        if len(row) != 7:
+            raise ValueError("A tabela de famílias da iconografia exige sete colunas.")
+        family, image_format, grid, variants, archive, style, reference = (value.strip(chr(96)) for value in row)
+        if (not ID.fullmatch(family) or family in families or image_format not in {"svg", "png", "mixed"}
+                or grid not in {"24", "36"} or any(value in {"", "-"} for value in (style, reference))):
+            raise ValueError(f"Família iconográfica inválida: {family}. Use matriz 24 ou 36.")
+        if image_format == "svg":
+            if (variants, archive) != ("-", "-"):
+                raise ValueError(f"Família SVG pura deve declarar '-' nas colunas PNG: {family}.")
+        else:
+            sizes = [value.strip() for value in variants.split(",")]
+            if (archive != "512" or "512" in sizes or len(sizes) != len(set(sizes))
+                    or any(not re.fullmatch(r"[1-9][0-9]*", size) for size in sizes)):
+                raise ValueError(f"Declare variantes PNG distintas e reserve 512 px para guarda: {family}.")
+        families.add(family)
+
+    keys = set()
+    applied = {channel for channel, state in states.items() if state == "applies"}
+    covered = set()
+    for row in section_rows(content, "Inventário"):
+        if len(row) != 9:
+            raise ValueError("O inventário de iconografia exige nove colunas.")
+        key, family, category, meaning, used_in, contexts, asset, state, origin = (value.strip(chr(96)) for value in row)
+        affected = {value.strip() for value in used_in.split(",")}
+        if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", key) or key.casefold() in keys
+                or category not in {"system", "service", "module", "module-function", "state"}
+                or not affected <= applied or state not in {"approved", "pending", "text-only"}
+                or any(value in {"", "-"} for value in (meaning, contexts, origin))):
+            raise ValueError(f"Entrada de iconografia inválida ou duplicada: {key}.")
+        if state == "text-only":
+            if (family, asset) != ("-", "-"):
+                raise ValueError(f"A escolha de texto deve usar '-' para família e ativo: {key}.")
+        else:
+            if family not in families or not asset or (state == "approved" and asset == "-"):
+                raise ValueError(f"Registre a família e a fonte do ícone: {key}.")
+            covered.update(affected)
+        keys.add(key.casefold())
+    if missing := applied - covered:
+        raise ValueError(f"Registre os ícones do inventário para {', '.join(sorted(missing))}.")
+    return states
 
 
 def approved_variations(content, name, active, decisions):
@@ -155,7 +235,7 @@ def approved_variations(content, name, active, decisions):
         code, channel, surface = (value.strip(chr(96)) for value in (code, channel, surface))
         key = (channel, surface, code)
         allowed = active if name in {"foundation.md", "messages.md"} else [Path(name).stem]
-        if (code not in decisions or decisions[code]["state"] == "n/a"
+        if (name == ICONOGRAPHY or code not in decisions or decisions[code]["state"] == "n/a"
                 or key in variations or channel not in allowed
                 or (surface != "-" and not SURFACE.fullmatch(surface))
                 or weight not in {"required", "recommended"} or not all((decision, check, origin))):
@@ -171,13 +251,16 @@ def foundation(root, supplied=None):
     content = supplied.get("foundation.md")
     if content is None and current is None:
         return None
-    version, active = adopted_contract(content if content is not None else decode(current))
+    version, active, iconography_reference = adopted_contract(content if content is not None else decode(current))
     ruleset = catalog(version)
     active = channels(active, ruleset)
     expected = documents_for(ruleset, active)
+    if ICONOGRAPHY in expected and not re.fullmatch(r"\[[^\]]+\]\((?:\./)?iconography\.md\)", iconography_reference):
+        raise ValueError("Vincule iconography.md no campo Iconografia de foundation.md.")
     if unexpected := supplied.keys() - expected.keys():
         raise ValueError(f"Documentos fora do escopo adotado: {', '.join(sorted(unexpected))}")
     records, snapshots, variations = {}, {}, {}
+    iconography = None
     for name, rules in expected.items():
         snapshots[name] = read_optional(destination(root, name))
         text = supplied.get(name)
@@ -187,8 +270,10 @@ def foundation(root, supplied=None):
             text = decode(snapshots[name])
         records[name] = accepted_decisions(text, rules)
         variations.update(approved_variations(text, name, active, records[name]))
+        if name == ICONOGRAPHY:
+            iconography = validate_iconography(text, active)
     return {"version": version, "channels": active, "records": records,
-            "snapshots": snapshots, "variations": variations}
+            "snapshots": snapshots, "variations": variations, "iconography": iconography}
 
 
 def revision(root):
@@ -201,6 +286,8 @@ def revision(root):
         return None
     digest = hashlib.sha256()
     for name, value in files.items():
+        if name == ICONOGRAPHY and value is None:
+            continue
         digest.update(name.encode("utf-8"))
         digest.update(b"-" if value is None else hashlib.sha256(value).digest())
     return digest.hexdigest()
@@ -214,7 +301,7 @@ def validate(root):
         return {"status": "invalid", "revision": current_revision, "reason": str(error)}
     if model is None:
         return {"status": "missing", "revision": current_revision}
-    return {"status": "valid", "catalog_version": model["version"],
+    return {"status": "valid", "catalog_version": model["version"], "iconography": model["iconography"],
             "channels": model["channels"], "revision": current_revision,
             "artifact_paths": [(BASE / name).as_posix() for name in model["records"]],
             "decisions": model["records"],
@@ -280,6 +367,8 @@ def publish(root, payload):
     candidate = foundation(root, supplied)
     if candidate is None:
         raise ValueError("A primeira gravação exige foundation.md.")
+    if candidate["version"] != VERSION:
+        raise ValueError(f"A publicação exige o catálogo v{VERSION} e a iconografia correspondente.")
     destination(root, "AGENTS.md")
     for name in supplied:
         destination(root, name)
@@ -307,6 +396,19 @@ def publish(root, payload):
     return validate(root)
 
 
+def channel_iconography(model, channel):
+    if model["iconography"] is None:
+        return {}
+    applicability = model["iconography"][channel]
+    decisions = model["records"][ICONOGRAPHY]
+    if applicability == "applies":
+        return decisions
+    scope = decisions["iconography.scope"]
+    if applicability == "pending":
+        scope = {**scope, "state": "pending"}
+    return {"iconography.scope": scope}
+
+
 def gate(root, plan_path, adoption=False):
     plan = literal_path(root, plan_path).read_text(encoding="utf-8-sig")
     ruleset = catalog(VERSION)
@@ -326,8 +428,9 @@ def gate(root, plan_path, adoption=False):
         if channel not in ruleset["channels"] or state not in {"NEW", "EXISTING"} or not scope or channel in tracked:
             raise ValueError(f"Canal ou situação inválidos no plano: {row}")
         tracked[channel] = state
-    if not tracked:
-        return {"blocked": False, "issues": [], "legacy_channels": [], "foundation_path": None}
+    if not tracked and not (adoption and rows):
+        return {"blocked": False, "issues": [], "legacy_channels": [], "foundation_path": None,
+                "iconography_path": None}
     problem = None
     try:
         model = foundation(root)
@@ -336,12 +439,20 @@ def gate(root, plan_path, adoption=False):
         model = None
     active = set(model["channels"] if model else [])
     issues, legacy = [], []
+    iconography_path = (BASE / ICONOGRAPHY).as_posix() if model and model["iconography"] is not None else None
+    if not iconography_path and (adoption or (model and "NEW" in tracked.values())):
+        issues.append("Atualize a fundação para o catálogo vigente e registre iconography.md."
+                      + (f" {problem}" if problem and not tracked else ""))
     for channel, state in tracked.items():
         if channel not in active:
-            if adoption or state == "NEW":
+            if adoption or state == "NEW" or problem:
                 issues.append(f"Fundação necessária para {channel}." + (f" {problem}" if problem else ""))
             else:
                 legacy.append(channel)
+        else:
+            issues.extend(f"Decisão de iconografia pendente em {channel}: {code}."
+                          for code, rule in channel_iconography(model, channel).items()
+                          if rule["state"] == "pending")
     if model and active.intersection(tracked):
         for name, decisions in model["records"].items():
             if name not in {"foundation.md", "messages.md"} and Path(name).stem not in tracked:
@@ -349,7 +460,8 @@ def gate(root, plan_path, adoption=False):
             issues.extend(f"Decisão obrigatória pendente: {code}." for code, rule in decisions.items()
                           if rule["required"] and rule["state"] == "pending")
     return {"blocked": bool(issues), "issues": issues, "legacy_channels": legacy,
-            "foundation_path": (BASE / "foundation.md").as_posix() if model else None}
+            "foundation_path": (BASE / "foundation.md").as_posix() if model else None,
+            "iconography_path": iconography_path}
 
 
 def audit(root, payload, save):
@@ -376,15 +488,15 @@ def audit(root, payload, save):
     effective = {}
     for channel in active:
         if channel in adopted:
-            for name in ("foundation.md", "messages.md", f"{channel}.md"):
-                for code, item in model["records"][name].items():
-                    if item["state"] == "n/a":
-                        continue
-                    for surface in surfaces.get(channel, ["-"]):
-                        by_channel = model["variations"].get((channel, "-", code), item)
-                        effective[channel, surface, code] = model["variations"].get(
-                            (channel, surface, code), by_channel
-                        )
+            records = model["records"]
+            decisions = {**records["foundation.md"], **records["messages.md"], **records[f"{channel}.md"],
+                         **channel_iconography(model, channel)}
+            for code, item in decisions.items():
+                if item["state"] == "n/a":
+                    continue
+                by_channel = model["variations"].get((channel, "-", code), item)
+                for surface in surfaces.get(channel, ["-"]):
+                    effective[channel, surface, code] = model["variations"].get((channel, surface, code), by_channel)
     for rule in payload.get("legacy_rules", []):
         channel, code = rule["channel"], rule["rule_id"]
         if (channel not in active or channel in adopted or not ID.fullmatch(code)

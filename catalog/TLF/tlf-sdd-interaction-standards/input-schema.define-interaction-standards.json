@@ -10,7 +10,6 @@
     },
     "channels": {
       "type": "array",
-      "minItems": 1,
       "uniqueItems": true,
       "items": {
         "type": "string",
@@ -22,7 +21,7 @@
           "notifications"
         ]
       },
-      "description": "Canais aplicáveis ao pedido. Se omitidos, confirme pelos insumos ou com o criador."
+      "description": "Canais aplicáveis ao pedido. Use uma lista vazia se o projeto não oferecer comunicação com usuários. Se omitidos, confirme pelos insumos ou com o criador."
     },
     "scope": {
       "type": "string",

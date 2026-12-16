@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "extends": 1,
+  "project_documents": ["iconography"],
+  "rules": [
+    {
+      "id": "iconography.scope",
+      "document": "iconography",
+      "required": true,
+      "recommendation": "Registre a aplicabilidade em cada canal. Para canal textual ou sem ícones, justifique a ausência com as fontes do projeto.",
+      "check": "Compare a aplicabilidade documentada com os componentes e artefatos efetivamente exibidos no recorte.",
+      "options": []
+    },
+    {
+      "id": "iconography.inventory",
+      "document": "iconography",
+      "required": true,
+      "recommendation": "Use chaves aprovadas com significado, contexto e origem rastreáveis. Diferencie os comandos gerais, os estados, as identidades dos módulos e as funções internas.",
+      "check": "Rastreie a chave até o ativo e confira se o significado, o contexto e o rótulo acessível correspondem ao uso observado.",
+      "options": []
+    },
+    {
+      "id": "iconography.technical",
+      "document": "iconography",
+      "required": true,
+      "recommendation": "Defina formato, matriz de 24 ou 36, estilo e variantes por família. Preserve PNG de guarda de 512 px para derivação futura.",
+      "check": "Confirme o arquivo ou vetor efetivamente resolvido, os tamanhos, o fundo, os temas pertinentes e a legibilidade no contexto de uso.",
+      "options": ["SVG", "PNG", "misto"]
+    }
+  ]
+}

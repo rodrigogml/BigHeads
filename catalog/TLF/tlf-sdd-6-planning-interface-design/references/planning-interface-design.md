@@ -71,6 +71,8 @@ Use `needs_creator` com a pergunta ou ação necessária. Em `summary`, registre
 
 Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente. Refira os IDs das regras de comunicação aplicadas a cada interação e encaminhe novas regras de apresentação ou conteúdo ao SDD Interaction Standards.
 
+Para interações com ícones, vincule `docs-tlf/interaction-standards/iconography.md` em `Communication Standards` e registre as chaves efetivas por interação. Confira significado, contexto e tamanho de uso. Quando a alteração introduzir símbolo ou uso ainda sem definição, encaminhe a decisão ao SDD Interaction Standards antes de especificar a adoção da chave.
+
 Para cada `INT-*`, detalhe:
 
 - Superfície, tipo e mudança, propósito, atores, permissões e ponto de entrada.

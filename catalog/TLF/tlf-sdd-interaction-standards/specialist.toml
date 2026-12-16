@@ -2,7 +2,7 @@
 id = "tlf-sdd-interaction-standards"
 name = "SDD Interaction Standards"
 short_description = "Define e audita padrões de comunicação com usuários."
-version = 1
+version = 2
 
 [[works]]
 id = "define-interaction-standards"
@@ -29,7 +29,7 @@ description = "Caminho da fundação relativo à raiz do projeto."
 
 [[works.outputs]]
 id = "artifact_paths"
-description = "Documentos vigentes do recorte na árvore curada."
+description = "Documentos vigentes do recorte na árvore curada, inclusive iconography.md a partir da v2."
 
 [[works.outputs]]
 id = "catalog_version"

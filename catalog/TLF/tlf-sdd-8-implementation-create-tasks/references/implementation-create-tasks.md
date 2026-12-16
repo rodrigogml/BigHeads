@@ -50,6 +50,8 @@ Quando Interface Design se aplicar por indicação dos insumos, use a interface 
 
 Se o plano incluir comunicação com o usuário, execute o `gate` do [Interaction Standards](../../tlf-sdd-interaction-standards/references/foundation.md) sobre esse plano antes de detalhar as tarefas de comunicação. Use `--adoption` durante a adoção. Leve uma fundação obrigatória ausente ou incompleta ao curador com `needs_creator`. Trate ausência em canal legado fora da adoção como lacuna e use os contratos existentes. Quando a comunicação estiver em escopo, vincule os critérios de verificação e os IDs de regras às tarefas, incluindo entregas sem interação operável em Interface Design.
 
+Em tarefas com ícones, referencie as chaves e as variantes aprovadas em `iconography.md` e inclua a prova de resolução no componente ou artefato. Para um ícone novo, separe a definição semântica e técnica, sob curadoria do Interaction Standards, de sua produção e instalação no projeto.
+
 ### Pendências dos checklists
 
 Em checklists da feature, colete itens ainda abertos com `[Gap]`, `[Conflict]`, `[Ambiguity]` ou `{humano}` que impliquem trabalho. Transforme cada pendência pertinente em tarefa explícita de resolução, em geral na fase inicial de requisitos, alinhamento ou fundação. Cite o arquivo e o `CHK` no `Ref:`. Por exemplo:
