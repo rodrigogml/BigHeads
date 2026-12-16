@@ -64,6 +64,8 @@ A interação define se a mensagem aparece em campo, resumo, diálogo ou outro c
 
 Quando a mensagem exigir uma decisão ou ciência antes de prosseguir, aplique o [contrato de diálogos de mensagem](components/message-dialogs.md). Registre em `messages.md` o título, o corpo e os rótulos de ação localizados, incluindo os parâmetros do alvo e da consequência quando incidirem.
 
+Para uma mensagem breve que permite continuar a tarefa, aplique o [contrato de toasts](components/toast-messages.md). Registre em `messages.md` a frase localizada, os parâmetros e o evento que autoriza a emissão.
+
 ## Entrada e composição de texto
 
 Use o controle nativo de uma ou mais linhas quando atender ao contrato. Declare o comportamento de foco, seleção e colagem. Registre os momentos de mudança do rascunho, validação, formatação, busca e confirmação. Quando o sistema usar máscaras ou formato regional, preserve o rascunho intermediário e só aplique a transformação no momento definido pelo campo.

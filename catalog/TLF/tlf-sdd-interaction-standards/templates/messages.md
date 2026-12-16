@@ -18,6 +18,8 @@
 
 <!-- Quando houver diálogos de mensagem, registre título, corpo e rótulos de ação, incluindo parâmetros de alvo e consequência. As regras de acionamento e foco pertencem ao contrato na GUI. -->
 
+<!-- Quando houver toasts, registre texto ou chave, parâmetros, tipo e evento que autoriza a emissão. Defina o idioma da mensagem já emitida e dos controles depois da troca de idioma. O ciclo de exibição pertence ao contrato na GUI. -->
+
 ## Decisões
 
 | Regra | Estado | Obrigatoriedade | Decisão | Verificação |

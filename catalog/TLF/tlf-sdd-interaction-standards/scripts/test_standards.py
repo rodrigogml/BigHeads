@@ -706,6 +706,54 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in report["findings"]],
                          [(rule, "cancelamento-seguro", "nonconforming")])
 
+    def test_v13_routes_toast_messages_only_for_gui(self):
+        prior = standards.catalog(12)
+        current = standards.catalog(13)
+        self.assertEqual(current["components"], {**prior["components"], "toast-messages": "Mensagens toast"})
+        self.assertEqual(current["rules"][:-1], prior["rules"])
+        self.assertEqual(current["rules"][-1]["id"], "gui.toast-messages")
+
+        document = "components/toast-messages.md"
+        self.assertNotIn(document, standards.draft(["gui"]))
+        self.assertNotIn("gui.toast-messages", "".join(standards.draft(["notifications"]).values()))
+        for channels, version in ((["gui"], 12), (["notifications"], 13)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("toast-messages",))
+
+        draft = standards.draft(["gui"], components=("toast-messages",))
+        self.assertIn(f"[Mensagens toast]({document})", draft["gui.md"])
+        self.assertIn("| gui.toast-messages | pending | required |", draft["gui.md"])
+        self.assertIn("`gui.toast-messages`", draft[document])
+        self.assertIn("### Duração, fila e fechamento", draft[document])
+
+    def test_v13_requires_toast_contract_and_audits_lifecycle_separately_from_success(self):
+        rule = "gui.toast-messages"
+        document = "components/toast-messages.md"
+        documents = self.textual_documents(["gui"], components=("toast-messages",))
+        documents[document] = documents[document].replace("| contrato |", "| sucesso-confirmado |") + (
+            "| gui.toast-messages | permanencia-minima | confirmed | Conte três segundos após a entrada. | "
+            "Interaja durante a permanência mínima. | Demonstração registrada. |\n")
+        without_component = {name: content for name, content in documents.items() if name != document}
+        with self.assertRaisesRegex(ValueError, "Documento aplicável ausente: components/toast-messages\\.md"):
+            self.publish(without_component)
+
+        result = self.publish(documents)
+        path = (standards.BASE / document).as_posix()
+        self.assertIn(path, result["artifact_paths"])
+        self.assertEqual([item["capability"] for item in result["component_capabilities"][path]],
+                         ["sucesso-confirmado", "permanencia-minima"])
+        checks = [*self.all_checks("gui"),
+                  self.check("gui", rule, evidence="O toast apareceu após o salvamento confirmado.",
+                             capability="sucesso-confirmado"),
+                  self.check("gui", rule, "nonconforming", "O toast fechou um segundo após a entrada.",
+                             capability="permanencia-minima")]
+        report = standards.audit(self.root, {"scope": "Feedback de salvamento", "channels": ["gui"], "checks": checks},
+                                 save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in report["findings"]],
+                         [(rule, "permanencia-minima", "nonconforming")])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

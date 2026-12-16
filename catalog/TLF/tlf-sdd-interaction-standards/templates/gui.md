@@ -62,6 +62,10 @@
 
 <!-- Para gui.message-dialogs, registre por superfície os tipos adotados, a ação segura inicial, o efeito de fechar ou cancelar e a restauração do foco. Detalhe a interação no contrato aplicável e registre as mensagens localizadas em messages.md. -->
 
+## Mensagens toast
+
+<!-- Para gui.toast-messages, indique as superfícies e tipos utilizados. Vincule o contrato de posição, duração, fechamento, foco e fila. Registre os textos localizados em messages.md. -->
+
 ## Componentes básicos
 
 | Componente | Onde se aplica | Comportamento e fonte | Verificação |

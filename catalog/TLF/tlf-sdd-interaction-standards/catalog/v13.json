@@ -1,0 +1,19 @@
+{
+  "version": 13,
+  "extends": 12,
+  "components": {
+    "toast-messages": "Mensagens toast"
+  },
+  "rules": [
+    {
+      "id": "gui.toast-messages",
+      "document": "gui",
+      "component": "toast-messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Use success para uma ação direta com conclusão confirmada e info para um acontecimento que permite continuar a tarefa. Defina posição sem deslocar a interface e fila por tipo. Condicione a saída automática à interação e a três segundos de exibição após a entrada. Preserve a dispensa explícita, o anúncio, o foco e a prioridade de modais.",
+      "check": "Exercite uma ação confirmada e outra pendente, duas mensagens seguidas, competição por espaço, duração após a entrada, permanência sem interação, dispensa por teclado e pausa com modal. Confira anúncio e destino do foco.",
+      "options": ["success", "info"]
+    }
+  ]
+}
