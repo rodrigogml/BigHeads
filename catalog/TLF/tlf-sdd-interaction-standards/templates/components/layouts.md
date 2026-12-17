@@ -21,7 +21,11 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 #### Finalidade e adoção
 
-<!-- Identifique as tarefas atendidas, as superfícies, a condição de uso, as variantes e a origem da decisão de reúso. -->
+<!-- Identifique as tarefas recorrentes, as superfícies, o motivo de reúso e suas evidências. Registre as situações que o layout cobre e use as variantes para mudanças previstas que mantenham a finalidade. -->
+
+#### Encaixe da tela e responsabilidades
+
+<!-- Preencha esta seção quando a composição adotar Telas e janelas. Nos demais casos, retire a seção da ficha. Indique se a área útil é de uma página ou de uma janela e, quando aplicável, vincule a Janela Base e a ficha da moldura. Registre as telas usadas no fluxo e a divisão de responsabilidades pela área útil e pelo fechamento, pelas regiões, ações e rolagem da tela e pelos dados, permissões, validações e operações da feature. Distinga os títulos e comandos da moldura dos da tarefa. -->
 
 #### Regiões e montagem
 
@@ -32,15 +36,15 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 #### Adaptação e estados
 
-<!-- Registre disposição e ordem de leitura em cada condição relevante, dono da rolagem, destino do foco, acesso às ações e preservação de dados e estado. Inclua carregamento, mensagens e acessibilidade conforme a incidência. -->
+<!-- Registre disposição, ordem de leitura, responsável pela rolagem, foco e acesso às ações por condição de uso. Defina onde aparecem carregamento, vazio, erro e mensagens, preservando a composição das demais regiões. Em transições entre telas, indique como recuperar filtro, seleção, posição, foco e rascunho quando pertinentes. -->
 
 #### Integração e exemplos
 
-<!-- Registre configurações, regiões configuráveis e eventos quando houver contrato público. Distinga implementado, planejado e sem evidência. Inclua um exemplo mínimo e seu resultado esperado. Acrescente uma variante quando esclarecer outro comportamento. -->
+<!-- Registre pontos de extensão, configurações e eventos quando houver contrato público. Em modelos de tela, indique como as ações encaminham intenções à feature e como a tela recebe os resultados. Distinga implementado, planejado e sem evidência. Inclua um exemplo mínimo e seu resultado esperado. Acrescente uma variante quando esclarecer outro comportamento. -->
 
 #### Cenários de verificação
 
-<!-- Descreva as condições e o resultado esperado em uma aplicação da ficha. Vincule a evidência do projeto quando existir e identifique em Capacidades o que está confirmado, planejado, sem evidência ou fora do recorte. -->
+<!-- Descreva as condições e o resultado esperado em um fluxo representativo. Inclua, conforme a ficha, uma região opcional ausente, estados normal, carregando, vazio e erro, largura reduzida e retorno com foco e rolagem. Para Telas e janelas, confira a separação dos controles da moldura e da tarefa. Compare usos do modelo quando houver reúso. Vincule as evidências e registre os resultados em Capacidades. -->
 
 ## Capacidades
 

@@ -2,11 +2,25 @@
 
 Use `gui.layout-composition` para descobrir, definir e verificar composições reutilizáveis da GUI do projeto atendido. Um layout organiza regiões, responsabilidades e comportamento ao longo da interação. O projeto escolhe a navegação, as regiões, o padrão visual e os componentes que atendem às suas tarefas. Use `gui.page-layout` e `gui.responsive` como base para as decisões gerais em `gui.md`.
 
+## Aplicabilidade
+
+Decida por superfície e pela tarefa que a pessoa realiza. O modelo de [Telas e janelas](#telas-e-janelas) é recomendado para fluxos operacionais recorrentes, comuns em ERPs, sistemas administrativos e outras interfaces de gestão. Considere o modelo quando houver uma área de trabalho que organize tarefas como consultar registros, editar dados ou alternar entre etapas de uma operação. Uma página pode hospedar essas telas mesmo em sistemas sem janelas próprias.
+
+Em portais de conteúdo, jogos e painéis de acompanhamento, parta da navegação, da dinâmica de jogo ou das necessidades de leitura da própria superfície. Essas superfícies podem ter composições compartilhadas no catálogo com seu próprio modelo. Aplique Telas e janelas onde um fluxo justificar essa divisão de responsabilidades, como na área administrativa de um portal. Registre em `gui.md` a incidência por superfície e use `n/a` para `gui.layout-composition` quando o projeto dispensar composições compartilhadas.
+
 ## Descoberta e escolha
 
 1. **Parta das tarefas e das superfícies.** Em um projeto existente, compare telas representativas, documentação, código, design system e evidências de uso. Registre as capacidades observadas, as variações intencionais e as diferenças entre o comportamento e o contrato. Em um projeto novo, parta das jornadas, dos dispositivos, dos métodos de entrada e das restrições do plano e proponha a composição mínima para os fluxos reais. Encaminhe ao criador divergências ou escolhas materiais de navegação, sequência ou acesso às ações.
-2. **Compare arranjos pelo comportamento.** Identifique as regiões que se repetem, suas responsabilidades, a ordem de leitura e o comportamento em diferentes tamanhos. Use o mesmo layout quando a composição permanecer estável e apenas conteúdo, dados ou comandos mudarem. Registre uma variante quando uma condição previsível alterar a disposição mantendo a finalidade. Considere outro layout quando mudarem de forma relevante a navegação, o fluxo de leitura ou a responsabilidade por regiões e ações. Uma composição de uso único pode ficar na especificação da feature.
-3. **Adote o catálogo conforme o reúso.** Registre em `gui.md` as decisões de estrutura e as superfícies que as utilizam. Use `components/layouts.md` para composições que já se repetem ou cujo reúso esteja previsto em fluxos concretos. Uma configuração simples pode ser descrita em `gui.md`. Quando o catálogo ficar fora do escopo, justifique a não aplicabilidade de `gui.layout-composition`.
+2. **Compare arranjos pelo comportamento.** Identifique as regiões que se repetem, suas responsabilidades, a ordem de leitura e o comportamento em diferentes tamanhos. Reuse a ficha quando as tarefas seguirem uma jornada equivalente e as responsabilidades permanecerem estáveis. Use os pontos de extensão registrados para trocar conteúdo, dados e comandos. Registre uma variante quando uma condição previsível alterar a disposição ou a presença de uma região mantendo a finalidade. Use uma ficha própria quando mudarem de forma relevante a sequência da tarefa, a navegação ou a responsabilidade por regiões e ações. Uma composição de uso único pode ficar na especificação da feature.
+3. **Adote o catálogo conforme o reúso.** Registre em `gui.md` as decisões de estrutura e as superfícies que as utilizam. Use `components/layouts.md` para composições que já se repetem ou cujo reúso esteja previsto em fluxos concretos. Uma configuração simples pode ser descrita em `gui.md`.
+
+## Telas e janelas
+
+Uma janela ou página delimita a área útil da tarefa. Um modelo de tela descreve como a pessoa opera dentro dela. A mesma janela ou página pode apresentar telas diferentes conforme a etapa, como consulta e edição. Registre o que permanece ao mudar de tela e o que precisa ser recuperado ao voltar, incluindo foco, rolagem, filtro, seleção e rascunho conforme a tarefa.
+
+- **Janela ou página.** Identifica e delimita a área de trabalho. Quando houver uma [Janela Base](base-window.md), a moldura concentra o título e os comandos de janela. A tela usa a área útil para o título e os comandos da tarefa, sem duplicar a moldura ou seu fechamento. Descreva a composição visual da moldura na ficha de layout correspondente.
+- **Modelo de tela.** Organiza regiões, blocos de conteúdo, componentes, ordem de foco, rolagem e apresentação das ações recorrentes. Encaminha as ações solicitadas à feature. Associe carregamento, vazio, erro, mensagens e recuperação à região ou ao acionador pertinente. Preserve a posição e o acesso às demais regiões quando esses estados mudarem. Registre quais regiões e ações podem variar e o efeito previsto da ausência de cada região opcional.
+- **Feature.** Fornece dados e comandos efetivos, como colunas, campos e critérios de busca. Decide permissões e validações de negócio, executa as operações solicitadas e fornece o estado e o resultado para a tela apresentar. Defina na especificação da feature as transições e regras específicas da tarefa.
 
 ## Contrato de montagem
 
@@ -26,6 +40,7 @@ Ao encontrar uma necessidade nova, verifique primeiro se uma configuração ou u
 
 ## Verificação
 
-- Compare ao menos um uso representativo com a ficha. Em layouts compartilhados, confira usos diferentes ou os exemplos planejados que demonstram o reúso.
+- Compare ao menos um uso representativo com a ficha. Em layouts compartilhados, compare dois usos quando disponíveis ou consulte os exemplos planejados. Confira se as diferenças cabem nas extensões e variantes registradas.
 - Exercite a presença e a ausência de uma região opcional e as transições aplicáveis de tamanho, navegação ou estado. Confira ordem de leitura, alcance das ações, rolagem, foco e preservação do contexto.
+- Em Telas e janelas, exercite o fluxo em uso normal, carregamento, vazio e erro conforme a incidência. Em espaço reduzido, verifique acesso às ações, foco e rolagem, além da recuperação ao voltar de outra tela. Confira se a janela preserva a moldura com os comandos do ciclo de vida e se uma ação da tela segue a operação e a autorização definidas pela feature.
 - Registre cenário, decisão, resultado esperado e evidência em `## Capacidades`. Use `confirmed` para comportamento demonstrado, `planned` para comportamento previsto, `unverified` para evidência insuficiente e `n/a` para exclusão justificada. Um wireframe ou plano evidencia a proposta. Evidências de execução sustentam a confirmação do comportamento.

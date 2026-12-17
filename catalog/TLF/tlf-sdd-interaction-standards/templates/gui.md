@@ -6,6 +6,8 @@
 
 <!-- Registre navegação e adaptação gerais aqui. Quando houver composições reutilizáveis, indique as superfícies que as usam e vincule o Catálogo de layouts em Contratos de componentes. Para composições exclusivas, registre a decisão nesta seção ou na especificação de interface da feature. -->
 
+<!-- Identifique onde o modelo Telas e janelas se aplica, como em fluxos operacionais recorrentes, e quais superfícies seguem modelos próprios. Detalhe na ficha de layout as telas compartilhadas que ocupam a área útil de uma página ou janela. A decisão sobre janelas de trabalho é registrada separadamente em gui.base-window. -->
+
 <!-- Para gui.base-window, indique as superfícies com janelas de trabalho, a política de instâncias, os pontos de ativação e fechamento e a proteção de rascunhos e operações. Vincule o contrato da Janela Base e a ficha visual aplicável. -->
 
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
