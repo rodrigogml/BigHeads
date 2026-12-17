@@ -807,6 +807,63 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in audit["findings"]],
                          [("gui.layout-composition", "painel-opcional", "unverified")])
 
+    def test_v15_drafts_base_window_only_when_selected_for_gui(self):
+        rule = "gui.base-window"
+        document = "components/base-window.md"
+        prior = standards.catalog(14)
+        current = standards.catalog(15)
+        self.assertEqual(current["components"], {**prior["components"], "base-window": "Janela Base"})
+        self.assertEqual(current["rules"][:-1], prior["rules"])
+        self.assertEqual(current["rules"][-1]["id"], rule)
+
+        self.assertNotIn(document, standards.draft(["gui"], components=("layouts",)))
+        self.assertNotIn(rule, "".join(standards.draft(["console"]).values()))
+        for channels, version in ((["gui"], 14), (["console"], 15)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("base-window",))
+
+        draft = standards.draft(["gui"], components=("layouts", "base-window"))
+        self.assertIn(f"[Janela Base]({document})", draft["gui.md"])
+        self.assertIn(f"| {rule} | pending | required |", draft["gui.md"])
+        self.assertIn("[Catálogo de layouts](components/layouts.md)", draft["gui.md"])
+        self.assertIn(f"`{rule}`", draft[document])
+        self.assertIn("### Fechamento e proteção do trabalho", draft[document])
+
+    def test_v15_publishes_base_window_with_an_existing_layout_and_audits_protection(self):
+        rule = "gui.base-window"
+        document = "components/base-window.md"
+        layout = "components/layouts.md"
+        documents = self.textual_documents(["gui"], components=("layouts",))
+        initial = self.publish(documents)
+        path = (standards.BASE / document).as_posix()
+        self.assertEqual(initial["decisions"]["gui.md"][rule]["state"], "n/a")
+        self.assertNotIn(path, initial["artifact_paths"])
+
+        adopted = self.textual_documents(["gui"], components=("layouts", "base-window"))
+        adopted[document] = adopted[document].replace("| contrato |", "| foco-ao-alternar |") + (
+            "| gui.base-window | descarte-revalidado | confirmed | Revalide a revisão antes de descartar. | "
+            "Edite novamente durante a confirmação. | Roteiro executado. |\n")
+        with self.assertRaisesRegex(ValueError, r"Documento aplicável ausente: components/base-window\.md"):
+            self.publish({"gui.md": adopted["gui.md"]}, initial["revision"])
+
+        result = self.publish({"gui.md": adopted["gui.md"], document: adopted[document]}, initial["revision"])
+        self.assertEqual(set(result["artifact_paths"]) - set(initial["artifact_paths"]), {path})
+        self.assertEqual((self.curated / layout).read_text(encoding="utf-8"), documents[layout])
+        self.assertEqual(result["decisions"]["gui.md"]["gui.layout-composition"],
+                         initial["decisions"]["gui.md"]["gui.layout-composition"])
+        self.assertEqual([item["capability"] for item in result["component_capabilities"][path]],
+                         ["foco-ao-alternar", "descarte-revalidado"])
+        checks = [*self.all_checks("gui"), self.check("gui", "gui.layout-composition", capability="contrato"),
+                  self.check("gui", rule, capability="foco-ao-alternar"),
+                  self.check("gui", rule, "nonconforming", "A confirmação anterior descartou uma edição posterior.",
+                             capability="descarte-revalidado")]
+        audit = standards.audit(self.root, {"scope": "Alternância e fechamento", "channels": ["gui"], "checks": checks},
+                                save=False)
+        self.assertEqual(audit["blocking_count"], 1)
+        self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in audit["findings"]],
+                         [(rule, "descarte-revalidado", "nonconforming")])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

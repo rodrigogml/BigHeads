@@ -6,6 +6,8 @@
 
 <!-- Registre navegação e adaptação gerais aqui. Quando houver composições reutilizáveis, indique as superfícies que as usam e vincule o Catálogo de layouts em Contratos de componentes. Para composições exclusivas, registre a decisão nesta seção ou na especificação de interface da feature. -->
 
+<!-- Para gui.base-window, indique as superfícies com janelas de trabalho, a política de instâncias, os pontos de ativação e fechamento e a proteção de rascunhos e operações. Vincule o contrato da Janela Base e a ficha visual aplicável. -->
+
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
 ## Temas, tokens e escalas

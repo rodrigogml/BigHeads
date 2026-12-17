@@ -2,7 +2,7 @@
 id = "tlf-sdd-interaction-standards"
 name = "SDD Interaction Standards"
 short_description = "Define e audita padrões de comunicação com usuários."
-version = 14
+version = 15
 
 [[works]]
 id = "define-interaction-standards"

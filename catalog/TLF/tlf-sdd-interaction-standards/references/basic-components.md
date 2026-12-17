@@ -61,6 +61,10 @@ Para uma ação indisponível enquanto está em execução, use também a [dica 
 
 - **Composição de layouts (`gui.layout-composition`).** Use o [método de descoberta, composição e documentação](components/layouts.md) para registrar arranjos reutilizáveis que atendam às jornadas do próprio sistema. Vincule o catálogo em `gui.md` quando houver composições compartilhadas.
 
+## Janelas
+
+- **Janela Base (`gui.base-window`).** Use o [contrato de ciclo de vida da janela](components/base-window.md) para identificar instâncias de trabalho, preservar seu contexto e proteger o fechamento. Vincule a composição visual à ficha de layout aplicável.
+
 ## Registro no projeto
 
 Para cada regra de componente com contrato próprio adotada ou ajustada, publique um Markdown em `docs-tlf/interaction-standards/components/` e vincule-o na seção **Contratos de componentes** de `gui.md`. Um arquivo compartilhado cobre só as regras efetivas do projeto. Use o nome do arquivo da referência correspondente. As referências acima definem o padrão de partida. Os documentos do projeto registram as capacidades aplicáveis, suas decisões efetivas, as verificações e as evidências. Cite decisões e testes canônicos do projeto quando já existirem. Encaminhe requisitos novos ou incompatibilidades ao criador e registre as variações aprovadas em `gui.md`.

@@ -1,0 +1,19 @@
+{
+  "version": 15,
+  "extends": 14,
+  "components": {
+    "base-window": "Janela Base"
+  },
+  "rules": [
+    {
+      "id": "gui.base-window",
+      "document": "gui",
+      "component": "base-window",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando houver janelas de trabalho, defina identidade, política de instâncias, abertura, ativação, foco e fechamento. Preserve o trabalho ao alternar, confirme descarte de alterações na revisão vigente e trate operações em andamento ou de resultado incerto. Registre a composição visual no layout do projeto.",
+      "check": "Exercite reabertura e alternância, falha ou resposta tardia de abertura, cancelamento de descarte, nova edição durante a confirmação, gravação incerta e retorno do foco. Confira título e fechamento nos tamanhos e escalas adotados.",
+      "options": ["instância única", "múltiplas instâncias", "política por destino ou contexto"]
+    }
+  ]
+}
