@@ -10,6 +10,8 @@
 
 <!-- Para gui.base-window, indique as superfícies com janelas de trabalho, a política de instâncias, os pontos de ativação e fechamento e a proteção de rascunhos e operações. Vincule o contrato da Janela Base e a ficha visual aplicável. -->
 
+<!-- Para gui.listing-screen, indique as superfícies que adotam o modelo de listagem operacional e vincule o contrato em Contratos de componentes. Indique a ficha de layout quando a composição visual for compartilhada. -->
+
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
 ## Temas, tokens e escalas

@@ -1,0 +1,19 @@
+{
+  "version": 17,
+  "extends": 16,
+  "components": {
+    "listing-screen": "Tela de listagem"
+  },
+  "rules": [
+    {
+      "id": "gui.listing-screen",
+      "document": "gui",
+      "component": "listing-screen",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando o projeto adotar o modelo de listagem operacional, alinhe consulta, resultados, totais e marcações. Defina alvos e cardinalidade por ação, torne explícito o alcance do lote e revalide identidades, contexto e autorização antes de executar. Registre estados, adaptação e retorno ao contexto da lista.",
+      "check": "Exercite uma ação direta com outra linha marcada, um lote com marcas fora do filtro, uma troca de alvos com a mesma contagem durante a confirmação e o retorno de detalhes em área reduzida, conforme a incidência.",
+      "options": ["listagem de consulta", "listagem com ações por registro", "listagem com ações em lote"]
+    }
+  ]
+}
