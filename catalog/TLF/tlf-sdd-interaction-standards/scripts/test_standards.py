@@ -186,6 +186,72 @@ class InteractionStandardsTest(unittest.TestCase):
                 self.assertNotIn("gui.", result["audit_report"])
         self.assertEqual(self.files(), snapshot)
 
+    def test_v16_drafts_clarity_and_keeps_it_required_in_project_decisions(self):
+        rule = "messages.clarity"
+        self.assertNotIn(f"| {rule} |", standards.draft(["gui"], version=15)["messages.md"])
+        self.assertIn(f"| {rule} | pending | required |", standards.draft(["gui"])["messages.md"])
+        documents = self.textual_documents(["gui"])
+        messages = documents["messages.md"]
+        invalid = (
+            messages.replace(f"{rule} | adopted | required", f"{rule} | adopted | recommended"),
+            messages.replace(f"{rule} | adopted | required", f"{rule} | n/a | required"),
+            messages + f"\n| {rule} | gui | SURF-CADASTRO | recommended | Usar termo local | Abrir cadastro | Decisão 1 |\n",
+        )
+        for content in invalid:
+            with self.subTest(content=content.splitlines()[-1]):
+                with self.assertRaisesRegex(ValueError, r"messages\.clarity é obrigatória"):
+                    self.publish({**documents, "messages.md": content})
+                self.assertEqual(self.files(), {})
+
+    def test_clarity_audit_checks_the_text_on_each_surface(self):
+        self.publish(self.textual_documents(["gui"]))
+        rule = "messages.clarity"
+        affected, verified = "SURF-CADASTRO", "SURF-EXPORTACAO"
+        checks = [dict(check, surface=surface) for surface in (affected, verified)
+                  for check in self.all_checks("gui") if check["rule_id"] != rule]
+        good_text = "Informe por quantos dias os novos relatórios ficam disponíveis para download."
+        checks.append(self.check("gui", rule, evidence=good_text, surface=verified))
+        payload = {"scope": "Ajuda do prazo", "channels": ["gui"], "surfaces": {"gui": [affected, verified]}}
+        good = self.check("gui", rule, evidence=good_text, surface=affected)
+        unclear = self.check("gui", rule, "nonconforming", "Retenção parametrizada.", surface=affected)
+        for affected_check, expected in (([], "unverified"), ([unclear], "nonconforming"), ([good], None)):
+            with self.subTest(expected=expected):
+                audit = standards.audit(self.root, {**payload, "checks": [*checks, *affected_check]}, save=False)
+                self.assertEqual(audit["blocking_count"], int(expected is not None))
+                self.assertIn(good_text, audit["audit_report"])
+                if expected is not None:
+                    finding, = audit["findings"]
+                    self.assertEqual((finding["rule_id"], finding["state"]), (rule, expected))
+                    self.assertIn(affected, finding["location"])
+
+    def test_required_clarity_covers_legacy_channels_and_older_foundations(self):
+        rule = "messages.clarity"
+        payload = {"scope": "Correção de ajuda", "channels": ["gui"], "require_clarity": True}
+        legacy = standards.audit(self.root, {**payload, "checks": []}, save=False)
+        self.assertEqual(legacy["blocking_count"], 1)
+        self.assertEqual(legacy["findings"][0]["rule_id"], rule)
+        self.assertIn("Canais sem fundação adotada: gui.", legacy["audit_report"])
+
+        self.curated.mkdir(parents=True)
+        for name, contents in self.textual_documents(["gui"], version=15).items():
+            (self.curated / name).write_text(contents, encoding="utf-8")
+        snapshot = self.files()
+        old_checks = [check for check in self.all_checks("gui") if check["rule_id"] != rule]
+        regular = standards.audit(self.root, {**payload, "require_clarity": False, "checks": old_checks}, save=False)
+        self.assertEqual(regular["blocking_count"], 0)
+        self.assertNotIn(rule, regular["audit_report"])
+
+        missing = standards.audit(self.root, {**payload, "checks": old_checks}, save=False)
+        self.assertEqual(missing["blocking_count"], 1)
+        self.assertEqual(missing["findings"][0]["state"], "unverified")
+        self.assertIn("ausência de decisão aplicável na fundação", missing["audit_report"])
+        confirmed = standards.audit(self.root, {**payload, "checks": [*old_checks, self.check("gui", rule)]}, save=False)
+        self.assertEqual(confirmed["blocking_count"], 0)
+        self.assertIn(f"gui/-/{rule} — conforming", confirmed["audit_report"])
+        with self.assertRaisesRegex(ValueError, "se aplica aos textos alterados"):
+            standards.audit(self.root, {**payload, "checks": [*old_checks, self.check("gui", rule, "n/a")]}, save=False)
+        self.assertEqual(self.files(), snapshot)
+
     def test_surface_variation_can_elevate_a_recommendation(self):
         documents = self.textual_documents(["gui"])
         documents["gui.md"] += ("\n| gui.action-buttons | gui | SURF-WEB-ADMIN | required | "
@@ -356,7 +422,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(set(gui_issues), {
             f"Decisão obrigatória pendente: {code}." for code in (
                 "foundation.regional-preferences", "foundation.data-formatting", "messages.localization",
-                "messages.mixed-text", "messages.presentation", "gui.appearance", "gui.writing-direction",
+                "messages.mixed-text", "messages.presentation", "messages.clarity", "gui.appearance", "gui.writing-direction",
                 "gui.typography", "gui.shortcuts", "gui.field-states", "gui.field-presentation",
                 "gui.regional-selectors", "gui.text-input", "gui.button-types", "gui.loading",
                 *BASIC_COMPONENT_RULES, *component_rules,
@@ -364,7 +430,7 @@ class InteractionStandardsTest(unittest.TestCase):
         })
         console_plan = self.write_plan("| console | EXISTING | Consulta |\n")
         console_issues = standards.gate(self.root, console_plan)["issues"]
-        self.assertEqual(len(console_issues), 5)
+        self.assertEqual(len(console_issues), 6)
         self.assertTrue(all("gui." not in issue for issue in console_issues))
         self.publish(self.textual_documents(["console", "gui"]), stage["revision"])
         self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
@@ -430,9 +496,11 @@ class InteractionStandardsTest(unittest.TestCase):
         excluded = self.confirmed_documents(channels)["gui.md"]
         component_rows = [line for line in excluded.splitlines() if line.startswith(basic_prefixes + component_prefixes)]
         message_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.presentation |"))
+        clarity_row = next(line for line in draft["messages.md"].splitlines() if line.startswith("| messages.clarity |"))
         draft_gui = prior["gui.md"].replace("## Variações aprovadas",
             "\n".join(gui_rows + component_rows) + "\n\n## Variações aprovadas")
-        draft_messages = prior["messages.md"].replace("## Variações aprovadas", message_row + "\n\n## Variações aprovadas")
+        draft_messages = prior["messages.md"].replace("## Variações aprovadas", "\n".join([message_row, clarity_row])
+                                                       + "\n\n## Variações aprovadas")
         foundation = prior["foundation.md"].replace("| Versão do catálogo | 4 |", f"| Versão do catálogo | {standards.VERSION} |")
         updated = self.publish({"foundation.md": foundation, "gui.md": draft_gui, "messages.md": draft_messages}, old["revision"])
         self.assertEqual(updated["variations"], old["variations"])
@@ -441,13 +509,16 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(set(standards.gate(self.root, plan)["issues"]), {
             f"Decisão obrigatória pendente: {code}." for code in (
                 "gui.field-presentation", "gui.regional-selectors", "gui.text-input", "gui.button-types", "gui.loading",
-                "messages.presentation",
+                "messages.presentation", "messages.clarity",
             )
         })
         console_plan = self.write_plan("| console | NEW | Consulta |\n")
-        self.assertEqual(standards.gate(self.root, console_plan)["issues"], ["Decisão obrigatória pendente: messages.presentation."])
+        self.assertEqual(standards.gate(self.root, console_plan)["issues"], [
+            "Decisão obrigatória pendente: messages.presentation.", "Decisão obrigatória pendente: messages.clarity.",
+        ])
         messages = draft_messages.replace(message_row,
             "| messages.presentation | adopted | required | Forme a frase inteira com os dados da consulta. | Confira o total em stdout. |")
+        messages = messages.replace(clarity_row, clarity_row.replace("| pending |", "| adopted |"))
         updated = self.publish({"messages.md": messages}, updated["revision"])
         self.assertFalse(standards.gate(self.root, console_plan)["blocked"])
 
@@ -596,7 +667,7 @@ class InteractionStandardsTest(unittest.TestCase):
             self.assertIn(f"### {modality}", documents[component])
         documents[component] += ("| gui.filter | rascunho-invalido | unverified | Preserve os resultados anteriores. | "
                                  "Deixe um intervalo incompleto. | Falta execução. |\n")
-        update = {name: documents[name] for name in ("foundation.md", "gui.md", component)}
+        update = {name: documents[name] for name in ("foundation.md", "messages.md", "gui.md", component)}
         published = self.publish(update, prior["revision"])
         self.assertEqual(published["catalog_version"], standards.VERSION)
         path = (standards.BASE / component).as_posix()

@@ -2,7 +2,7 @@
 id = "tlf-sdd-interaction-standards"
 name = "SDD Interaction Standards"
 short_description = "Define e audita padrões de comunicação com usuários."
-version = 15
+version = 16
 
 [[works]]
 id = "define-interaction-standards"
@@ -47,6 +47,7 @@ scope: {{workflow.scope}}
 source_paths: {{workflow.source_paths}}
 task_id: {{workflow.task_id}}
 evidence_paths: {{workflow.evidence_paths}}
+require_clarity: {{workflow.require_clarity}}
 save_report: {{workflow.save_report}}
 save_evidence: {{workflow.save_evidence}}
 request: {{workflow.request}}

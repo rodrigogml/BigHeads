@@ -63,6 +63,12 @@ Para um bug sutil ou recorrente, escreva ou use um teste de regressão e confirm
 
 Reverifique o `INT-*` afetado nos estados e form factors declarados. Capture screenshot quando a prova for visual. Em CLI/TUI, registre comando real, stdout, stderr e código de saída conforme o contrato. Distinga o que foi observado localmente do que deve ser verificado depois do deploy.
 
+### Auditoria de textos alterados
+
+Quando a correção alterar textos apresentados na interface, inclusive por tradução, template ou mensagem de validação, chame `audit-interaction-standards` do especialista `tlf-sdd-interaction-standards` pelo executor BigHeads. Envie `project_root`, `scope`, `channels` com os canais afetados, `require_clarity: true` e `save_report: false`. Inclua `task_id` se houver. Use `request` para identificar as superfícies, os textos e os estados alterados. Envie `source_paths` e `evidence_paths` pertinentes ao contrato funcional e à mensagem exibida. Aplique a [auditoria de clareza](../../tlf-sdd-interaction-standards/references/audit.md#clareza-dos-textos-ao-usuário) também em projetos sem fundação vigente.
+
+Para declarar `bug_fixed`, exija `audit_completed`, `blocking_count = 0` e evidência no relatório de que `messages.clarity` foi verificada como `conforming` no recorte alterado. Registre o resultado e a evidência em `Verification`. Corrija os achados autorizados e repita a auditoria após a alteração. Se a verificação continuar pendente, inclusive por ausência do executor, evidência ou resultado, relate `bugfix_partial` com `verification_status` apropriado. Faça o mesmo se houver bloqueio remanescente e registre a causa.
+
 ## 9. Relatar o resultado
 
 Entregue o relatório Markdown na resposta e no campo `bugfix_report` quando o esquema estruturar a saída. Preserve literalmente o título `## Bug Fix Summary` e os títulos das seções do modelo abaixo. Preencha as seções para investigação, correção ou resultado parcial. Quando uma seção não se aplicar, indique o motivo.

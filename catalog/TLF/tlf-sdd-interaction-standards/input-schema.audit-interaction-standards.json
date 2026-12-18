@@ -64,6 +64,10 @@
       },
       "description": "Caminhos de evidências existentes. São fontes de leitura."
     },
+    "require_clarity": {
+      "type": "boolean",
+      "description": "Exige a verificação de messages.clarity nos canais e superfícies com textos alterados, inclusive sem uma fundação que contenha essa regra."
+    },
     "save_report": {
       "type": "boolean",
       "description": "Solicita a gravação no destino canônico da auditoria."

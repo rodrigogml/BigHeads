@@ -2,7 +2,7 @@
 id = "tlf-sdd-12-implementation-bugfix"
 name = "SDD Implementation Bugfix"
 short_description = "Rastreia bugs entre camadas, corrige a causa e verifica a regressão."
-version = 1
+version = 2
 
 [[works]]
 id = "implementation-bugfix"

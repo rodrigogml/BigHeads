@@ -4,6 +4,10 @@
 
 <!-- Registre contexto, texto ou chave e ação esperada para cada mensagem reutilizável. -->
 
+## Clareza dos textos ao usuário
+
+<!-- Para messages.clarity, registre os termos usados pelo público, os critérios para ajudas de campo e os demais textos de cada canal. Vincule a fonte funcional e descreva como verificar a redação na superfície, no estado e no idioma em que ela aparece. -->
+
 ## Internacionalização
 
 <!-- Registre idioma de referência, idiomas por canal, fonte, chaves, parâmetros, plurais e critério de cobertura da entrega. Defina recuperação e comportamento na troca de idioma, incluindo mensagens persistentes e transitórias. -->

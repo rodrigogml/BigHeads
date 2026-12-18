@@ -1,0 +1,14 @@
+{
+  "version": 16,
+  "extends": 15,
+  "rules": [
+    {
+      "id": "messages.clarity",
+      "document": "messages",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Escreva no idioma da interface e com o vocabulário da operação. Explique a finalidade e os efeitos relevantes da informação no contexto em que aparece. Em ajuda de campo, indique unidade ou formato e quando o valor se aplica, conforme a regra funcional.",
+      "check": "Leia os textos exibidos no estado e no idioma aplicáveis. Confira se o público consegue entender o propósito, o efeito relevante e o próximo passo, quando houver, e confronte a redação com o contrato funcional."
+    }
+  ]
+}

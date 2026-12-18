@@ -18,10 +18,11 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 15
+VERSION = 16
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
+CLARITY_RULE = "messages.clarity"
 COMPONENT_STATES = {"confirmed", "planned", "unverified", "n/a"}
 
 
@@ -194,6 +195,8 @@ def accepted_decisions(content, rules):
             raise ValueError(f"Estado ou obrigatoriedade inválidos: {code}")
         if code.startswith("iconography.") and (weight != "required" or state == "n/a"):
             raise ValueError(f"{code} é obrigatória. Registre exclusões de escopo em Aplicabilidade.")
+        if code == CLARITY_RULE and (weight != "required" or state == "n/a"):
+            raise ValueError(f"{code} é obrigatória. Registre exclusões na auditoria do recorte.")
         if not decision or not verification:
             raise ValueError(f"Registre a decisão e a verificação de {code}.")
         decisions[code] = {"state": state, "required": weight == "required",
@@ -280,6 +283,8 @@ def approved_variations(content, name, active, decisions):
                 or (surface != "-" and not SURFACE.fullmatch(surface))
                 or weight not in {"required", "recommended"} or not all((decision, check, origin))):
             raise ValueError(f"Variação inválida ou duplicada: {key}")
+        if code == CLARITY_RULE and weight != "required":
+            raise ValueError(f"{code} é obrigatória.")
         variations[key] = {"state": "adjusted", "required": weight == "required",
                            "decision": decision, "verification": check, "origin": origin}
     return variations
@@ -574,16 +579,20 @@ def gate(root, plan_path, adoption=False):
 
 
 def audit(root, payload, save):
-    allowed = {"scope", "channels", "surfaces", "checks", "legacy_rules", "attachments", "task_id"}
+    allowed = {"scope", "channels", "surfaces", "checks", "legacy_rules", "attachments", "task_id", "require_clarity"}
     if not isinstance(payload, dict) or set(payload) - allowed:
-        raise ValueError("A auditoria aceita somente escopo, canais, verificações, regras legadas e evidências.")
+        raise ValueError("A auditoria recebeu campos desconhecidos.")
     scope = payload["scope"]
     if not isinstance(scope, str) or not scope.strip() or not isinstance(payload["checks"], list):
         raise ValueError("Informe o escopo da auditoria e a lista de verificações.")
     task_id = payload.get("task_id")
     if task_id is not None and (not isinstance(task_id, str) or not task_id.strip()):
         raise ValueError("Informe um identificador de tarefa válido.")
-    active = channels(payload["channels"], catalog(VERSION))
+    require_clarity = payload.get("require_clarity", False)
+    if type(require_clarity) is not bool:
+        raise ValueError("Informe require_clarity como booleano.")
+    ruleset = catalog(VERSION)
+    active = channels(payload["channels"], ruleset)
     surfaces = payload.get("surfaces", {})
     if not isinstance(surfaces, dict):
         raise ValueError("Informe as superfícies por canal.")
@@ -618,6 +627,16 @@ def audit(root, payload, save):
                                 effective[channel, surface, code, capability] = {**rule, "verification": verification}
                     else:
                         effective[channel, surface, code, "-"] = rule
+    clarity_fallback = set()
+    if require_clarity:
+        clarity = next(rule for rule in ruleset["rules"] if rule["id"] == CLARITY_RULE)
+        fallback = {"state": "adopted", "required": True, "verification": clarity["check"]}
+        for channel in active:
+            for surface in surfaces.get(channel, ["-"]):
+                key = (channel, surface, CLARITY_RULE, "-")
+                if key not in effective:
+                    effective[key] = fallback
+                    clarity_fallback.add(channel)
     for rule in payload.get("legacy_rules", []):
         channel, code = rule["channel"], rule["rule_id"]
         if (channel not in active or channel in adopted or not ID.fullmatch(code)
@@ -635,6 +654,8 @@ def audit(root, payload, save):
         if (key not in effective or key in checks or check["state"] not in CHECK_STATES
                 or not check["location"].strip() or not check["evidence"].strip()):
             raise ValueError(f"Verificação inválida ou duplicada: {key}")
+        if require_clarity and check["rule_id"] == CLARITY_RULE and check["state"] == "n/a":
+            raise ValueError(f"{CLARITY_RULE} se aplica aos textos alterados no recorte: {key}")
         checks[key] = check
     findings = []
     for (channel, surface, code, capability), rule in sorted(effective.items()):
@@ -659,6 +680,9 @@ def audit(root, payload, save):
     if task_id:
         report.extend([f"Tarefa `{task_id}`.", ""])
     report.extend([f"Bloqueios encontrados: {blockers}.", ""])
+    if clarity_fallback:
+        report.extend([f"`{CLARITY_RULE}` segue o catálogo v{VERSION} em {', '.join(sorted(clarity_fallback))} "
+                       "por ausência de decisão aplicável na fundação.", ""])
     if legacy:
         report.extend([f"Canais sem fundação adotada: {', '.join(legacy)}.", ""])
         for channel in legacy:
