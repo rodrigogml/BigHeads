@@ -31,6 +31,8 @@ Se a ação abrir uma [Tela de Cadastro](registration-screen.md) adotada pelo pr
 - Quando houver detalhes, associe-os ao ID que originou a consulta e mantenha essa identidade ao paginar, ordenar ou mudar a disposição da tela, conforme a tarefa e a autorização. Em espaço reduzido, a ficha pode prever regiões empilhadas ou navegação entre lista e detalhe. Preserve nomes acessíveis e acesso à busca, aos comandos e à seleção em cada variante. Se houver divisão redimensionável entre painéis, indique como operá-la por teclado.
 - Declare, para cada superfície, os componentes usados, a forma de abrir detalhes, os pontos de adaptação, as ações e permissões do domínio e o comportamento em operações parciais. Ao retornar à lista, restaure critérios, página, posição, foco e marcas ainda aplicáveis conforme a jornada. Se o alvo original já não existir ou perder elegibilidade, leve o foco a um destino útil previsto para a lista.
 
+Quando a superfície adotar [Gestão de Cadastros](registration-management.md), vincule seus destinos de consulta, edição e retorno ao contrato da jornada do projeto.
+
 ## Verificação
 
 Registre cada comportamento aplicável em **Capacidades** com um cenário, o resultado esperado e a evidência correspondente.

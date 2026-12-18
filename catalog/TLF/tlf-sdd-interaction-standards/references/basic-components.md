@@ -70,6 +70,10 @@ Para uma ação indisponível enquanto está em execução, use também a [dica 
 - **Tela de listagem (`gui.listing-screen`).** Use o [contrato de listagem](components/listing-screen.md) onde o projeto adotar esse modelo operacional. Registre como a consulta, as marcações, os comandos e a visualização de detalhes se relacionam. Vincule a ficha de layout para a composição visual compartilhada.
 - **Tela de Cadastro (`gui.registration-screen`).** Use o [contrato de cadastro](components/registration-screen.md) onde o projeto adotar o modelo operacional de criação, edição ou consulta de registros. Registre os modos, o ciclo do rascunho e as ações de confirmação, salvamento e saída. Vincule a ficha de layout para a composição visual compartilhada.
 
+## Jornadas operacionais
+
+- **Gestão de Cadastros (`gui.registration-management`).** Use o [contrato da jornada de gestão](components/registration-management.md) para encadear listagem, consulta, edição e retorno onde o modelo for adotado. Registre os destinos dos comandos, a política de cópia e as consequências de excluir ou inativar.
+
 ## Registro no projeto
 
 Para cada regra de componente com contrato próprio adotada ou ajustada, publique um Markdown em `docs-tlf/interaction-standards/components/` e vincule-o na seção **Contratos de componentes** de `gui.md`. Um arquivo compartilhado cobre só as regras efetivas do projeto. Use o nome do arquivo da referência correspondente. As referências acima definem o padrão de partida. Os documentos do projeto registram as capacidades aplicáveis, suas decisões efetivas, as verificações e as evidências. Cite decisões e testes canônicos do projeto quando já existirem. Encaminhe requisitos novos ou incompatibilidades ao criador e registre as variações aprovadas em `gui.md`.

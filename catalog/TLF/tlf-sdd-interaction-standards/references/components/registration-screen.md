@@ -31,6 +31,8 @@ Dê à operação um título localizado e um nome acessível, como **Alterar end
 - Ao sair com alterações por salvar, use o [diálogo de descarte](message-dialogs.md#confirmação-cancelamento-e-processamento). Vincule a confirmação ao contexto e à revisão vigente do rascunho, incluindo as coleções. Se o rascunho mudar durante a confirmação, peça nova decisão. **Continuar editando** preserva os valores e recupera um foco útil. Quando a tela estiver hospedada em uma [Janela Base](base-window.md), siga também a política de fechamento da janela.
 - Defina o destino após salvar, cancelar ou fechar. Quando a origem for uma [Tela de listagem](listing-screen.md), aplique seu contrato de retorno e, onde couber, a [regra de entrada por duplo clique](listing-screen.md#duplo-clique-na-linha). Recupere filtro, página, posição e foco conforme a jornada e preveja um destino de foco quando o acionador original já estiver indisponível.
 
+Quando a superfície adotar [Gestão de Cadastros](registration-management.md), vincule as políticas de duplicação e de retorno à lista ao contrato da jornada do projeto.
+
 ## Verificação
 
 Registre cada comportamento aplicável em **Capacidades** com cenário, resultado esperado e evidência.

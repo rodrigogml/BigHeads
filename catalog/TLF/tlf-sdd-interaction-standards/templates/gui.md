@@ -14,6 +14,8 @@
 
 <!-- Para gui.registration-screen, indique as superfícies e os modos de cadastro adotados e vincule o contrato em Contratos de componentes. Indique a ficha de layout quando a composição visual for compartilhada. -->
 
+<!-- Para gui.registration-management, indique as superfícies que adotam a jornada de listagem, consulta, edição e retorno. Vincule o contrato em Contratos de componentes e indique as variações de entrada e retorno que se aplicam por superfície. -->
+
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
 ## Temas, tokens e escalas

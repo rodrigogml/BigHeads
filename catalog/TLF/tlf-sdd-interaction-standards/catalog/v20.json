@@ -1,0 +1,19 @@
+{
+  "version": 20,
+  "extends": 19,
+  "components": {
+    "registration-management": "Gestão de Cadastros"
+  },
+  "rules": [
+    {
+      "id": "gui.registration-management",
+      "document": "gui",
+      "component": "registration-management",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando o projeto adotar a Gestão de Cadastros, conecte listagem, consulta, edição e retorno. Defina a identidade e o destino de cada ação, a política de duplicação com novas identidades para itens próprios, as consequências de excluir ou inativar e a recuperação da lista sem repetir uma gravação confirmada.",
+      "check": "Exercite duplo clique com outra linha marcada, duplicação com itens próprios e associações externas, exclusão impedida com alternativa autorizada e retorno após gravar um registro que saiu do filtro ou cuja lista falhou ao atualizar.",
+      "options": ["jornada em janela", "jornada em página ou rota"]
+    }
+  ]
+}
