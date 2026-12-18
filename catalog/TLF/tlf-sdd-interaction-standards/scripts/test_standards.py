@@ -186,6 +186,24 @@ class InteractionStandardsTest(unittest.TestCase):
                 self.assertNotIn("gui.", result["audit_report"])
         self.assertEqual(self.files(), snapshot)
 
+    def test_integrity_conflicts_use_shared_messages_and_keep_findings_by_channel(self):
+        channels = ["gui", "console"]
+        documents = self.textual_documents(channels)
+        self.assertIn("conflitos de integridade", documents["messages.md"])
+        self.publish(documents)
+        checks = self.all_checks("gui") + self.all_checks("console")
+        for check in checks:
+            if check["rule_id"] == "messages.failure":
+                if check["channel"] == "gui":
+                    check.update(state="nonconforming", evidence="A recusa revelou dados de outro registro.")
+                else:
+                    check.update(evidence="Código indisponível. Escolha outro código e salve novamente.")
+        report = standards.audit(self.root, {"scope": "Inclusões concorrentes no mesmo catálogo",
+            "channels": channels, "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(item["channel"], item["rule_id"]) for item in report["findings"]],
+                         [("gui", "messages.failure")])
+
     def test_v16_drafts_clarity_and_keeps_it_required_in_project_decisions(self):
         rule = "messages.clarity"
         self.assertNotIn(f"| {rule} |", standards.draft(["gui"], version=15)["messages.md"])

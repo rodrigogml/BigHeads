@@ -19,3 +19,17 @@
 ```text
 draft -> active -> suspended -> archived
 ```
+
+## Persistência e integridade
+
+<!-- Use uma matriz por modelo quando houver garantias de integridade afetadas. Omita a seção nos demais casos. -->
+
+| Requisito, regra e escopo | Decisão de negócio e camada responsável | Garantia de integridade e mecanismo | Verificação planejada e resultado esperado |
+|---|---|---|---|
+| [ID e condição que deve permanecer válida] | [Quem decide a operação e sob quais condições] | [Como a persistência assegura a regra, inclusive sob concorrência] | [Cenário, resultado por tentativa e estado final] |
+
+<!-- Vincule os itens aplicáveis às respectivas regras. Use links para decisões e cenários já detalhados. -->
+
+- **Governança** — [Princípio aplicável e vínculo com o ADR de eventual exceção]
+- **Falha parcial e recuperação** — [Limite da operação, efeitos confirmados, reversão ou retomada segura]
+- **Dados existentes** — [Detecção de incompatibilidades, tratamento autorizado e verificação da migração]

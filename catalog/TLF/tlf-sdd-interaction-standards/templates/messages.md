@@ -4,6 +4,8 @@
 
 <!-- Registre contexto, texto ou chave e ação esperada para cada mensagem reutilizável. -->
 
+<!-- Se houver conflitos de integridade visíveis, vincule o resultado da operação à mensagem e à ação segura para cada canal. Diferencie recusa, falha parcial e resultado incerto quando aplicáveis. Omita detalhes internos e dados do outro registro. -->
+
 ## Clareza dos textos ao usuário
 
 <!-- Para messages.clarity, registre os termos usados pelo público, os critérios para ajudas de campo e os demais textos de cada canal. Vincule a fonte funcional e descreva como verificar a redação na superfície, no estado e no idioma em que ela aparece. -->

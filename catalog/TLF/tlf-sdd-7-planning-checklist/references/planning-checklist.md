@@ -27,6 +27,7 @@ Consulte, quando pertinentes e disponíveis:
 - Para comunicação afetada, consulte a seção própria do plano e os [padrões de interação](../../tlf-sdd-interaction-standards/references/foundation.md) em `docs-tlf/interaction-standards/`. Nos domínios pertinentes, confira a referência às regras efetivas, incluindo as de relatórios, e-mails e notificações. Encaminhe lacunas de fundação ao SDD Interaction Standards. Registre ausência no legado como lacuna documental.
 - Para ícones no recorte, confira `iconography.md`, as chaves referenciadas, os contextos e as variantes de uso e trate divergências como lacunas de interação.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
+- Para mudanças que afetem a persistência, selecione as perguntas de [persistência e integridade](requirements.md#persistência-e-integridade) pertinentes ao domínio escolhido. Confronte a spec com a política aprovada, o plano, o modelo de dados, as decisões arquiteturais (ADRs) e os cenários de validação aplicáveis. Consulte `research.md` e `quickstart.md` da feature quando pertinentes. Confira a cobertura pelas tarefas quando já existirem. Avalie o que a etapa exige, sem impor uma tecnologia ou tratar uma recomendação como obrigatória.
 - Tarefas da feature indicadas pelo criador, vinculadas nos insumos ou identificáveis nas convenções do projeto.
 - O checklist já existente para a feature e o domínio, além de checklists anteriores pertinentes.
 

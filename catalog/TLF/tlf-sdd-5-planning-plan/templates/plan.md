@@ -10,7 +10,7 @@
 
 **Language/Version**: [ex: Java 21, Go 1.24, Python 3.11, TypeScript 5.x ou NEEDS CLARIFICATION]
 **Primary Dependencies**: [ex: Spring Boot, Chi v5, FastAPI, React 18 ou NEEDS CLARIFICATION]
-**Storage**: [ex: PostgreSQL, Redis, files ou N/A]
+**Storage**: [ex: PostgreSQL, Redis, files ou N/A. Vincule a matriz de persistência e integridade de data-model.md quando aplicável.]
 **Testing**: [ex: JUnit, go test, pytest, vitest ou NEEDS CLARIFICATION]
 **Target Platform**: [ex: Kubernetes, Vercel, mobile ou NEEDS CLARIFICATION]
 **Project Type**: [ex: library, cli, web-service, mobile-app ou NEEDS CLARIFICATION]

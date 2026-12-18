@@ -66,6 +66,14 @@ Quando a mensagem exigir uma decisão ou ciência antes de prosseguir, aplique o
 
 Para uma mensagem breve que permite continuar a tarefa, aplique o [contrato de toasts](components/toast-messages.md). Registre em `messages.md` a frase localizada, os parâmetros e o evento que autoriza a emissão.
 
+### Conflitos de integridade
+
+Quando um conflito afetar a pessoa, use o resultado informado pelo serviço para aplicar `messages.failure` e, quando adotada, `messages.outcomes` em cada canal pertinente. Registre em `messages.md` a operação ou o campo afetado, o efeito confirmado e o próximo passo autorizado. Omita detalhes internos, como nomes de restrições e mensagens do banco, e dados do outro registro. Se a própria existência dele for restrita, preserve esse sigilo.
+
+Quando a recusa estiver confirmada e for permitido informar a indisponibilidade do código, a mensagem pode dizer **O item não foi salvo porque esse código está indisponível. Escolha outro código e salve novamente.**
+
+Em falha parcial, indique o que foi concluído e o que precisa de correção. Oriente a repetir apenas a parte que falhou, quando for seguro. Se o resultado for incerto, explique como confirmá-lo antes de repetir a operação.
+
 ## Entrada e composição de texto
 
 Use o controle nativo de uma ou mais linhas quando atender ao contrato. Declare o comportamento de foco, seleção e colagem. Registre os momentos de mudança do rascunho, validação, formatação, busca e confirmação. Quando o sistema usar máscaras ou formato regional, preserve o rascunho intermediário e só aplique a transformação no momento definido pelo campo.

@@ -11,6 +11,7 @@ Resolva `project_root` a partir do diretório de trabalho, quando relativo. Reso
 | Especificação | `docs-tlf/specs/<feature>/spec.md` | Obrigatória. |
 | Backlog | `docs-tlf/tasks/<feature>/tasks.md` | Obrigatório. |
 | Plano | `docs-tlf/planning/<feature>/plan.md` | Obrigatório quando `technical_analysis` for `true` ou quando o pedido solicitar análise técnica. Consulte quando existir também nas demais análises. |
+| Decisões e cenários de validação | `docs-tlf/planning/<feature>/research.md`, `docs-tlf/planning/<feature>/quickstart.md` e ADRs referenciados | Quando pertinentes e disponíveis. Confira o escopo e a aprovação das exceções de arquitetura e os resultados esperados dos cenários. |
 | Modelo de dados e contratos | `docs-tlf/planning/<feature>/data-model.md` e `docs-tlf/planning/<feature>/contracts/*.md` | Quando disponíveis e pertinentes. Consulte também os exemplos de payload referenciados. |
 | Interface | `docs-tlf/interface-design/<feature>/interface-spec.md` | Obrigatória quando `Interface Design Applicability` estiver como `REQUIRED` no plano. Consulte a especificação existente e as evidências e wireframes aplicáveis. |
 | Catálogo de superfícies | `docs-tlf/planning/interaction-surfaces.md` | Quando houver catálogo para a análise da feature. |

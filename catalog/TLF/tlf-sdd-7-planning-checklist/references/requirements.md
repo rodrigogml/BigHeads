@@ -32,6 +32,18 @@ Itens exemplo para checklist de qualidade geral de requisitos. Usar quando o dom
 - Error paths têm comportamento esperado definido? [Cobertura]
 - Edge cases (limite, concorrência, timeout) são cobertos? [Edge Case, Gap]
 
+## Persistência e integridade
+
+- A spec identifica a regra que deve continuar válida após a gravação e seu escopo, como a unicidade de um código dentro de cada catálogo? [Clareza]
+- O plano e o modelo de dados distinguem quem decide a operação de negócio de quem garante a integridade dos dados, em conformidade com a política aprovada? [Consistência]
+- Se uma decisão de negócio for delegada ao banco por exceção, o ADR vinculado identifica escopo, justificativa, autorização, responsável, efeitos, comportamento sob concorrência e testes previstos? [Rastreabilidade]
+- Os critérios de aceite definem os resultados admissíveis de gravações concorrentes, como a criação de um único registro quando duas inclusões disputam o mesmo código exclusivo? [Cobertura]
+- Quando a regra precisa valer sob concorrência, o plano descreve como garanti-la de forma atômica? [Consistência]
+- Em caso de falha parcial, está definido o que permanece gravado e como recuperar a operação sem duplicar efeitos? [Cobertura]
+- Se o conflito de integridade for visível à pessoa, o contrato define como orientá-la a prosseguir sem expor detalhes internos ou dados de outro registro? [Clareza]
+- Ao mudar uma restrição, o plano prevê o tratamento dos dados existentes que a violariam? [Completude]
+- É possível rastrear cada regra até a garantia e o cenário de teste previstos no planejamento e, quando disponíveis, até as tarefas correspondentes? [Rastreabilidade]
+
 ## Dependências e Premissas
 
 - Dependências externas são explícitas e validadas? [Completude]

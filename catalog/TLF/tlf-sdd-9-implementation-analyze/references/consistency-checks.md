@@ -51,6 +51,8 @@ Apontar:
 - Qualquer requisito ou elemento do plan conflitando com princípio `MUST`.
 - Seções obrigatórias ou quality gates da constitution ausentes no plan/tasks.
 - Decisões técnicas que violam defaults da constitution sem justificativa explícita.
+- Quando houver política de persistência aprovada, avaliar gatilhos, procedimentos e funções pelo que fazem. Distinguir garantias de integridade de decisões de negócio. Recomendações ainda não adotadas e exceções autorizadas pela política vigente não constituem violações.
+- Para exceções de persistência, conferir no ADR a autorização conforme a governança, o escopo, a justificativa, o responsável, os efeitos, o comportamento sob concorrência e os testes previstos. Um ADR por si só não suspende um `MUST`.
 
 **Severidade**: violações de constitution são automaticamente `CRITICAL`, independentemente do contexto.
 
@@ -65,6 +67,8 @@ Apontar:
 - Requisitos não funcionais não refletidos em tasks: performance, security, observability.
 - Edge cases da spec sem tarefa correspondente.
 - Gaps de checklist não consumidos pelo backlog.
+- Para cada regra de persistência afetada, rastrear o requisito pelo plano, pelo modelo de dados aplicável e pelas tarefas. Conferir a camada responsável, a garantia prevista e as verificações planejadas. Ao mudar uma restrição, conferir a cobertura do tratamento dos dados existentes.
+- Quando aplicável, procurar cenários com resultados observáveis para gravações concorrentes, conflitos de integridade e falha parcial. Verificar se descrevem o estado final esperado dos dados e a recuperação prevista, sem executar os testes.
 
 **Severidade típica**: `HIGH` para requisitos funcionais core sem cobertura; `MEDIUM` para NFRs parciais.
 
@@ -79,6 +83,7 @@ Apontar:
 - Contradições de ordenação de tasks, como tasks de integração antes de setup sem nota de dependência.
 - Requisitos conflitantes, por exemplo uma seção requer Next.js e outra especifica Vue.
 - State transitions na spec divergentes do data model no plan.
+- Confrontar as garantias de integridade exigidas com o mecanismo previsto no modelo e nas tarefas. Por exemplo, se duas gravações concorrentes disputam a mesma chave, uma consulta prévia isolada não oferece a garantia atômica de unicidade.
 
 **Severidade típica**: `HIGH` para contradições; `MEDIUM` para drift de terminologia.
 
@@ -124,6 +129,7 @@ Apontar:
 - Comparar campos e operações consumidos contra `contracts/*.md`.
 - Verificar rastreabilidade `INT-* -> Story/FR -> Contract -> Task`.
 - Verificar se tasks planejam testes, dados reais, inspeção visual ou contrato CLI/TUI conforme aplicável.
+- Se um conflito de integridade atingir o usuário, conferir no contrato e na interação a orientação para recuperação, sem expor detalhes internos ou dados de outro registro.
 
 **Severidade típica**: `HIGH` para interação sem detalhe, contrato divergente ou wireframe obrigatório ausente; `MEDIUM` para estado, responsividade ou evidência parcialmente especificados.
 

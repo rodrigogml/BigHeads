@@ -17,7 +17,7 @@ Gere um plano técnico de implementação a partir de uma feature spec suficient
 |----------|-----------------------------------------|------------------|
 | Plano técnico | `docs-tlf/planning/<feature-short-name>/plan.md` | Toda feature planejada. |
 | Pesquisa | `docs-tlf/planning/<feature-short-name>/research.md` | Quando a Fase 0 esclarecer lacunas técnicas, avaliar alternativas ou registrar decisões novas relevantes. |
-| Modelo de dados | `docs-tlf/planning/<feature-short-name>/data-model.md` | Quando entidades, relacionamentos ou estados exigirem modelagem no recorte. |
+| Modelo de dados | `docs-tlf/planning/<feature-short-name>/data-model.md` | Quando entidades, relacionamentos, estados ou garantias de integridade exigirem modelagem no recorte. |
 | Contratos | `docs-tlf/planning/<feature-short-name>/contracts/*.md` | Quando houver interfaces externas aplicáveis, como APIs, CLI ou eventos. |
 | Quickstart | `docs-tlf/planning/<feature-short-name>/quickstart.md` | Quando houver fluxos críticos para validação. É obrigatório nas condições da Fase 1. |
 | Catálogo de superfícies | `docs-tlf/planning/interaction-surfaces.md` | Um por projeto que tenha superfícies de interação humana. |
@@ -72,6 +72,10 @@ Resolva cada dúvida técnica antes de projetar os artefatos da Fase 1. Pesquise
 
 Para cada superfície humana `FULL` ou `PARTIAL`, verifique linguagem, framework ou runtime, plataforma, form factors, estratégia nativa, responsiva ou compartilhada, design system e módulo real. Reaproveite as decisões compatíveis do catálogo. Quando houver decisão nova ou desconhecido a esclarecer, use o [template de pesquisa](../templates/research.md). Registre uma seção `## Decision N` por tópico, com `Decision`, `Rationale` e `Alternatives considered`.
 
+Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
+
+Se uma decisão de negócio no banco exigir exceção, vincule o ADR que registra escopo, justificativa, responsável, aprovação, efeitos, concorrência e testes. Se a governança aceitar esse formato, use uma seção `Decision N` de `research.md` como ADR. Quando faltar uma autorização indispensável, use `needs_creator`. Preserve os limites de curadoria e o bloqueio por violação de `MUST`.
+
 Encerre a fase com as decisões técnicas aplicáveis fundamentadas. Para um assunto tratado por outra etapa, registre o encaminhamento e o motivo quando o assunto não impedir o design. Lacunas técnicas que afetam o design e lacunas funcionais que afetam o escopo impedem a Fase 1 e a conclusão do plano.
 
 ## Etapa 5 — Fase 1: design
@@ -81,6 +85,13 @@ Inicie após a Fase 0 e com os desconhecidos críticos resolvidos.
 ### Modelo de dados
 
 Use o [template de modelo de dados](../templates/data-model.md) quando o recorte exigir modelagem. Crie uma seção `## Entity: Name` por entidade relevante. Documente os campos, tipos, restrições, relacionamentos e transições de estado quando aplicáveis. Vincule as entidades aos requisitos e às decisões da pesquisa.
+
+Quando o recorte afetar garantias de integridade, preencha a matriz de `data-model.md` e vincule-a em `Storage` no plano. Inclua garantias existentes das quais um novo caminho de gravação dependa. Registre cada regra uma vez, inclusive quando envolver várias entidades.
+
+- Identifique o requisito, o escopo da regra, a camada que decide a operação e o mecanismo que garante o resultado em todos os caminhos de gravação. Vincule a política e o ADR aplicáveis.
+- Para uma regra que deve valer sob concorrência, especifique a garantia atômica adequada à tecnologia. Por exemplo, uma consulta prévia pode orientar a pessoa, mas duas inclusões simultâneas ainda podem encontrar o mesmo código livre. Uma restrição única sobre catálogo e código pode assegurar uma única inclusão nesse escopo.
+- Delimite o que precisa ser gravado em conjunto. Em caso de falha parcial, indique o que permanece confirmado, o que se desfaz e como concluir ou compensar a operação sem duplicar efeitos.
+- Ao introduzir ou alterar uma restrição sobre dados existentes, indique como detectar incompatibilidades, qual tratamento foi autorizado e como verificar a migração. Encaminhe ao criador decisões de negócio pendentes, como qual registro preservar em uma duplicidade.
 
 ### Catálogo de superfícies de interação
 
@@ -92,12 +103,15 @@ Relacione no plano as superfícies da spec pelo identificador, com sua cobertura
 
 Para APIs, CLI, eventos e demais interfaces externas afetadas, use o [template de contratos](../templates/contracts.md). Separe os grupos de endpoints, comandos ou eventos em arquivos de `contracts/` e descreva entradas, saídas, autenticação, validações e erros aplicáveis. Ferramentas puramente internas que não exponham uma interface externa do recorte dispensam estes arquivos.
 
+Quando houver conflito de integridade observável, defina como reconhecê-lo no contrato e qual recuperação é segura. Distinga recusa confirmada, falha parcial e resultado incerto quando aplicáveis. Exponha somente efeitos autorizados, sem revelar dados de outros registros ou detalhes internos do banco. Para o retorno à pessoa, aplique os [padrões de mensagem do canal](../../tlf-sdd-interaction-standards/references/fundamental-components.md#conflitos-de-integridade).
+
 ### Quickstart e cenários de validação
 
 Use o [template de quickstart](../templates/quickstart.md) para descrever os passos e resultados observáveis dos fluxos críticos. Inclua o caminho de sucesso e pelo menos um cenário de erro. Use as seguintes condições:
 
 - **Fronteira backend e frontend** — Inclua `Roundtrip End-to-End` com chamada real ao backend, captura do payload e comparação de nomes de campos, tipos e enums contra o contrato declarado e o consumo pelo frontend. O cenário proposto usa a integração real.
 - **Interface Design `REQUIRED`** — Inclua `Human Interaction Roundtrip`, partindo de uma interação humana crítica, atravessando o contrato real e terminando no estado, erro ou retorno observável aprovado. O detalhamento da interação será feito na etapa apropriada.
+- **Persistência** — Para os fluxos críticos com regras na matriz de integridade, vincule os cenários às respectivas regras. Cubra gravações concorrentes, conflito e falha parcial conforme o risco. Declare o resultado de cada tentativa e o estado final dos dados, inclusive após recuperação. Por exemplo, duas inclusões válidas e concorrentes de um código livre e exclusivo por catálogo devem produzir um registro e um conflito no mesmo catálogo. Em catálogos distintos, ambas devem ter sucesso.
 
 Identifique como planejadas as verificações que dependam da implementação e diferencie-as de verificações executadas durante o trabalho.
 

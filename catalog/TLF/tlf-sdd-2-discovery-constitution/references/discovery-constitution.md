@@ -53,6 +53,14 @@ Analise o pedido atual do usuário e o contexto coletado.
 3. **Número de princípios** — Respeite a quantidade solicitada.
 4. **Entrada vazia ou vaga** — Infira a partir do contexto do projeto e pergunte somente sobre lacunas relevantes.
 
+##### Persistência e integridade
+
+Em projetos com persistência, consulte a política vigente. Ao definir ou rever os princípios de arquitetura, proponha a separação abaixo. Registre o princípio somente se adotado pelo projeto, com o alcance e a obrigatoriedade (`SHOULD` ou `MUST`) aprovados.
+
+> O domínio concentra as decisões de negócio em regras versionadas e testáveis. A persistência protege a integridade dos dados, inclusive sob gravações concorrentes. Por exemplo, o banco pode limitar os estados válidos de um pedido. O domínio decide quem pode aprová-lo e em quais condições.
+
+Avalie gatilhos, procedimentos e funções pela responsabilidade que exercem. Se o projeto admitir uma exceção para uma decisão de negócio no banco, por arquitetura ou legado, defina em `Governance` quem pode autorizá-la e como registrá-la em uma decisão arquitetural (ADR). Exija escopo, justificativa, responsável, efeitos, comportamento sob concorrência e testes. Uma exceção precisa seguir as regras de emenda quando contrariar um princípio sem previsão de dispensa.
+
 #### 2.2 Derivar valores
 
 Para cada placeholder do template, use o valor fornecido pelo criador quando disponível. Se for inferível do contexto, derive e documente a inferência. Para um valor ainda desconhecido, registre `TODO(<CAMPO>): explicação` no lugar do placeholder e inclua a pendência no relatório.
@@ -87,6 +95,7 @@ Após gerar a constituição, verifique o alinhamento dos artefatos existentes p
 
 - [ ] `AGENTS.md` do projeto reflete os princípios que afetam as instruções do projeto.
 - [ ] As specs e os planos existentes referenciam os princípios aplicáveis.
+- [ ] Se adotada, a política de persistência é rastreável nos planos e modelos de dados pertinentes, incluindo as garantias de integridade e as exceções autorizadas.
 - [ ] A arquitetura dos canais respeita os princípios sobre superfícies de interação.
 - [ ] As especificações de interface refletem os critérios de aceite aplicáveis.
 - [ ] As tarefas refletem os critérios de qualidade da constituição.
