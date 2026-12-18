@@ -1,0 +1,14 @@
+{
+  "version": 21,
+  "extends": 20,
+  "rules": [
+    {
+      "id": "gui.responsive",
+      "document": "gui",
+      "required": true,
+      "recommendation": "Declare por superfície a área útil, as condições de adaptação, os meios de entrada suportados e o comportamento de navegação, rolagem, ações e foco. Preserve o estado ao adaptar. Em celulares e tablets com entrada de texto, adapte telas, diálogos e prompts à área restante com o teclado virtual aberto e mantenha os campos e as ações alcançáveis.",
+      "check": "Exercite as transições nos limites definidos com foco, rascunho ou painel aberto conforme a incidência. Confira leitura e comandos com os meios de entrada suportados. Abra o teclado virtual, verifique o campo focado e role até tocar outro campo e alcançar as ações com o teclado aberto em ambiente representativo.",
+      "options": []
+    }
+  ]
+}

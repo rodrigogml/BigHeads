@@ -38,6 +38,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Registre disposição, ordem de leitura, responsável pela rolagem, foco e acesso às ações por condição de uso. Defina onde aparecem carregamento, vazio, erro e mensagens, preservando a composição das demais regiões. Em transições entre telas, indique como recuperar filtro, seleção, posição, foco e rascunho quando pertinentes. -->
 
+<!-- Vincule as condições da matriz de responsividade em gui.md. Em formulários, diálogos e prompts com entrada de texto em celulares e tablets, indique qual região rola na área restante com o teclado virtual aberto e como alcançar campos e comandos. -->
+
 #### Integração e exemplos
 
 <!-- Registre pontos de extensão, configurações e eventos quando houver contrato público. Em modelos de tela, indique como as ações encaminham intenções à feature e como a tela recebe os resultados. Distinga implementado, planejado e sem evidência. Inclua um exemplo mínimo e seu resultado esperado. Acrescente uma variante quando esclarecer outro comportamento. -->

@@ -18,6 +18,15 @@
 
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
+## Responsividade e adaptação
+
+| Superfície | Condição e área útil | Meios de entrada | Adaptação, acesso às ações e estado preservado | Verificação e evidência |
+|---|---|---|---|---|
+
+<!-- Para gui.responsive, use os IDs SURF-* e registre as dimensões mínimas suportadas e os limites de mudança da composição. Considere altura, orientação, zoom e áreas seguras. Identifique a região que rola, os meios de entrada, a navegação, os comandos e o foco em cada condição. Vincule a ficha compartilhada de layout ou a especificação da interação e distinga observado, planejado e sem evidência. -->
+
+<!-- Para telas de preenchimento, diálogos e prompts com entrada de texto em celulares e tablets, registre a condição de teclado virtual aberto. Defina como ajustar à área restante, revelar o campo em foco e rolar até tocar outro campo ou alcançar os comandos com o teclado aberto. Verifique em ambiente que reproduza o teclado da plataforma. -->
+
 ## Temas, tokens e escalas
 
 <!-- Registre temas, padrão inicial, política de preferência, fonte dos tokens e escalas de texto, espaçamento e controles. -->

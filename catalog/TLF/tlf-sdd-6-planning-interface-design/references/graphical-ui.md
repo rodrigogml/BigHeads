@@ -32,7 +32,8 @@ Definir apresentação, ações permitidas e transição de saída. Não usar ap
 
 - Usar os form factors e breakpoints declarados no catálogo ou design system.
 - Explicar reflow, empilhamento, ocultação, priorização e navegação em cada form factor.
-- Tratar orientação, safe areas, teclado virtual, pointer, touch e teclado físico quando aplicável.
+- Tratar orientação, safe areas, pointer, touch e teclado físico quando aplicável. Use a [política de Interface responsiva](../../tlf-sdd-interaction-standards/references/responsive-interface.md) e a matriz por superfície de `docs-tlf/interaction-standards/gui.md` quando disponível.
+- Para telas de preenchimento, diálogos e prompts com entrada de texto em celulares e tablets, especifique a área útil que resta com o [teclado virtual](../../tlf-sdd-interaction-standards/references/responsive-interface.md#teclado-virtual) aberto. Indique qual região rola e como o campo em foco, os demais campos, os erros e os comandos são alcançados nessa condição.
 - Não tratar Android/iOS nativo como simples breakpoint de web.
 
 ## Acessibilidade

@@ -6,6 +6,7 @@ Use quando um conjunto de campos deve ser validado e confirmado em conjunto. O f
 
 - Exija nome único para cada campo montado. Use a identidade pública do campo para relacionar valores, mensagens e foco. Ao desmontar um campo, retire-o do registro. Um campo oculto apenas pela apresentação pode continuar participando, como em [abas](tabs.md).
 - Valide somente campos participantes. Em regra, desabilitado, carregando ou excluído da operação fica fora. Somente leitura preserva participação e acesso ao valor. Aplique o [contrato de estados](../fundamental-components.md) e documente os casos em que um campo visível fica fora do envio.
+- Em celulares e tablets com entrada de texto, aplique o [contrato de teclado virtual](../responsive-interface.md#teclado-virtual) no formulário em página, janela ou diálogo. Defina a região rolável e como revelar o campo em foco, seu erro e os demais campos e comandos com o teclado aberto.
 
 ## Validação e submissão
 

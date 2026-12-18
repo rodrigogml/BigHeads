@@ -673,8 +673,9 @@ class InteractionStandardsTest(unittest.TestCase):
         path = (standards.BASE / component).as_posix()
         self.assertEqual(set(published["artifact_paths"]) - set(prior["artifact_paths"]), {path})
         decisions = published["decisions"]["gui.md"]
-        self.assertEqual({code: decisions[code] for code in prior["decisions"]["gui.md"]},
-                         prior["decisions"]["gui.md"])
+        unchanged = {code: decision for code, decision in prior["decisions"]["gui.md"].items()
+                     if code != "gui.responsive"}
+        self.assertEqual({code: decisions[code] for code in unchanged}, unchanged)
         self.assertEqual((self.curated / "components/data-table.md").read_text(encoding="utf-8"),
                          old_documents["components/data-table.md"])
 
@@ -1140,7 +1141,7 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(self.files(), snapshot)
 
         result = self.publish({**update, document: adopted[document]}, initial["revision"])
-        self.assertEqual(result["catalog_version"], 20)
+        self.assertEqual(result["catalog_version"], standards.VERSION)
         self.assertEqual(set(result["artifact_paths"]) - set(initial["artifact_paths"]),
                          {(standards.BASE / document).as_posix()})
         for component in screens:
@@ -1163,6 +1164,74 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(audit["blocking_count"], 1)
         self.assertEqual([(finding["rule_id"], finding["capability"], finding["state"]) for finding in audit["findings"]],
                          [(rule, "retorno-apos-gravacao", "nonconforming")])
+
+    def test_v21_drafts_responsive_policy_in_gui_without_new_artifacts(self):
+        rule = "gui.responsive"
+        previous = standards.catalog(20)
+        current = standards.catalog(21)
+        previous_rules = {item["id"]: item for item in previous["rules"]}
+        current_rules = {item["id"]: item for item in current["rules"]}
+        self.assertEqual(current["components"], previous["components"])
+        self.assertEqual(current_rules.keys(), previous_rules.keys())
+        self.assertEqual({code for code in current_rules if current_rules[code] != previous_rules[code]}, {rule})
+
+        old_gui = standards.draft(["gui"], version=20)
+        draft = standards.draft(["gui"], version=21)
+        self.assertEqual(set(draft), set(old_gui))
+        gui = draft["gui.md"]
+        decision_row = next(line for line in gui.splitlines() if line.startswith(f"| {rule} |"))
+        self.assertIn(" | required | ", decision_row)
+        self.assertIn(current_rules[rule]["recommendation"], decision_row)
+        self.assertIn("teclado virtual", decision_row.lower())
+
+        heading = "## Responsividade e adaptação"
+        self.assertIn(heading, gui)
+        matrix = gui.partition(f"\n{heading}\n")[2].partition("\n## ")[0].lower()
+        self.assertIn("| superfície |", matrix)
+        for requirement in ("teclado virtual", "telas", "diálogos", "prompts"):
+            self.assertIn(requirement, matrix)
+        console = "\n".join(standards.draft(["console"], version=21).values())
+        self.assertNotIn(rule, console)
+        self.assertNotIn(heading, console)
+
+    def test_v21_publishes_responsive_policy_and_audits_virtual_keyboard_on_the_affected_surface(self):
+        rule = "gui.responsive"
+        components = ("form", "message-dialogs")
+        existing = self.textual_documents(["gui"], version=20, components=components)
+        for name, contents in existing.items():
+            path = self.curated / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
+        initial = standards.validate(self.root)
+        self.assertEqual(initial["status"], "valid")
+        self.assertEqual(initial["catalog_version"], 20)
+        snapshot = self.files()
+
+        updated = self.textual_documents(["gui"], components=components)
+        result = self.publish({name: updated[name] for name in ("foundation.md", "gui.md")}, initial["revision"])
+        self.assertEqual(result["catalog_version"], 21)
+        self.assertEqual(standards.validate(self.root), result)
+        self.assertEqual(set(result["artifact_paths"]), set(initial["artifact_paths"]))
+        self.assertEqual(result["component_capabilities"], initial["component_capabilities"])
+        for path in initial["component_capabilities"]:
+            self.assertEqual((self.root / path).read_bytes(), snapshot[path])
+
+        decision = result["decisions"]["gui.md"][rule]
+        self.assertIn("teclado virtual", decision["decision"].lower())
+        surface = "SURF-CADASTRO-MOVEL"
+        evidence = "Com o teclado virtual aberto, o segundo campo do diálogo ficou encoberto mesmo após rolar."
+        checks = [dict(check, surface=surface) for check in self.all_checks("gui") if check["rule_id"] != rule]
+        checks.extend(self.check("gui", code, capability="contrato", surface=surface)
+                      for code in ("gui.form", "gui.form-control", "gui.message-dialogs"))
+        checks.append(self.check("gui", rule, "nonconforming", evidence, surface=surface))
+        audit = standards.audit(self.root, {"scope": "Preenchimento no celular", "channels": ["gui"],
+                                            "surfaces": {"gui": [surface]}, "checks": checks}, save=False)
+        self.assertEqual(audit["blocking_count"], 1)
+        finding, = audit["findings"]
+        self.assertEqual((finding["rule_id"], finding["state"], finding["evidence"]),
+                         (rule, "nonconforming", evidence))
+        self.assertIn(surface, finding["location"])
+        self.assertEqual(finding["recommendation"], decision["verification"])
 
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
