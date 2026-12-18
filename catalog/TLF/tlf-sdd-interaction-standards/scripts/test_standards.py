@@ -995,6 +995,25 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(item["rule_id"], item["capability"], item["state"]) for item in audit["findings"]],
                          [(rule, "alvos-revalidados", "nonconforming")])
 
+    def test_v18_drafts_double_click_priority_for_listing_screen_only(self):
+        rule_id = "gui.listing-screen"
+        prior = standards.catalog(17)
+        current = standards.catalog(18)
+        self.assertEqual(current["components"], prior["components"])
+        self.assertEqual([rule for rule in current["rules"] if rule["id"] != rule_id],
+                         [rule for rule in prior["rules"] if rule["id"] != rule_id])
+        recommendation = next(rule["recommendation"] for rule in current["rules"] if rule["id"] == rule_id)
+        self.assertRegex(recommendation, r"[Dd]uplo clique.*Alterar.*Consultar")
+
+        components = ("listing-screen", "picker")
+        prior_draft = standards.draft(["gui"], version=17, components=components)
+        current_draft = standards.draft(["gui"], version=18, components=components)
+        prior_row = next(line for line in prior_draft["gui.md"].splitlines() if line.startswith(f"| {rule_id} |"))
+        current_row = next(line for line in current_draft["gui.md"].splitlines() if line.startswith(f"| {rule_id} |"))
+        self.assertNotIn("duplo clique", prior_row.lower())
+        self.assertIn(recommendation, current_row)
+        self.assertEqual(current_draft["components/picker.md"], prior_draft["components/picker.md"])
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

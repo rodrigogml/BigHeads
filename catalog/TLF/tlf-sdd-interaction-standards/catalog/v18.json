@@ -1,0 +1,16 @@
+{
+  "version": 18,
+  "extends": 17,
+  "rules": [
+    {
+      "id": "gui.listing-screen",
+      "document": "gui",
+      "component": "listing-screen",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Em listagens operacionais, alinhe consulta, resultados, totais e marcações. No duplo clique, execute Alterar no registro clicado. Se Alterar estiver indisponível, execute Consultar quando disponível para o mesmo registro. Defina alvos e cardinalidade por ação, explicite o alcance do lote e revalide identidades, contexto e autorização antes de executar. Registre estados, adaptação e retorno à lista.",
+      "check": "Com outra linha marcada, exercite o duplo clique com Alterar e Consultar disponíveis, somente Consultar disponível e ambos indisponíveis. Confira o alvo e as marcas preservadas. Exercite um lote com marcas fora do filtro, uma troca de alvos com a mesma contagem durante a confirmação e o retorno de detalhes em área reduzida, conforme a incidência.",
+      "options": ["listagem de consulta", "listagem com ações por registro", "listagem com ações em lote"]
+    }
+  ]
+}

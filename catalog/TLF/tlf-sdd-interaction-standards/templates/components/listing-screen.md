@@ -19,6 +19,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Distinga ação direta sobre uma linha de operação sobre o conjunto marcado. Vincule as permissões e as decisões sobre falha parcial ou resultado incerto. Registre as verificações de IDs, versões, revisão e contexto feitas no envio, a mensagem para seleção inválida e a proteção durante o processamento. -->
 
+<!-- A partir da v18, registre a disponibilidade de Alterar e Consultar para o registro que recebeu o duplo clique. Teste a prioridade de Alterar, Consultar como alternativa, a ausência de ação elegível, as marcas preservadas e o acesso aos comandos por teclado. -->
+
 ## Detalhes, adaptação e retorno
 
 <!-- Para detalhes, registre como a identidade do item é preservada e vincule a apresentação em espaço amplo e reduzido à ficha de layout aplicável. Indique como recuperar critérios, página, posição, seleção e foco ao voltar, inclusive quando o alvo de origem estiver indisponível. -->
@@ -28,4 +30,4 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |
 |---|---|---|---|---|---|
 
-<!-- Use gui.listing-screen. Registre uma linha por capacidade aplicável, como selecao-fora-do-filtro, alvo-da-acao-direta, confirmacao-por-identidade ou retorno-dos-detalhes. Use confirmed, planned, unverified ou n/a com a evidência ou justificativa. Inclua cenários que troquem os alvos mantendo a contagem e que acionem uma linha diferente da marcada. -->
+<!-- Use gui.listing-screen. Registre uma linha por capacidade aplicável, como selecao-fora-do-filtro, ativacao-da-linha, confirmacao-por-identidade ou retorno-dos-detalhes. Use confirmed, planned, unverified ou n/a com a evidência ou justificativa. Inclua cenários que troquem os alvos mantendo a contagem e que acionem uma linha diferente da marcada. -->
