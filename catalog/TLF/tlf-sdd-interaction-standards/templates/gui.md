@@ -12,6 +12,8 @@
 
 <!-- Para gui.listing-screen, indique as superfícies que adotam o modelo de listagem operacional e vincule o contrato em Contratos de componentes. Indique a ficha de layout quando a composição visual for compartilhada. -->
 
+<!-- Para gui.registration-screen, indique as superfícies e os modos de cadastro adotados e vincule o contrato em Contratos de componentes. Indique a ficha de layout quando a composição visual for compartilhada. -->
+
 <!-- Quando a fundação tiver iconografia, vincule iconography.md e refira as chaves aprovadas para as superfícies. -->
 
 ## Temas, tokens e escalas

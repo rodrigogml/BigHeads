@@ -1014,6 +1014,80 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertIn(recommendation, current_row)
         self.assertEqual(current_draft["components/picker.md"], prior_draft["components/picker.md"])
 
+    def test_v19_drafts_registration_screen_only_when_selected_for_gui(self):
+        rule = "gui.registration-screen"
+        document = "components/registration-screen.md"
+        prior = standards.catalog(18)
+        current = standards.catalog(19)
+        self.assertEqual(current["components"], {**prior["components"], "registration-screen": "Tela de Cadastro"})
+        self.assertEqual(current["rules"][:-1], prior["rules"])
+        self.assertEqual(current["rules"][-1]["id"], rule)
+
+        default_gui = standards.draft(["gui"], version=19)
+        self.assertNotIn(document, default_gui)
+        self.assertNotIn(f"]({document})", default_gui["gui.md"])
+        self.assertNotIn(rule, "".join(standards.draft(["console"], version=19).values()))
+        for channels, version in ((["gui"], 18), (["console"], 19)):
+            with self.subTest(channels=channels, version=version):
+                with self.assertRaisesRegex(ValueError, "componentes únicos do catálogo"):
+                    standards.draft(channels, version=version, components=("registration-screen",))
+
+        draft = standards.draft(["gui"], version=19, components=("registration-screen",))
+        self.assertIn(f"[Tela de Cadastro]({document})", draft["gui.md"])
+        self.assertIn(f"| {rule} | pending | required |", draft["gui.md"])
+        self.assertIn(f"`{rule}`", draft[document])
+        self.assertIn("## Capacidades", draft[document])
+        self.assertEqual(set(draft) - set(default_gui), {document})
+
+    def test_v19_publishes_registration_screen_with_existing_listing_and_audits_read_mode(self):
+        rule = "gui.registration-screen"
+        document = "components/registration-screen.md"
+        listing_rule = "gui.listing-screen"
+        listing = "components/listing-screen.md"
+        existing = self.textual_documents(["gui"], version=18, components=("listing-screen",))
+        existing[listing] = existing[listing].replace("| contrato |", "| ativacao-da-linha |")
+        for name, contents in existing.items():
+            path = self.curated / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
+        initial = standards.validate(self.root)
+        self.assertEqual(initial["catalog_version"], 18)
+        listing_decision = initial["decisions"]["gui.md"][listing_rule]
+        self.assertRegex(listing_decision["decision"], r"[Dd]uplo clique.*Alterar.*Consultar")
+        snapshot = self.files()
+
+        adopted = self.textual_documents(["gui"], components=("listing-screen", "registration-screen"))
+        adopted[document] = adopted[document].replace("| contrato |", "| preservacao-do-rascunho |") + (
+            "| gui.registration-screen | consulta-sem-submissao | confirmed | "
+            "Bloqueie a submissão no modo Consultar. | Tente gravar pelo atalho. | Roteiro executado. |\n")
+        update = {name: adopted[name] for name in ("foundation.md", "gui.md")}
+        with self.assertRaisesRegex(ValueError, r"Documento aplicável ausente: components/registration-screen\.md"):
+            self.publish(update, initial["revision"])
+        self.assertEqual(self.files(), snapshot)
+
+        result = self.publish({**update, document: adopted[document]}, initial["revision"])
+        self.assertEqual(result["catalog_version"], standards.VERSION)
+        registration_path = (standards.BASE / document).as_posix()
+        listing_path = (standards.BASE / listing).as_posix()
+        self.assertEqual(set(result["artifact_paths"]) - set(initial["artifact_paths"]), {registration_path})
+        self.assertEqual((self.root / listing_path).read_bytes(), snapshot[listing_path])
+        self.assertEqual(result["decisions"]["gui.md"][listing_rule], listing_decision)
+        self.assertEqual(result["component_capabilities"][listing_path], initial["component_capabilities"][listing_path])
+
+        checks = [
+            *self.all_checks("gui"),
+            self.check("gui", listing_rule, capability="ativacao-da-linha"),
+            self.check("gui", rule, capability="preservacao-do-rascunho"),
+            self.check("gui", rule, "nonconforming", "O atalho gravou o registro no modo Consultar.",
+                       capability="consulta-sem-submissao"),
+        ]
+        audit = standards.audit(self.root, {"scope": "Tela de Cadastro", "channels": ["gui"], "checks": checks},
+                                save=False)
+        self.assertEqual(audit["blocking_count"], 1)
+        finding, = audit["findings"]
+        self.assertEqual((finding["rule_id"], finding["capability"], finding["state"]),
+                         (rule, "consulta-sem-submissao", "nonconforming"))
+
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))
         self.assertEqual(set(draft), {"foundation.md", "messages.md", "iconography.md", "gui.md",

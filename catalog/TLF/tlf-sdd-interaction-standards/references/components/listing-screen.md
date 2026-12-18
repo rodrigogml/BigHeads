@@ -24,6 +24,8 @@ Adote `gui.listing-screen` por superfície quando o projeto precisar de um padr�
 
 A partir da v18, um duplo clique no conteúdo da linha executa **Alterar** para o registro clicado quando a ação estiver disponível. Quando **Alterar** estiver indisponível, execute **Consultar** se a ação estiver disponível para aquele registro. Se nenhuma estiver disponível, mantenha a pessoa na listagem. Resolva a disponibilidade pela identidade, pelo estado e pelas permissões vigentes do registro. Preserve as marcações existentes e os comandos próprios dos controles dentro da linha. Ofereça acesso às ações por teclado pelo menu ou por um comando equivalente.
 
+Se a ação abrir uma [Tela de Cadastro](registration-screen.md) adotada pelo projeto, encaminhe a identidade do registro e o modo correspondente. Use o contexto da listagem para o retorno.
+
 ## Detalhes, adaptação e retorno
 
 - Quando houver detalhes, associe-os ao ID que originou a consulta e mantenha essa identidade ao paginar, ordenar ou mudar a disposição da tela, conforme a tarefa e a autorização. Em espaço reduzido, a ficha pode prever regiões empilhadas ou navegação entre lista e detalhe. Preserve nomes acessíveis e acesso à busca, aos comandos e à seleção em cada variante. Se houver divisão redimensionável entre painéis, indique como operá-la por teclado.

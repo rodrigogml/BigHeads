@@ -1,0 +1,19 @@
+{
+  "version": 19,
+  "extends": 18,
+  "components": {
+    "registration-screen": "Tela de Cadastro"
+  },
+  "rules": [
+    {
+      "id": "gui.registration-screen",
+      "document": "gui",
+      "component": "registration-screen",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Quando o projeto adotar o modelo de cadastro operacional, defina os modos Inserir, Duplicar, Alterar e Consultar conforme a incidência. Preserve identidade, revisão e rascunho entre áreas. Distinga confirmar item de salvar o cadastro, proteja a submissão e o descarte e registre o retorno à origem.",
+      "check": "Confira duplicação com a origem preservada, proteção de todas as vias de submissão em consulta, erro em aba oculta, item pendente ao salvar ou sair, alcance dos comandos com teclado virtual e recuperação após gravação incerta, conforme a incidência.",
+      "options": ["inserção", "duplicação", "alteração", "consulta"]
+    }
+  ]
+}

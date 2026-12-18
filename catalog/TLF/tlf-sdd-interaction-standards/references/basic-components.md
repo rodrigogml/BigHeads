@@ -68,6 +68,7 @@ Para uma ação indisponível enquanto está em execução, use também a [dica 
 ## Modelos de tela
 
 - **Tela de listagem (`gui.listing-screen`).** Use o [contrato de listagem](components/listing-screen.md) onde o projeto adotar esse modelo operacional. Registre como a consulta, as marcações, os comandos e a visualização de detalhes se relacionam. Vincule a ficha de layout para a composição visual compartilhada.
+- **Tela de Cadastro (`gui.registration-screen`).** Use o [contrato de cadastro](components/registration-screen.md) onde o projeto adotar o modelo operacional de criação, edição ou consulta de registros. Registre os modos, o ciclo do rascunho e as ações de confirmação, salvamento e saída. Vincule a ficha de layout para a composição visual compartilhada.
 
 ## Registro no projeto
 
