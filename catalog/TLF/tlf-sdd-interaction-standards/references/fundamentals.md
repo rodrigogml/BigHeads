@@ -43,6 +43,8 @@ Use a moeda, o país de endereço ou documento e o fuso próprio do evento confo
 
 Em `foundation.md`, registre os tipos pertinentes com o formato canônico, a leitura regional e, se houver edição, o texto aceito e o momento de validação. Inclua precisão, escala, arredondamento, unidade ou moeda conforme a fonte de domínio. Explicite ausente, zero e inválido. Preserve identificadores e seus zeros iniciais conforme o contrato do tipo.
 
+Para identificadores e outros dados com formato estrutural, aplique o [contrato de validadores e formatadores](structured-data.md) e registre o tipo e os canais aplicáveis na matriz própria de `foundation.md`.
+
 Distinga data civil, hora civil, instante e agendamento com fuso. Data civil conserva o dia, e instante é exibido com o fuso declarado. Registre o comportamento para horários locais ambíguos ou inexistentes quando o projeto converter agendamentos. Defina como os mesmos valores chegam a campos, tabelas, relatórios e saídas. Para automação, mantenha o formato estável previsto pelo contrato do canal.
 
 Para `foundation.data-formatting`, confira entrada, validação, transmissão e leitura com valores representativos. Quando pertinente, salve e reabra um decimal informado no formato regional, compare uma data civil e um instante e verifique a saída consumida por automação.

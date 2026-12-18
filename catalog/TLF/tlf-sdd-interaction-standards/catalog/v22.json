@@ -1,0 +1,15 @@
+{
+  "version": 22,
+  "extends": 21,
+  "rules": [
+    {
+      "id": "foundation.data-formatting",
+      "document": "foundation",
+      "required": true,
+      "initial_state": "pending",
+      "recommendation": "Declare por tipo e canal a representação canônica, a entrada em edição, a leitura, a precisão e os estados de ausência e invalidez. Para dados estruturados, registre entradas aceitas, normalizações permitidas, validação estrutural e apresentação. Preserve os caracteres significativos e o rascunho para correção. Distinga datas civis, instantes e agendamentos com fuso.",
+      "check": "Compare entrada, valor transmitido e apresentação. Para dados estruturados, exercite zeros iniciais, variantes aceitas, excesso de caracteres, rascunho parcial, ausência e invalidez conforme o tipo. Compare a validação da interface e do serviço quando aplicável. Confira também precisão, zero, data civil, zona do evento e a saída automatizada conforme o recorte.",
+      "options": []
+    }
+  ]
+}

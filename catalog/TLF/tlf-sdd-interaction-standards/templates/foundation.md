@@ -24,7 +24,14 @@
 | Tipo e canal | Valor canônico | Leitura | Entrada | Precisão, unidades e validação |
 |---|---|---|---|---|
 
-<!-- Inclua os tipos pertinentes, tratamento de ausente, zero e inválido, representação civil e temporal e saídas usadas por automação. -->
+<!-- Registre valores de apresentação regional, como números, moedas, medidas, datas e horários. Inclua o tratamento de ausente, zero e inválido, a representação civil e temporal e as saídas usadas por automação. Registre os contratos por tipo estruturado na matriz seguinte. -->
+
+## Validação e formatação de dados estruturados
+
+| Tipo e canal | Entradas aceitas | Normalização | Valor canônico | Validação estrutural | Apresentação | Casos e evidências |
+|---|---|---|---|---|---|---|
+
+<!-- Para foundation.data-formatting, inclua os tipos e as variantes que o projeto usa. Declare as entradas aceitas por canal, incluindo o formato recebido pelo serviço quando aplicável. Registre as transformações permitidas, o formato canônico, o tratamento distinto de ausente, parcial e inválido e os formatos exibido e transmitido por canal. Identifique a fonte da regra estrutural, vincule as decisões de domínio e registre os mesmos casos sintéticos nas camadas que aplicam o contrato. Em canais somente de saída, registre a entrada recebida e a apresentação prevista. Se o projeto não usar tipos estruturados, justifique a ausência de entradas na matriz. -->
 
 ## Decisões
 

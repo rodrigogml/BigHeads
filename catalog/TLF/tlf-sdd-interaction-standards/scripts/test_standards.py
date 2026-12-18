@@ -1209,7 +1209,7 @@ class InteractionStandardsTest(unittest.TestCase):
 
         updated = self.textual_documents(["gui"], components=components)
         result = self.publish({name: updated[name] for name in ("foundation.md", "gui.md")}, initial["revision"])
-        self.assertEqual(result["catalog_version"], 21)
+        self.assertEqual(result["catalog_version"], standards.VERSION)
         self.assertEqual(standards.validate(self.root), result)
         self.assertEqual(set(result["artifact_paths"]), set(initial["artifact_paths"]))
         self.assertEqual(result["component_capabilities"], initial["component_capabilities"])
@@ -1231,6 +1231,78 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual((finding["rule_id"], finding["state"], finding["evidence"]),
                          (rule, "nonconforming", evidence))
         self.assertIn(surface, finding["location"])
+        self.assertEqual(finding["recommendation"], decision["verification"])
+
+    def test_v22_drafts_structured_data_matrix_for_gui_and_console(self):
+        rule = "foundation.data-formatting"
+        prior = standards.catalog(21)
+        current = standards.catalog(22)
+        prior_rules = {item["id"]: item for item in prior["rules"]}
+        current_rules = {item["id"]: item for item in current["rules"]}
+        self.assertEqual(current["components"], prior["components"])
+        self.assertEqual(current_rules.keys(), prior_rules.keys())
+        self.assertEqual({code for code in current_rules if current_rules[code] != prior_rules[code]}, {rule})
+
+        heading = "## Validação e formatação de dados estruturados"
+        expected_columns = ["Tipo e canal", "Entradas aceitas", "Normalização", "Valor canônico",
+                            "Validação estrutural", "Apresentação", "Casos e evidências"]
+        for channel in ("gui", "console"):
+            with self.subTest(channel=channel):
+                draft = standards.draft([channel], version=22)
+                self.assertEqual(set(draft), set(standards.draft([channel], version=21)))
+                foundation = draft["foundation.md"]
+                self.assertIn("## Formatação e entrada de dados", foundation)
+                self.assertIn(heading, foundation)
+                matrix = foundation.partition(f"\n{heading}\n")[2].partition("\n## ")[0]
+                header = next(line for line in matrix.splitlines() if line.startswith("|"))
+                self.assertEqual([cell.strip() for cell in header.strip("|").split("|")], expected_columns)
+                decision = next(line for line in foundation.splitlines() if line.startswith(f"| {rule} |"))
+                self.assertIn(" | required | ", decision)
+                self.assertIn(current_rules[rule]["recommendation"], decision)
+                self.assertNotIn(heading, draft[f"{channel}.md"])
+
+    def test_v22_publishes_structured_data_policy_and_audits_truncated_identifier(self):
+        rule = "foundation.data-formatting"
+        channels = ["gui", "console"]
+        existing = self.textual_documents(channels, version=21)
+        for name, contents in existing.items():
+            path = self.curated / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
+        initial = standards.validate(self.root)
+        self.assertEqual(initial["status"], "valid")
+        self.assertEqual(initial["catalog_version"], 21)
+        snapshot = self.files()
+
+        updated = self.textual_documents(channels)["foundation.md"]
+        heading = "\n## Validação e formatação de dados estruturados\n"
+        before, _, matrix = updated.partition(heading)
+        separator = "|---|---|---|---|---|---|---|\n"
+        row = ("| Código de peça / gui | `001-A` ou `001A` | Remover o hífen previsto | `001A` | "
+               "Três dígitos e uma letra | `001-A` | Rejeitar `001-AA` e preservar o rascunho. |\n")
+        self.assertIn(separator, matrix)
+        updated = before + heading + matrix.replace(separator, separator + row, 1)
+        result = self.publish({"foundation.md": updated}, initial["revision"])
+        self.assertEqual(result["catalog_version"], standards.VERSION)
+        self.assertEqual(standards.validate(self.root), result)
+        self.assertEqual(set(result["artifact_paths"]), set(initial["artifact_paths"]))
+        self.assertIn(row, (self.curated / "foundation.md").read_text(encoding="utf-8"))
+        published = self.files()
+        for path in set(initial["artifact_paths"]) - {(standards.BASE / "foundation.md").as_posix()}:
+            self.assertEqual(published[path], snapshot[path], path)
+        decision = result["decisions"]["foundation.md"][rule]
+        self.assertNotEqual(decision, initial["decisions"]["foundation.md"][rule])
+
+        evidence = "A interface truncou `001-AA` e transmitiu `001A` como identificador válido."
+        checks = [check for check in self.all_checks("gui") if check["rule_id"] != rule]
+        checks.extend(self.all_checks("console"))
+        checks.append(self.check("gui", rule, "nonconforming", evidence))
+        report = standards.audit(self.root, {"scope": "Entrada de código de peça", "channels": channels,
+                                             "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        finding, = report["findings"]
+        self.assertEqual((finding["channel"], finding["rule_id"], finding["state"], finding["evidence"]),
+                         ("gui", rule, "nonconforming", evidence))
         self.assertEqual(finding["recommendation"], decision["verification"])
 
     def test_v8_draft_routes_only_selected_gui_components(self):

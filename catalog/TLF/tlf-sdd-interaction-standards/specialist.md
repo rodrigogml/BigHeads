@@ -12,6 +12,7 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 
 - Ambos os trabalhos — Leia [fundação e curadoria](references/foundation.md) para usar o catálogo, selecionar canais e conferir os destinos.
 - Ambos os trabalhos — Leia [fundamentos de apresentação e comunicação](references/fundamentals.md) para definir ou verificar as decisões do catálogo v3.
+- Ambos os trabalhos — Leia [validadores e formatadores](references/structured-data.md) ao definir ou auditar `foundation.data-formatting` para dados estruturados.
 - Ambos os trabalhos — Leia [tipografia e atalhos](references/visual-guidelines.md) ao definir ou auditar uma GUI a partir da v4.
 - Ambos os trabalhos — Leia [contratos comuns de mensagens e campos](references/fundamental-components.md) para definição ou auditoria dos componentes fundamentais a partir da v5.
 - Ambos os trabalhos — Leia [tipos de botão](references/buttons.md) ao definir ou auditar os botões gerais de uma GUI a partir da v6.
