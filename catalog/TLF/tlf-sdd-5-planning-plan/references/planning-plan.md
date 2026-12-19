@@ -74,6 +74,8 @@ Para cada superfície humana `FULL` ou `PARTIAL`, verifique linguagem, framework
 
 Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
 
+Para nomes únicos, siga a [referência de normalização e unicidade](name-uniqueness.md). Confira na spec a equivalência, o escopo, os estados participantes e as exceções. Encaminhe lacunas funcionais relevantes à clarificação antes de escolher o mecanismo de comparação. Avalie o impacto da política sobre os dados existentes.
+
 Se uma decisão de negócio no banco exigir exceção, vincule o ADR que registra escopo, justificativa, responsável, aprovação, efeitos, concorrência e testes. Se a governança aceitar esse formato, use uma seção `Decision N` de `research.md` como ADR. Quando faltar uma autorização indispensável, use `needs_creator`. Preserve os limites de curadoria e o bloqueio por violação de `MUST`.
 
 Encerre a fase com as decisões técnicas aplicáveis fundamentadas. Para um assunto tratado por outra etapa, registre o encaminhamento e o motivo quando o assunto não impedir o design. Lacunas técnicas que afetam o design e lacunas funcionais que afetam o escopo impedem a Fase 1 e a conclusão do plano.
@@ -92,6 +94,8 @@ Quando o recorte afetar garantias de integridade, preencha a matriz de `data-mod
 - Para uma regra que deve valer sob concorrência, especifique a garantia atômica adequada à tecnologia. Por exemplo, uma consulta prévia pode orientar a pessoa, mas duas inclusões simultâneas ainda podem encontrar o mesmo código livre. Uma restrição única sobre catálogo e código pode assegurar uma única inclusão nesse escopo.
 - Delimite o que precisa ser gravado em conjunto. Em caso de falha parcial, indique o que permanece confirmado, o que se desfaz e como concluir ou compensar a operação sem duplicar efeitos.
 - Ao introduzir ou alterar uma restrição sobre dados existentes, indique como detectar incompatibilidades, qual tratamento foi autorizado e como verificar a migração. Encaminhe ao criador decisões de negócio pendentes, como qual registro preservar em uma duplicidade.
+
+Para cada regra de nome único, vincule na matriz a grafia persistida, a comparação técnica e a garantia por escopo aos [cenários de verificação](name-uniqueness.md#verificação). Confira a coerência dos exemplos entre a spec, o modelo, os contratos e o quickstart aplicáveis.
 
 ### Catálogo de superfícies de interação
 

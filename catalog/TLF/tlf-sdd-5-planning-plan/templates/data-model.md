@@ -28,6 +28,8 @@ draft -> active -> suspended -> archived
 |---|---|---|---|
 | [ID e condição que deve permanecer válida] | [Quem decide a operação e sob quais condições] | [Como a persistência assegura a regra, inclusive sob concorrência] | [Cenário, resultado por tentativa e estado final] |
 
+<!-- Para nome único, identifique na linha da regra o campo, o escopo, os estados participantes e a reutilização permitida. Registre a grafia normalizada, a derivação da chave interna, a garantia atômica e pares de nomes equivalentes e distintos. Vincule exceções e o tratamento das colisões existentes nos itens abaixo. -->
+
 <!-- Vincule os itens aplicáveis às respectivas regras. Use links para decisões e cenários já detalhados. -->
 
 - **Governança** — [Princípio aplicável e vínculo com o ADR de eventual exceção]

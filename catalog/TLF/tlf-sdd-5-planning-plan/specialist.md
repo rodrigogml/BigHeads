@@ -12,3 +12,4 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 - `planning-plan` — Leia [references/planning-plan.md](references/planning-plan.md) e [references/planning-curation.md](references/planning-curation.md) em toda execução. A primeira referência define as entradas, os gates, as fases, os entregáveis e os critérios de aceite. A segunda define a curadoria e os limites de gravação.
 - `planning-plan` — Use o [template do plano](templates/plan.md) na consolidação. Consulte os templates de [pesquisa](templates/research.md), [modelo de dados](templates/data-model.md), [catálogo de superfícies](templates/interaction-surfaces.md), [contratos](templates/contracts.md) e [quickstart](templates/quickstart.md) nas fases e nas condições descritas na referência do trabalho.
+- `planning-plan` — Leia [normalização e unicidade de nomes](references/name-uniqueness.md) quando a feature definir, consumir ou alterar uma regra de unicidade de nomes.

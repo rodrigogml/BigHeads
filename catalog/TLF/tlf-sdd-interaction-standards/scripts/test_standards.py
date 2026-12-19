@@ -204,6 +204,22 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual([(item["channel"], item["rule_id"]) for item in report["findings"]],
                          [("gui", "messages.failure")])
 
+    def test_duplicate_name_audit_separates_disclosure_from_error_target(self):
+        self.publish(self.textual_documents(["gui"]))
+        checks = self.all_checks("gui")
+        issues = {
+            "messages.failure": "A mensagem revelou a existência de um registro restrito.",
+            "messages.presentation": "O erro de nome duplicado foi associado ao campo de descrição.",
+        }
+        for check in checks:
+            if check["rule_id"] in issues:
+                check.update(state="nonconforming", evidence=issues[check["rule_id"]])
+        report = standards.audit(self.root, {
+            "scope": "Recusa de nome duplicado", "channels": ["gui"], "checks": checks,
+        }, save=False)
+        self.assertEqual(report["blocking_count"], 2)
+        self.assertEqual({item["rule_id"]: item["evidence"] for item in report["findings"]}, issues)
+
     def test_v16_drafts_clarity_and_keeps_it_required_in_project_decisions(self):
         rule = "messages.clarity"
         self.assertNotIn(f"| {rule} |", standards.draft(["gui"], version=15)["messages.md"])

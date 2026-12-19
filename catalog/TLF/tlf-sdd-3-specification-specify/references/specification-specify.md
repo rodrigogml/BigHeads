@@ -94,6 +94,20 @@ Escreva requisitos funcionais verificáveis sobre o comportamento esperado. Regi
 
 Use `[NEEDS CLARIFICATION: pergunta específica]` em ambiguidades críticas, com prioridade para escopo e cobertura de interfaces, depois segurança, UX e detalhes técnicos. Limite a spec a três marcadores.
 
+#### Unicidade de nomes
+
+Ao especificar um nome, identifique se o negócio admite repetições. Para nomes que precisam ser únicos, consulte a [política de normalização e unicidade](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) e proponha os padrões pertinentes ao projeto. Considere a possibilidade de homônimos e avalie separadamente nomes legais, códigos, identificadores, e-mails e nomes de usuário. Registre na spec as decisões funcionais e as exceções justificadas, sem incluir o link interno ou as escolhas de implementação.
+
+- Em `Functional Requirements` e, quando couber, em `Key Entities`, identifique o campo, o escopo da unicidade e os estados que reservam o nome. Defina a grafia exibida, o tratamento dos espaços, o limite após a normalização e quais diferenças tornam os nomes distintos. Separe a equivalência para unicidade dos critérios da busca aproximada.
+- Proponha reservar o nome de registros inativos. Nas operações aplicáveis, defina se a exclusão lógica libera o nome e como tratar uma reativação. Reavalie a disponibilidade na reativação e no destino de uma transferência. Ao editar, permita mudar a grafia do nome sem conflito com o próprio registro. Na duplicação, exija um nome disponível para o novo registro.
+- Cubra nos cenários aplicáveis entradas sem conteúdo visível, pares equivalentes e distintos, escopos diferentes, inclusões simultâneas e duplicidades dentro de um lote ou com dados existentes. Mantenha o mesmo critério nas integrações e nos demais canais. Descreva o resultado de cada tentativa e a orientação para corrigir o conflito sem expor outros registros.
+
+Os exemplos a seguir adotam unicidade por catálogo, reserva de nomes inativos e comparação que preserva hífens e ignora diferenças de caixa, acentuação e espaços repetidos.
+
+1. **Given** o registro `Gestão Fiscal` está inativo no catálogo A, **When** alguém tenta cadastrar `GESTAO  FISCAL` em A, **Then** o sistema recusa a inclusão e orienta a escolher outro nome.
+2. **Given** `Gestão Fiscal` está reservado apenas em A, **When** alguém cadastra `Gestão  Fiscal` no catálogo B, **Then** o cadastro é aceito e exibe `Gestão Fiscal`.
+3. **Given** o único registro de A é `Plano A`, **When** alguém cadastra `Plano-A` em A, **Then** os dois registros coexistem.
+
 ### Políticas de infraestrutura auditáveis
 
 Para features com runtime de longo prazo, explicite requisitos funcionais sobre os comportamentos que exigem decisão. Isso inclui schedulers, sessões persistentes, renovação de tokens externos e rotação de chaves. Use a tabela como referência para critérios testáveis. Cite mecanismos apenas quando já mandatados pelas fontes do projeto. Inclua-os nos FRs pertinentes, nunca em `Interface Coverage` ou `Success Criteria`.
@@ -120,6 +134,7 @@ Defina resultados mensuráveis por tempo, porcentagem, contagem ou taxa, observ�
 - [ ] Cada superfície humana afetada tem cobertura funcional explícita, sem escolhas de implementação na tabela.
 - [ ] As stories são testáveis de forma independente, têm cenários de aceite e cobrem casos extremos relevantes.
 - [ ] Cada requisito é verificável e os critérios de sucesso são mensuráveis e agnósticos de tecnologia.
+- [ ] Para cada nome que deve ser único, o escopo, os estados e os exemplos de equivalência permitem decidir se uma inclusão ou alteração é válida.
 - [ ] As políticas operacionais aplicáveis estão explícitas e as restrições tecnológicas citadas têm fundamento nas fontes.
 - [ ] As seções opcionais sem conteúdo foram removidas e há no máximo três marcadores de clarificação.
 

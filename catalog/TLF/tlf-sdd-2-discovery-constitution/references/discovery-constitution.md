@@ -61,6 +61,14 @@ Em projetos com persistência, consulte a política vigente. Ao definir ou rever
 
 Avalie gatilhos, procedimentos e funções pela responsabilidade que exercem. Se o projeto admitir uma exceção para uma decisão de negócio no banco, por arquitetura ou legado, defina em `Governance` quem pode autorizá-la e como registrá-la em uma decisão arquitetural (ADR). Exija escopo, justificativa, responsável, efeitos, comportamento sob concorrência e testes. Uma exceção precisa seguir as regras de emenda quando contrariar um princípio sem previsão de dispensa.
 
+##### Normalização e unicidade de nomes
+
+Quando o projeto usar nomes únicos em cadastros, ofereça uma política comum com base na [referência de unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md). Registre na constituição o padrão adotado, seu alcance, a força do princípio e como justificar variações por campo ou idioma. Preserve as decisões específicas de cada entidade na spec.
+
+> Para nomes declarados únicos, preserve a grafia na apresentação. Por padrão, considere equivalentes variações de caixa, acentuação e espaçamento dentro do escopo definido para cada nome. Preserve diferenças de pontuação e numeração. Registros inativos continuam reservando o nome. Todos os canais seguem a mesma regra.
+
+Avalie separadamente nomes que admitam homônimos, nomes legais, códigos, identificadores, endereços eletrônicos e nomes de usuário. O rótulo “Nome” por si só não determina unicidade. Se a política mudar, inclua no relatório de impacto os contratos afetados e o risco de colisões entre registros existentes.
+
 #### 2.2 Derivar valores
 
 Para cada placeholder do template, use o valor fornecido pelo criador quando disponível. Se for inferível do contexto, derive e documente a inferência. Para um valor ainda desconhecido, registre `TODO(<CAMPO>): explicação` no lugar do placeholder e inclua a pendência no relatório.
@@ -96,6 +104,7 @@ Após gerar a constituição, verifique o alinhamento dos artefatos existentes p
 - [ ] `AGENTS.md` do projeto reflete os princípios que afetam as instruções do projeto.
 - [ ] As specs e os planos existentes referenciam os princípios aplicáveis.
 - [ ] Se adotada, a política de persistência é rastreável nos planos e modelos de dados pertinentes, incluindo as garantias de integridade e as exceções autorizadas.
+- [ ] Se houver política de nomes únicos, as specs e os modelos de dados pertinentes refletem o escopo, a equivalência, os estados participantes e as exceções aprovadas.
 - [ ] A arquitetura dos canais respeita os princípios sobre superfícies de interação.
 - [ ] As especificações de interface refletem os critérios de aceite aplicáveis.
 - [ ] As tarefas refletem os critérios de qualidade da constituição.

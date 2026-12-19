@@ -44,6 +44,21 @@ Itens exemplo para checklist de qualidade geral de requisitos. Usar quando o dom
 - Ao mudar uma restrição, o plano prevê o tratamento dos dados existentes que a violariam? [Completude]
 - É possível rastrear cada regra até a garantia e o cenário de teste previstos no planejamento e, quando disponíveis, até as tarefas correspondentes? [Rastreabilidade]
 
+## Unicidade de nomes
+
+Use a [referência de unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) para identificar casos relevantes. Cite no checklist apenas os artefatos do projeto. Aplique as perguntas de unicidade somente aos campos abrangidos pela regra.
+
+- A spec identifica quais nomes admitem repetição, quais exigem unicidade, em que escopo e com quais exceções? [Clareza]
+- Está definido como fica a grafia exibida e gravada após normalização, inclusive o tratamento de entradas sem caracteres visíveis ou acima do limite? [Completude]
+- Os exemplos mostram pares equivalentes e distintos conforme a política de caixa, acentos, espaços, formas Unicode, pontuação e números? [Mensurabilidade]
+- A regra define se o nome continua reservado após inativação ou exclusão lógica e como tratar conflitos na reativação ou restauração? [Cobertura]
+- Os cenários distinguem alterar apenas a grafia do nome de um registro, duplicá-lo e transferi-lo para um escopo onde o nome já está reservado? [Cobertura]
+- A garantia de gravação cobre nomes equivalentes inseridos simultaneamente no mesmo escopo e permite a repetição entre escopos independentes? [Consistência]
+- A importação prevê conflitos entre linhas do lote e com nomes já gravados, segundo a mesma regra dos demais canais? [Cobertura]
+- O contrato define quem recalcula a chave de comparação na gravação e impede que o cliente determine essa chave? [Consistência]
+- O erro de duplicidade é identificável nos canais afetados e, em formulários, associado ao campo sem perda dos dados preenchidos? [Clareza]
+- Na adoção ou alteração da política, o plano prevê identificar colisões existentes e obter a decisão do responsável sobre seu tratamento antes de recomendar a migração? [Rastreabilidade]
+
 ## Dependências e Premissas
 
 - Dependências externas são explícitas e validadas? [Completude]

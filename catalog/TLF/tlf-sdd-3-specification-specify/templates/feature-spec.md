@@ -66,6 +66,8 @@ Do not include frameworks, languages, routes, components or implementation detai
 
 ### Functional Requirements
 
+<!-- Para nomes únicos, declare o campo, o escopo, os estados que reservam o nome, a grafia exibida e as regras de equivalência. Inclua nos cenários de aceite exemplos de nomes equivalentes e distintos e o resultado esperado em caso de conflito. -->
+
 - **FR-001**: System MUST [capacidade específica]
 - **FR-002**: System MUST [capacidade específica]
 - **FR-003**: Users MUST be able to [interação chave]

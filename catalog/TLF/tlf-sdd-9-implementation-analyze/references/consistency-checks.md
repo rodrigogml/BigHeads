@@ -26,6 +26,7 @@ Apontar:
 - Placeholders não resolvidos: `TODO`, `TKTK`, `???`, `<placeholder>`, `[NEEDS CLARIFICATION]`, `XXX`.
 - Verbos sem objeto: "Sistema deve suportar" sem dizer o que deve ser suportado.
 - Quantificadores vagos: "muitos usuários", "pouco tempo", "alguns casos".
+- Exigência de “nome único” sem definição de quais grafias são equivalentes, em que escopo e quais estados reservam o nome. Consultar a política e as exceções aprovadas antes de apontar ambiguidade.
 
 **Severidade típica**: `HIGH` para segurança/performance ambíguas; `MEDIUM` para os demais casos.
 
@@ -69,6 +70,7 @@ Apontar:
 - Gaps de checklist não consumidos pelo backlog.
 - Para cada regra de persistência afetada, rastrear o requisito pelo plano, pelo modelo de dados aplicável e pelas tarefas. Conferir a camada responsável, a garantia prevista e as verificações planejadas. Ao mudar uma restrição, conferir a cobertura do tratamento dos dados existentes.
 - Quando aplicável, procurar cenários com resultados observáveis para gravações concorrentes, conflitos de integridade e falha parcial. Verificar se descrevem o estado final esperado dos dados e a recuperação prevista, sem executar os testes.
+- Para nomes únicos, verificar se as tarefas cobrem edição do próprio registro, duplicação, mudança de escopo, reativação, restauração e conflitos dentro do lote de importação conforme o recorte. Ao adotar ou alterar a comparação, conferir se o plano prevê identificar colisões e obter a decisão do responsável antes de recomendar a migração.
 
 **Severidade típica**: `HIGH` para requisitos funcionais core sem cobertura; `MEDIUM` para NFRs parciais.
 
@@ -84,6 +86,7 @@ Apontar:
 - Requisitos conflitantes, por exemplo uma seção requer Next.js e outra especifica Vue.
 - State transitions na spec divergentes do data model no plan.
 - Confrontar as garantias de integridade exigidas com o mecanismo previsto no modelo e nas tarefas. Por exemplo, se duas gravações concorrentes disputam a mesma chave, uma consulta prévia isolada não oferece a garantia atômica de unicidade.
+- Para [unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md), confrontar os pares de nomes da spec com a matriz de integridade, os contratos e os cenários planejados. Comparar a grafia preservada, a equivalência e o escopo nas gravações e nas consultas por equivalência. Apontar, por exemplo, uma restrição global que impeça homônimos permitidos em catálogos distintos. A busca aproximada pode ter critérios próprios. Fundamentar o achado nos artefatos do projeto.
 
 **Severidade típica**: `HIGH` para contradições; `MEDIUM` para drift de terminologia.
 
@@ -97,6 +100,7 @@ Apontar:
 - Se o plan declara DB em `snake_case`, mas `data-model.md` cita coluna `userName`, apontar `HIGH`.
 - Se contracts declaram payload em `camelCase`, mas exemplo usa `user_name`, apontar `HIGH`.
 - Se tasks atravessam fronteiras sem subtarefa de mapper ou validação de paridade, apontar `MEDIUM` ou `HIGH`, conforme risco.
+- Para nomes únicos, conferir se a chave de comparação permanece interna e se todos os caminhos que gravam o nome preveem recalculá-la. Verificar se o conflito por duplicidade tem identificação estável, inclusive sob concorrência.
 
 **Severidade típica**: `HIGH` quando o drift afeta payload, persistência, contrato externo ou integração; `MEDIUM` quando é apenas documentação incompleta.
 
@@ -130,6 +134,7 @@ Apontar:
 - Verificar rastreabilidade `INT-* -> Story/FR -> Contract -> Task`.
 - Verificar se tasks planejam testes, dados reais, inspeção visual ou contrato CLI/TUI conforme aplicável.
 - Se um conflito de integridade atingir o usuário, conferir no contrato e na interação a orientação para recuperação, sem expor detalhes internos ou dados de outro registro.
+- Para duplicidade de nome em formulário, conferir se a interação vincula o erro ao campo e preserva o rascunho para correção, inclusive após uma indicação preliminar de disponibilidade.
 
 **Severidade típica**: `HIGH` para interação sem detalhe, contrato divergente ou wireframe obrigatório ausente; `MEDIUM` para estado, responsividade ou evidência parcialmente especificados.
 

@@ -38,6 +38,10 @@ Marque cada categoria como `Clear`, `Partial` ou `Missing`. Avalie os itens que 
 
 Nas categorias `Partial` e `Missing`, separe as questões cuja resposta pode mudar materialmente a implementação ou a estratégia de validação. Classifique como `Deferred` o que pertence ao planejamento. Desconsidere dúvidas já respondidas, preferências estilísticas e escolhas técnicas que não bloqueiem a correção ou a clareza funcional.
 
+Quando a repetição de nomes afetar a feature, confronte a spec com a política aprovada do projeto. Use a [referência de unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) para formular opções funcionais, sem presumir que o nome deva ser único. Verifique se o escopo, a grafia exibida, as equivalências e a reutilização após inativação ou exclusão estão claros. Considere as consequências de uma reativação, transferência ou mudança de regra sobre nomes já cadastrados.
+
+Para uma lacuna relevante, escolha uma pergunta concreta por decisão, dentro da fila e da cota da sessão. Por exemplo, “O mesmo nome pode ser usado em dois catálogos da mesma empresa?”, “No mesmo catálogo, `Café` e `Cafe` podem coexistir?” ou “Um nome continua reservado enquanto o registro estiver inativo?”. Mantenha os detalhes da chave de comparação e da persistência no planejamento.
+
 ## Etapa 3 — Priorizar perguntas
 
 Monte uma fila com no máximo cinco perguntas novas na sessão, incluindo as já feitas. Se houver mais candidatas, compare impacto e incerteza e balanceie a cobertura. Priorize nesta ordem:
@@ -103,6 +107,7 @@ Pare quando as ambiguidades críticas tiverem sido resolvidas, o criador sinaliz
 | Ator ou interação | User Stories ou Actors. |
 | Cobertura de interface | Interface Coverage. |
 | Dados e entidades | Key Entities, quando existente, ou nos requisitos pertinentes. |
+| Unicidade de nomes | Aplique a decisão aceita ao requisito e alinhe os cenários de aceite ou casos extremos afetados. Preserve a grafia de cada exemplo ao registrar quais nomes são equivalentes. Mantenha o link interno fora da spec. |
 | Qualidade não funcional | Success Criteria ou uma seção NFR existente, conforme o tipo de decisão. |
 | Caso extremo ou falha | Edge Cases ou o cenário de aceite pertinente. |
 | Terminologia | Trechos afetados em toda a spec. |

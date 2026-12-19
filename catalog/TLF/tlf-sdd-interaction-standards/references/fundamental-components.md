@@ -74,6 +74,15 @@ Quando a recusa estiver confirmada e for permitido informar a indisponibilidade 
 
 Em falha parcial, indique o que foi concluído e o que precisa de correção. Oriente a repetir apenas a parte que falhou, quando for seguro. Se o resultado for incerto, explique como confirmá-lo antes de repetir a operação.
 
+#### Duplicidade de nomes
+
+Nos campos sujeitos à [unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md), siga o escopo e os exemplos de equivalência da especificação. A consulta de disponibilidade, quando autorizada, antecipa uma orientação. Descarte respostas de uma consulta se o nome, o registro ou o escopo mudar. A busca aproximada sugere nomes semelhantes sem bloquear a gravação. Somente o serviço confirma a duplicidade ao gravar. A interface nunca solicita, envia ou exibe a chave técnica de comparação.
+
+Em `messages.md`, vincule o erro estável do serviço ao campo e à orientação permitida por canal. No [formulário](components/form.md#validação-e-submissão), revele o campo, associe o erro de forma acessível e preserve a grafia digitada e os demais dados autorizados para correção. No console ou em uma importação, identifique o argumento ou a linha e o campo afetados quando possível. Após o sucesso, apresente a grafia confirmada pelo serviço.
+
+- Quando a existência do outro registro puder ser comunicada, use uma orientação como **Já existe um item com esse nome nesta categoria. Informe outro nome.**
+- Quando a existência for restrita, use a resposta comum às recusas que exigem a mesma correção, como **Não foi possível salvar com esse nome. Escolha outro nome e tente novamente.** Preserve o sigilo também nas sugestões e nas consultas de disponibilidade.
+
 ## Entrada e composição de texto
 
 Use o controle nativo de uma ou mais linhas quando atender ao contrato. Declare o comportamento de foco, seleção e colagem. Registre os momentos de mudança do rascunho, validação, formatação, busca e confirmação. Quando o sistema usar máscaras ou formato regional, preserve o rascunho intermediário e só aplique a transformação no momento definido pelo campo.

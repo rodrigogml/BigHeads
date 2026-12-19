@@ -28,6 +28,7 @@ Consulte, quando pertinentes e disponíveis:
 - Para ícones no recorte, confira `iconography.md`, as chaves referenciadas, os contextos e as variantes de uso e trate divergências como lacunas de interação.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - Para mudanças que afetem a persistência, selecione as perguntas de [persistência e integridade](requirements.md#persistência-e-integridade) pertinentes ao domínio escolhido. Confronte a spec com a política aprovada, o plano, o modelo de dados, as decisões arquiteturais (ADRs) e os cenários de validação aplicáveis. Consulte `research.md` e `quickstart.md` da feature quando pertinentes. Confira a cobertura pelas tarefas quando já existirem. Avalie o que a etapa exige, sem impor uma tecnologia ou tratar uma recomendação como obrigatória.
+- Se a feature exigir ou discutir [unicidade de nomes](requirements.md#unicidade-de-nomes), selecione os critérios pertinentes ao campo e à operação. Use exemplos da spec para detalhar os itens de integridade, evitando perguntas duplicadas. Encaminhe dúvidas sobre homônimos e equivalência ao SDD Specification Clarify.
 - Tarefas da feature indicadas pelo criador, vinculadas nos insumos ou identificáveis nas convenções do projeto.
 - O checklist já existente para a feature e o domínio, além de checklists anteriores pertinentes.
 
