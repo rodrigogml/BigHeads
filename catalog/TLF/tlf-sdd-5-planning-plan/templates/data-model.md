@@ -2,11 +2,12 @@
 
 ## Entity: [Name]
 
+<!-- Ajuste os campos ao modelo do projeto. Inclua estado persistido apenas quando adotado e confira a correspondência com as transições descritas. -->
+
 | Field | Type | Constraints | Notes |
 |-------|------|-------------|-------|
 | id | UUID | PK | Auto-generated |
 | name | string | NOT NULL, min 3 chars | |
-| status | enum | CHECK (active, inactive) | Default: active |
 | created_at | timestamp | NOT NULL | Auto-set |
 
 ### Relationships
@@ -16,9 +17,9 @@
 
 ### State Transitions (if applicable)
 
-```text
-draft -> active -> suspended -> archived
-```
+<!-- Omita a seção quando não houver transições relevantes. Para estado derivado, indique a regra e os dados de origem. -->
+
+- [Requisito] — [Condição de origem] → [ação ou evento e condições de aceite] → [resultado e efeitos sobre vínculos e histórico]
 
 ## Persistência e integridade
 

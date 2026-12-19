@@ -76,6 +76,8 @@ Antes de propor um componente de GUI, consulte o [manual de uso](../../tlf-sdd-i
 
 Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
 
+Quando a feature depender de mudanças de estado, vigência, conservação ou remoção de registros, consulte [ciclo de vida dos registros](record-lifecycle.md). Confira os efeitos previstos na spec sobre os vínculos e o histórico antes de escolher a representação técnica. Reaproveite garantias existentes que atendam ao recorte.
+
 Quando operações puderem interferir entre si, consulte [operações concorrentes](concurrency.md). Parta do resultado exigido pela spec e confira o que a arquitetura já garante. Avalie alternativas apenas para as lacunas relevantes. Se faltar uma decisão sobre quais efeitos o negócio aceita, siga o tratamento de lacunas funcionais da Etapa 1.
 
 Para nomes únicos, siga a [referência de normalização e unicidade](name-uniqueness.md). Confira na spec a equivalência, o escopo, os estados participantes e as exceções. Encaminhe lacunas funcionais relevantes à clarificação antes de escolher o mecanismo de comparação. Avalie o impacto da política sobre os dados existentes.

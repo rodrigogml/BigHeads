@@ -44,7 +44,7 @@ Escolha um mecanismo compatível com o armazenamento, como coluna técnica com r
 |---|---|
 | Inclusão e duplicação | Exigir um nome livre no destino. A cópia recebe identidade própria. |
 | Alteração | Desconsiderar somente a identidade em edição. Permitir corrigir a grafia do próprio nome mesmo que a chave permaneça igual. Se houver conflito com outro item, preservar o registro anterior. |
-| Inativação e reativação | Por padrão, o inativo reserva o nome. Revalidar ao reativar e prever o conflito se uma exceção permitiu reutilização. |
+| Inativação e reativação | Aplicar a política aprovada de reserva ou liberação do nome. Revalidar ao reativar e prever o conflito se o nome puder ser reutilizado. |
 | Exclusão lógica e restauração | Aplicar a política expressa de liberação ou reserva. Conferir a disponibilidade na restauração antes de mudar o estado. |
 | Mudança de escopo | Validar no destino e preservar a origem se a transferência falhar. |
 | Importação | Detectar duplicidades no lote e com dados já gravados. Vincular erros às linhas e declarar se o lote é atômico ou admite sucesso parcial. |

@@ -90,9 +90,19 @@ Declare `FULL`, `PARTIAL`, `DEFERRED` ou `N/A` para cada superfície conhecida, 
 
 ### Functional Requirements e Key Entities
 
-Escreva requisitos funcionais verificáveis sobre o comportamento esperado. Registre defaults razoáveis quando o detalhe for secundário e documente a suposição. Considere práticas usuais para retenção de dados, expectativas de desempenho em web e mobile, mensagens úteis com fallback em caso de erro e requisitos de autenticação para aplicações web. Sessões e OAuth2 são exemplos da referência para decisões de planejamento. Na spec, explicite o comportamento esperado e mencione um mecanismo somente quando for uma restrição já imposta e relevante. Descreva as entidades pela função, pelos atributos e pelos relacionamentos de negócio. Quando não houver entidades aplicáveis, remova a seção inteira.
+Escreva requisitos funcionais verificáveis sobre o comportamento esperado. Registre defaults razoáveis quando o detalhe for secundário e documente a suposição. Consulte a política de retenção de dados do projeto quando pertinente. Considere expectativas de desempenho em web e mobile, mensagens úteis com fallback em caso de erro e requisitos de autenticação para aplicações web. Sessões e OAuth2 são exemplos da referência para decisões de planejamento. Na spec, explicite o comportamento esperado e mencione um mecanismo somente quando for uma restrição já imposta e relevante. Descreva as entidades pela função, pelos atributos e pelos relacionamentos de negócio. Quando não houver entidades aplicáveis, remova a seção inteira.
 
 Use `[NEEDS CLARIFICATION: pergunta específica]` em ambiguidades críticas, com prioridade para escopo e cobertura de interfaces, depois segurança, UX e detalhes técnicos. Limite a spec a três marcadores.
+
+#### Ciclo de vida dos registros
+
+Ao especificar uma jornada, verifique se o resultado depende da situação de um registro, de sua vigência ou do que acontece quando ele deixa de estar disponível. Use os termos e as decisões do projeto. Se o recorte não envolver essa distinção, dispense o tema. A existência de um cadastro, por si só, não implica ações de inativação, exclusão ou restauração.
+
+Quando houver impacto, descreva em `Functional Requirements` e nos cenários pertinentes a condição de origem, a ação ou evento, as condições de aceite e os efeitos observáveis de uma conclusão ou recusa. Use `Key Entities` para explicar os estados e vínculos relevantes. Considere o que muda para novos usos, operações em andamento e consultas ao histórico. Se houver retorno a uma situação anterior, esclareça o que poderá ser recuperado e sob quais condições.
+
+Por exemplo, retirar um produto de venda pode impedir novas inclusões e preservar sua descrição nos pedidos concluídos. Isso ainda deixa em aberto o destino de um pedido em edição. Se a resposta alterar o aceite e faltar nas fontes, use a Etapa 5 dentro do limite de marcadores. Uma dúvida possível é `[NEEDS CLARIFICATION: Um pedido aberto antes da retirada pode ser confirmado com esse produto?]`
+
+Esclareça o efeito pretendido de termos como “excluir”, “cancelar” ou “arquivar” quando houver interpretações relevantes. Distinga a possibilidade de usar o registro da necessidade de conservar seus dados. Preserve as políticas aprovadas de retenção e descarte. Encaminhe lacunas críticas pela mesma via, sem presumir prazos, reversibilidade ou mecanismos de armazenamento.
 
 #### Operações concorrentes
 
@@ -109,7 +119,7 @@ Quando as fontes deixarem uma decisão crítica em aberto, registre a dúvida de
 Ao especificar um nome, identifique se o negócio admite repetições. Para nomes que precisam ser únicos, consulte a [política de normalização e unicidade](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) e proponha os padrões pertinentes ao projeto. Considere a possibilidade de homônimos e avalie separadamente nomes legais, códigos, identificadores, e-mails e nomes de usuário. Registre na spec as decisões funcionais e as exceções justificadas, sem incluir o link interno ou as escolhas de implementação.
 
 - Em `Functional Requirements` e, quando couber, em `Key Entities`, identifique o campo, o escopo da unicidade e os estados que reservam o nome. Defina a grafia exibida, o tratamento dos espaços, o limite após a normalização e quais diferenças tornam os nomes distintos. Separe a equivalência para unicidade dos critérios da busca aproximada.
-- Proponha reservar o nome de registros inativos. Nas operações aplicáveis, defina se a exclusão lógica libera o nome e como tratar uma reativação. Reavalie a disponibilidade na reativação e no destino de uma transferência. Ao editar, permita mudar a grafia do nome sem conflito com o próprio registro. Na duplicação, exija um nome disponível para o novo registro.
+- Quando houver inativação e a política estiver em aberto, proponha reservar o nome de registros inativos. Se houver exclusão lógica, esclareça se ela libera o nome. Nas operações aplicáveis, reavalie a disponibilidade na reativação, na restauração e no destino de uma transferência. Esclareça o resultado esperado se o nome tiver sido reutilizado. Ao editar, permita mudar a grafia do nome sem conflito com o próprio registro. Na duplicação, exija um nome disponível para o novo registro.
 - Cubra nos cenários aplicáveis entradas sem conteúdo visível, pares equivalentes e distintos, escopos diferentes, inclusões simultâneas e duplicidades dentro de um lote ou com dados existentes. Mantenha o mesmo critério nas integrações e nos demais canais. Descreva o resultado de cada tentativa e a orientação para corrigir o conflito sem expor outros registros.
 
 Os exemplos a seguir adotam unicidade por catálogo, reserva de nomes inativos e comparação que preserva hífens e ignora diferenças de caixa, acentuação e espaços repetidos.

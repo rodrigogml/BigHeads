@@ -78,6 +78,8 @@ Do not include frameworks, languages, routes, components or implementation detai
 
 ### Key Entities (include if feature involves data)
 
+<!-- Quando o ciclo de vida afetar a jornada, descreva os estados e vínculos relevantes. Explicite nos requisitos e cenários os efeitos sobre novos usos, operações em andamento e histórico, conforme o caso. -->
+
 - **[Entity 1]**: [O que representa, atributos chave sem implementação]
 - **[Entity 2]**: [O que representa, relacionamentos]
 
