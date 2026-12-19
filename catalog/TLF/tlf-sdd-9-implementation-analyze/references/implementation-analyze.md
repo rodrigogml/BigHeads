@@ -28,6 +28,7 @@ Carregue os trechos pertinentes de cada arquivo e use caminhos relativos, com `/
 - **Spec** — Contexto, requisitos funcionais e não funcionais, histórias, aceites, casos extremos e critérios de sucesso.
 - **Plano e anexos** — Arquitetura, stack, decisões, modelo de dados, contratos, fases, restrições, convenções de borda e aplicabilidade de Interface Design.
 - **Catálogo e interface** — IDs `SURF-*` e `INT-*`, tipos, form factors, tecnologias, design system, módulos, cobertura `FULL`, `PARTIAL`, `DEFERRED` ou `N/A`, inventário, estados, acessibilidade, wireframes e rastreabilidade.
+- **Componentes compartilhados** — Quando aplicável, consulte `docs-tlf/interaction-standards/gui.md` e as fichas de `components/` ali vinculadas. Relacione as capacidades à seção `Impacto em componentes compartilhados` do plano quando houver mudança compartilhada. Use os contratos dos consumidores afetados como evidência, mantendo as métricas de cobertura restritas à feature analisada.
 - **Backlog** — IDs e descrição de tarefas e subtarefas, fases, criticidade, dependências, referências e caminhos de arquivos.
 - **Checklists** — `[Gap]`, `[Ambiguity]`, `[Conflict]`, itens `{humano}` pendentes que impliquem trabalho ou decisão e itens resolvidos que sustentem cobertura. Identifique cada item pelo caminho e ID `CHK`.
 - **Constituição** — Princípios `MUST` e `SHOULD`, quality gates e restrições de arquitetura, processo e qualidade.

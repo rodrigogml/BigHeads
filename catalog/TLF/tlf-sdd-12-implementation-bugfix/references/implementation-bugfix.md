@@ -41,11 +41,15 @@ Se encontrar build, cache ou deploy obsoleto, informe a descoberta e o efeito an
 
 Em cada fronteira, compare o valor observado e o valor esperado. Confirme o comportamento com teste, observação controlada ou código e contrato coerentes com a execução. Cite a origem de cada evidência e separe hipóteses dos fatos verificados.
 
+Quando o defeito envolver um componente compartilhado de GUI, compare o uso que falhou com o exemplo mínimo do [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `docs-tlf/interaction-standards/gui.md` ou na ficha vinculada, se houver. Confronte a API pública e o comportamento contratado para distinguir falha do componente, configuração incorreta do consumidor e documentação desatualizada.
+
 ## 5. Identificar discrepâncias
 
 Registre a causa raiz quando comprovada e liste cada discrepância relevante antes de editar. Compare nomes de campos como `full_name`, `fullName` e `FullName`, valores de enums, campos ausentes, tipos, nulabilidade, valores omitidos e strings vazias. Confira schema ou namespace da query, ordem das rotas, tags de serialização e conversões ausentes ou duplicadas. Verifique a paridade entre persistência, bindings, models, DTOs, contratos e clientes. Indique a localização, o impacto e quais discrepâncias decorrem da mesma causa.
 
 ## 6. Apresentar o plano
+
+Se a correção alcançar o componente compartilhado, inclua a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) no plano de correção. Identifique consumidores diretos e indiretos, efeitos de compatibilidade, exemplos afetados e regressões a verificar. Preserve o contrato dos demais usos. Encaminhe mudanças de contrato ou especializações fora do escopo para decisão.
 
 Apresente ao criador, antes de mudanças relevantes, a causa ou hipótese sustentada, os arquivos afetados e o que muda em cada um, a ordem de execução, migrations necessárias e as verificações que provarão o resultado. Para interfaces, indique interações, estados, form factors e evidências a reverificar. Nas mudanças rotineiras autorizadas pela chamada, avance depois de apresentar o plano. Para migrações ou operações destrutivas de banco, aplique a [aprovação específica](change-scope.md) antes de executar. Em modo `investigate`, entregue o plano de correção em texto.
 
@@ -62,6 +66,8 @@ Use os comandos do projeto para a cadeia aplicável de build, testes e lint ou a
 Para um bug sutil ou recorrente, escreva ou use um teste de regressão e confirme a falha antes do fix. Cubra casos extremos relevantes, aplique a correção mínima, repita o teste específico e rode a verificação ampla aplicável. Procure referências residuais com `rg` após renomeações ou refatorações, inclusive em tipos gerados, configs, fixtures, contratos e testes.
 
 Reverifique o `INT-*` afetado nos estados e form factors declarados. Capture screenshot quando a prova for visual. Em CLI/TUI, registre comando real, stdout, stderr e código de saída conforme o contrato. Distinga o que foi observado localmente do que deve ser verificado depois do deploy.
+
+Após uma correção compartilhada, repita o cenário original, confira os exemplos afetados e verifique os demais usos em risco, incluindo variações que devem manter o comportamento anterior. Em `Verification`, identifique a capacidade, os consumidores cobertos, os resultados e as lacunas. Encaminhe divergências da ficha e as evidências ao SDD Interaction Standards, preservando os documentos curados.
 
 ### Auditoria de textos alterados
 

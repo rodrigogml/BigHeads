@@ -42,6 +42,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 #### Integração e exemplos
 
+<!-- Esta seção serve como manual de uso da composição reutilizável. Vincule a origem, versão, dependências e API pública reais. Indique padrões, práticas de adoção, acessibilidade e, quando disponível, a demonstração interativa. Use as demais seções da ficha para os detalhes já cobertos. -->
+
 <!-- Registre pontos de extensão, configurações e eventos quando houver contrato público. Em modelos de tela, indique como as ações encaminham intenções à feature e como a tela recebe os resultados. Distinga implementado, planejado e sem evidência. Inclua um exemplo mínimo e seu resultado esperado. Acrescente uma variante quando esclarecer outro comportamento. -->
 
 #### Cenários de verificação

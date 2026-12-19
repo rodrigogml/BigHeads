@@ -12,6 +12,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Registre entradas, valores, saídas, estados, teclado, foco, toque, adaptação e falhas conforme a referência do componente. Para um projeto existente, preserve as capacidades observadas e encaminhe divergências para decisão. Use links canônicos quando os detalhes já estiverem documentados. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

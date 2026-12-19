@@ -72,6 +72,8 @@ Resolva cada dúvida técnica antes de projetar os artefatos da Fase 1. Pesquise
 
 Para cada superfície humana `FULL` ou `PARTIAL`, verifique linguagem, framework ou runtime, plataforma, form factors, estratégia nativa, responsiva ou compartilhada, design system e módulo real. Reaproveite as decisões compatíveis do catálogo. Quando houver decisão nova ou desconhecido a esclarecer, use o [template de pesquisa](../templates/research.md). Registre uma seção `## Decision N` por tópico, com `Decision`, `Rationale` e `Alternatives considered`.
 
+Antes de propor um componente de GUI, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) do projeto em `docs-tlf/interaction-standards/gui.md` e nas fichas de `components/` vinculadas ali, quando disponíveis. Confira as capacidades, a API pública e os exemplos na versão da biblioteca utilizada. Se uma configuração ou composição existente atender ao requisito, registre o reúso na arquitetura da superfície. Para uma lacuna, justifique a escolha entre evoluir o componente compartilhado, especializá-lo ou criar outro. Distinga ausência de documentação de ausência de capacidade.
+
 Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
 
 Para nomes únicos, siga a [referência de normalização e unicidade](name-uniqueness.md). Confira na spec a equivalência, o escopo, os estados participantes e as exceções. Encaminhe lacunas funcionais relevantes à clarificação antes de escolher o mecanismo de comparação. Avalie o impacto da política sobre os dados existentes.
@@ -102,6 +104,14 @@ Para cada regra de nome único, vincule na matriz a grafia persistida, a compara
 Quando houver CLI, TUI, desktop, web, mobile web, Android, iOS ou outra superfície humana no projeto, use o [template do catálogo](../templates/interaction-surfaces.md) para criar ou atualizar o catálogo compartilhado. Use IDs estáveis `SURF-*`, preserve os IDs existentes e documente atores, plataformas e form factors, cobertura de produto, tecnologias, runtime, estratégia de entrega, design system, módulo real e estado da decisão. Preserve as decisões fora do escopo e registre a origem e a justificativa das alterações no histórico.
 
 Relacione no plano as superfícies da spec pelo identificador, com sua cobertura funcional e o vínculo com a decisão do catálogo. O catálogo é a fonte da decisão tecnológica por superfície. No plano, marque `Interface Design Applicability` como `REQUIRED` se a feature criar, alterar ou remover uma interação humana no escopo planejado. Use `N/A — motivo` quando a etapa não se aplicar. Estados, telas e comandos detalhados pertencem ao Interface Design.
+
+### Impacto em componentes compartilhados
+
+Quando a feature criar, alterar, substituir ou remover um componente compartilhado de GUI, siga a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) e preencha a matriz do plano. Omita a seção para simples consumo da API vigente sem mudança compartilhada.
+
+- Identifique a origem, o componente público e a capacidade afetada. Rastreie usos diretos e indiretos no código, nas composições e nos contratos de interação. Cite evidências, limites da busca e consumidores ainda sem confirmação. Use `SURF-*` e `INT-*` existentes ou descreva a jornada até que Interface Design atribua o ID.
+- Compare o comportamento atual com o proposto por consumidor, inclusive valores padrão e efeitos observáveis mesmo quando a assinatura se mantém. Justifique a compatibilidade, a decisão e a sequência de migração quando necessária. Identifique impactos fora da feature e encaminhe-os aos responsáveis, preservando o escopo autorizado.
+- Encaminhe a criação ou revisão das fichas e exemplos do manual ao SDD Interaction Standards. Identifique as demonstrações e os testes a atualizar na implementação. Planeje regressões por comportamento afetado, incluindo consumidores que devem conservar o resultado anterior. Vincule os cenários críticos ao `quickstart.md` quando aplicável.
 
 ### Contratos de interface
 

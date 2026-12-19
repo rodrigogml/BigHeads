@@ -33,6 +33,8 @@ Classifique o projeto como documental, código ou misto. Identifique stack, mód
 
 Para uma feature, consulte a spec em `docs-tlf/specs/<feature>/spec.md`, o plano e seus anexos em `docs-tlf/planning/<feature>/`, o catálogo em `docs-tlf/planning/interaction-surfaces.md`, a especificação de interface em `docs-tlf/interface-design/<feature>/interface-spec.md` e os checklists em `docs-tlf/checklists/<feature>/`, quando disponíveis. Consulte `docs-tlf/constitution/constitution.md` e as referências reais do backlog. Em um projeto com múltiplos serviços, verifique as instruções, os comandos e a documentação dos serviços envolvidos.
 
+Antes de criar ou adaptar um componente de GUI, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `docs-tlf/interaction-standards/gui.md` e nas fichas vinculadas em `components/`, quando disponíveis. Confira a API pública real e identifique a configuração ou especialização que atende à tarefa. Se o contrato compartilhado precisar evoluir, respeite a decisão aprovada e encaminhe lacunas ao SDD Interaction Standards.
+
 ## 2. Confirmar prontidão
 
 Leia o item completo, as subtarefas pertinentes, criticidade, domínio, `Ref:`, matriz e dependências declaradas. Resolva as dependências aplicáveis antes da implementação. Se uma dependência pendente aparentar já existir, verifique o comportamento e registre a evidência. A atualização de uma dependência comprovada segue a [referência de atualização](backlog-update.md). Se a dependência ainda impedir o item, reporte `task_blocked` e preserve o código. Quando uma divergência crítica conhecida bloquear a tarefa, indique o artefato e o responsável pela resolução.
@@ -54,6 +56,8 @@ Classifique o item pelo tipo predominante.
 
 Identifique os arquivos a consultar, criar ou modificar, as verificações necessárias, os riscos e o rollback lógico quando aplicável. Para `INT-*`, inclua estados, permissões, dados reais, form factors, métodos de entrada e evidência esperada. Quando o trabalho já estiver implementado, confronte o estado existente com os critérios e execute as verificações aplicáveis antes de marcar.
 
+Ao modificar um componente compartilhado de GUI, aplique a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md). Compare os consumidores diretos e indiretos encontrados no código com `Impacto em componentes compartilhados` do plano e `Ref:` da tarefa, quando disponíveis. Confira a compatibilidade das capacidades afetadas e a cobertura das migrações previstas. Relate consumidores omitidos e limite as alterações ao escopo autorizado.
+
 ## 4. Implementar
 
 - **Documentação** — Use os templates, os títulos hierárquicos, as tabelas Markdown e a taxonomia do projeto. Use links relativos internos, indique a linguagem dos blocos de código e evite quebras artificiais de parágrafo. Use Mermaid quando pertinente e confira o resultado. Exemplos de convenções locais incluem `UC-{DOMINIO}-NNN`, `ADR-NNN`, `DER-{system}`, `RN-NNN`, `CT-NNN`, `E-NNN`, `RNF-NNN` e `FA{N}`.
@@ -68,6 +72,8 @@ Se surgir trabalho em outra camada, interrompa a etapa afetada, revise o plano e
 Execute os testes existentes pertinentes e acrescente cobertura quando a alteração exigir. Use primeiro os comandos do projeto. Para documentação, confira links internos, Mermaid, tabelas, ortografia e terminologia. Quando faltar ferramenta documental, faça a revisão manual pertinente e declare o método.
 
 Para `INT-*`, combine testes de unidade, componente, integração ou ponta a ponta conforme o risco. Verifique os contratos com dados de teste reais ou com a execução real do comando, complementando os mocks. Renderize a UI gráfica nos form factors declarados e verifique os estados e a acessibilidade. Registre evidência visual quando exigida. Para CLI/TUI, verifique ajuda, stdout, stderr, códigos de saída e modo não interativo quando aplicáveis. Use evidências proporcionais ao risco.
+
+Para mudanças em componentes compartilhados de GUI, verifique os exemplos afetados e execute testes de regressão no componente e nos consumidores conforme o risco. Em `Evidências de interface`, vincule cada capacidade alterada aos resultados, consumidores cobertos e limites da verificação. Se a ficha precisar de atualização, encaminhe ao SDD Interaction Standards a API, o exemplo e o resultado observado. Mantenha pendente o item que exigir essa atualização até confirmá-la no documento curado.
 
 ## 6. Validar a qualidade e a consistência
 

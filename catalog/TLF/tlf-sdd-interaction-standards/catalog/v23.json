@@ -1,0 +1,22 @@
+{
+  "version": 23,
+  "extends": 22,
+  "rules": [
+    {
+      "id": "gui.component-usage",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Mantenha a ficha de uso de cada componente reutilizável junto ao contrato. Identifique a API pública, os exemplos e as evidências da versão utilizada.",
+      "check": "Compare a ficha com o contrato público e reproduza os exemplos aplicáveis. Confira a integração, a acessibilidade e os limites da demonstração.",
+      "options": []
+    },
+    {
+      "id": "gui.component-impact",
+      "document": "gui",
+      "required": false,
+      "recommendation": "Ao mudar um componente compartilhado, identifique os consumidores diretos e indiretos, a compatibilidade e os efeitos sobre exemplos e testes.",
+      "check": "Confronte a mudança entregue com os consumidores levantados. Verifique a migração quando necessária e as regressões nos usos alterados e preservados.",
+      "options": []
+    }
+  ]
+}

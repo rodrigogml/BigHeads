@@ -25,6 +25,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Defina o anúncio único, o controle de dispensa, o foco visível, o retorno de foco e o movimento reduzido. Registre como preservar o texto já apresentado ao trocar o idioma e atualizar os rótulos da dispensa. Descreva como a modal mantém prioridade e como pausar ou adiar mensagens encobertas. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

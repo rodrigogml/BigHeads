@@ -29,6 +29,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Identifique separadamente rascunho, critérios aplicados, carregamento, consulta vazia, falha e retorno superado. Confira retorno de foco e consistência entre lista, contagem, paginação e operações de seleção. Inclua persistência e restauração quando houver filtros salvos. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

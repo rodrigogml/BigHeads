@@ -96,6 +96,8 @@
 
 <!-- Para busca e filtros, declare a modalidade adotada por superfície na decisão gui.filter e vincule os critérios detalhados no contrato aplicável. -->
 
+{{component_usage}}
+
 {{component_index}}
 
 ## Decisões

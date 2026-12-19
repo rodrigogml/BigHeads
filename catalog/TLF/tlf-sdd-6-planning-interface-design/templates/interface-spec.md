@@ -49,7 +49,7 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 **Responsive/Adaptive Behavior**: [desktop, tablet, phone, orientation and input method]
 **Accessibility**: [keyboard, focus, screen reader, contrast, reduced motion and touch target]
 **Localization**: [message keys, formats, long text and RTL behavior]
-**Components and Design System**: [reused/new components and token sources]
+**Components and Design System**: [reused/new components and token sources. For shared GUI components, link the usage guide or identify a documentation gap. Describe the capability, configuration and expected effect for this interaction.]
 **Integration and Contracts**: [contract links, operations, payload fields consumed and stale/cache policy]
 **Telemetry**: [events, properties and sensitive-data exclusions]
 **Wireframe Requirement**: REQUIRED

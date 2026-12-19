@@ -18,7 +18,7 @@ STATES = {"adopted", "adjusted", "pending", "n/a"}
 CHECK_STATES = {"conforming", "nonconforming", "unverified", "n/a"}
 ID = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 SURFACE = re.compile(r"SURF-[A-Z0-9]+(?:-[A-Z0-9]+)*")
-VERSION = 22
+VERSION = 23
 COMMUNICATION_HEADING = "Comunicação com o usuário"
 OWNER = "tlf-sdd-interaction-standards"
 ICONOGRAPHY = "iconography.md"
@@ -147,9 +147,17 @@ def draft(active, version=VERSION, components=()):
     iconography_channels = "\n".join(
         f"| {channel} | pending | Confira as superfícies e os artefatos do canal. |" for channel in active
     ) if active else "| N/A | n/a | O projeto declarou ausência de canais de comunicação com usuários. |"
+    templates = PACKAGE / "templates"
+    usage = ""
+    if "gui" in active and version >= 23:
+        usage = (templates / "component-usage.md").read_text(encoding="utf-8").rstrip() + "\n\n"
+
+    def render_usage(template):
+        return template.replace("{{component_usage}}\n\n", usage)
+
     out = {}
     for name, rules in documents.items():
-        template = (PACKAGE / "templates" / name).read_text(encoding="utf-8")
+        template = render_usage((templates / name).read_text(encoding="utf-8"))
         lines = []
         for rule in rules:
             severity = "required" if rule["required"] else "recommended"
@@ -166,13 +174,12 @@ def draft(active, version=VERSION, components=()):
                       .replace("\n{{component_index}}\n\n", f"\n{index}\n\n" if index else "")
                      .replace("{{decisions}}", "\n".join(lines)))
     if selected:
-        templates = PACKAGE / "templates"
         default_template = (templates / "component.md").read_text(encoding="utf-8")
         for name in selected:
             custom_template = templates / name
             template = custom_template.read_text(encoding="utf-8") if custom_template.is_file() else default_template
             rule_ids = ", ".join(f'`{rule["id"]}`' for rule in available[name])
-            out[name] = (template.replace("{{title}}", ruleset["components"][Path(name).stem])
+            out[name] = (render_usage(template).replace("{{title}}", ruleset["components"][Path(name).stem])
                          .replace("{{rule_ids}}", rule_ids))
     return out
 

@@ -27,6 +27,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Registre os destinos após salvar, cancelar ou fechar, a proteção de itens pendentes e o descarte pela revisão vigente. Indique como recuperar filtros, ordenação, página, marcas elegíveis, posição e foco. Defina o foco quando o acionador desaparecer. Se a atualização falhar após gravação confirmada, registre como comunicar os dois resultados e retentar somente a consulta. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

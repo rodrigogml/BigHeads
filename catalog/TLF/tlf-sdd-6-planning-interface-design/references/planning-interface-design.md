@@ -34,6 +34,7 @@ Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
 
 - `docs-tlf/planning/interaction-surfaces.md` para IDs e decisões por superfície.
 - `docs-tlf/interaction-standards/gui.md` e o catálogo de layouts da fundação, quando indicado, para as composições compartilhadas aplicáveis à feature.
+- Para componentes reutilizáveis de GUI, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `gui.md` ou nas fichas de `components/` ali vinculadas. Compare as capacidades e os exemplos com a biblioteca adotada. Quando houver mudança compartilhada, consulte também `Impacto em componentes compartilhados` no plano.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - `docs-tlf/planning/<feature-short-name>/contracts/*.md` e `data-model.md` para contratos e dados.
 - Telas, componentes, rotas, menus, comandos e handlers existentes no escopo.
@@ -80,7 +81,7 @@ Para cada `INT-*`, detalhe:
 - Navegação, hierarquia de conteúdo, dados exibidos, ações, transições, validações e feedback.
 - Estados `initial`, `loading`, `empty`, `ready`, `processing`, `success`, `validation-error`, `remote-error`, `offline`, `access-denied` e `partial-stale`. Registre a apresentação, as ações e a transição de saída. Para estados inaplicáveis, use `N/A — motivo`.
 - Responsividade e adaptação, métodos de entrada, acessibilidade e localização.
-- Componentes e tokens reutilizados ou novos e a origem do design system.
+- Componentes e tokens reutilizados ou novos e a origem do design system. Para componentes compartilhados de GUI, em `Components and Design System`, vincule a ficha aplicável e identifique a capacidade consumida, a configuração e o efeito esperado neste `INT-*`. Quando faltar o manual, registre a fonte disponível e a lacuna para o SDD Interaction Standards. Distinga uma capacidade planejada de uma API comprovada.
 - Layout compartilhado, quando aplicável. Em `Shared Layout`, vincule a ficha pelo identificador estável, por exemplo, `[Área de revisão](../../interaction-standards/components/layouts.md#area-de-revisao)`. Registre neste `INT-*` o conteúdo das regiões, os estados, a adaptação e as variações da feature. Em uma composição própria da feature ou sem catálogo compartilhado, omita o campo e descreva a composição no detalhe da interação.
 - Integrações, operações e campos consumidos, telemetria e exclusões de dados sensíveis. Aponte o contrato técnico para definições e payloads completos.
 - Necessidade e localização do wireframe e vínculo com stories, requisitos, critérios de sucesso e contratos.
@@ -88,6 +89,8 @@ Para cada `INT-*`, detalhe:
 Use [interfaces gráficas](graphical-ui.md) para web, mobile e desktop, e [CLI e TUI](cli-tui.md) para terminal. Aplique [rastreabilidade](traceability.md) a todas as superfícies e interações. Na tabela `Traceability`, cada interação deve mapear para pelo menos uma story ou requisito funcional e para o contrato pertinente quando houver consumo externo.
 
 Se a feature exigir um novo layout compartilhado ou uma mudança material num contrato aprovado, encaminhe a necessidade ao SDD Interaction Standards, com as superfícies, as razões e o impacto da mudança. O catálogo é insumo de leitura. Use `needs_creator` se faltar uma decisão indispensável para especificar o recorte.
+
+Quando houver [impacto compartilhado](../../tlf-sdd-interaction-standards/references/component-impact.md), relacione os consumidores do plano aos `INT-*` desta feature, inclusive usos indiretos por composição. Registre o que muda e o que deve permanecer estável em cada interação. Encaminhe consumidores ou incompatibilidades descobertos ao SDD Planning Plan e indique os exemplos afetados ao SDD Interaction Standards. Preserve o plano, o manual e as especificações das demais features.
 
 ## Etapa 6 — Wireframes
 
@@ -111,6 +114,7 @@ Além da validação estrutural, confira semanticamente:
 - Cada item de inventário tem detalhe e rastreabilidade consistente, e os IDs `SURF-*` correspondem ao catálogo.
 - Todos os estados canônicos foram definidos ou têm justificativa, e as regras de acessibilidade, entrada, responsividade e localização são verificáveis.
 - Cada vínculo em `Shared Layout` aponta para a ficha aplicável no catálogo do projeto. As regiões, os estados e as variações declarados para a interação são coerentes com a ficha.
+- Os usos compartilhados no recorte estão coerentes com a capacidade documentada e a mudança planejada. Lacunas de documentação e dependências de migração têm encaminhamento.
 - Cada wireframe obrigatório realmente existe como diagrama ou arquivo e está associado à interação certa.
 - As decisões respeitam spec, plano, constituição e contratos. Os links para insumos e artefatos apontam para arquivos conferidos.
 - A especificação está livre de `TODO`, placeholders e `[NEEDS CLARIFICATION]` e o `Validation Summary` corresponde à revisão.

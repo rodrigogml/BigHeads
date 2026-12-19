@@ -26,6 +26,7 @@ Consulte, quando pertinentes e disponíveis:
 - `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` para interações, inclusive quando o plano indicar Interface Design como `REQUIRED`.
 - Para comunicação afetada, consulte a seção própria do plano e os [padrões de interação](../../tlf-sdd-interaction-standards/references/foundation.md) em `docs-tlf/interaction-standards/`. Nos domínios pertinentes, confira a referência às regras efetivas, incluindo as de relatórios, e-mails e notificações. Encaminhe lacunas de fundação ao SDD Interaction Standards. Registre ausência no legado como lacuna documental.
 - Para ícones no recorte, confira `iconography.md`, as chaves referenciadas, os contextos e as variantes de uso e trate divergências como lacunas de interação.
+- Para [componentes compartilhados](interface.md#componentes-compartilhados), consulte `docs-tlf/interaction-standards/gui.md`, as fichas de `components/` ali vinculadas, as interações consumidoras e, quando houver mudança compartilhada, a seção `Impacto em componentes compartilhados` do plano. Selecione os critérios pertinentes ao domínio e à etapa.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - Para mudanças que afetem a persistência, selecione as perguntas de [persistência e integridade](requirements.md#persistência-e-integridade) pertinentes ao domínio escolhido. Confronte a spec com a política aprovada, o plano, o modelo de dados, as decisões arquiteturais (ADRs) e os cenários de validação aplicáveis. Consulte `research.md` e `quickstart.md` da feature quando pertinentes. Confira a cobertura pelas tarefas quando já existirem. Avalie o que a etapa exige, sem impor uma tecnologia ou tratar uma recomendação como obrigatória.
 - Se a feature exigir ou discutir [unicidade de nomes](requirements.md#unicidade-de-nomes), selecione os critérios pertinentes ao campo e à operação. Use exemplos da spec para detalhar os itens de integridade, evitando perguntas duplicadas. Encaminhe dúvidas sobre homônimos e equivalência ao SDD Specification Clarify.
@@ -79,6 +80,8 @@ Preserve os marcadores literais e o dono no próprio item, para que os responsá
 |----------|---------|
 | `[Ambiguity]` ou `[Conflict]` funcional | SDD Specification Clarify, com indicação do requisito a esclarecer na spec. |
 | Decisão técnica, arquitetura ou contrato ausente ou divergente | SDD Planning Plan, com a decisão necessária. |
+| Impacto sobre consumidores ou compatibilidade sem decisão | SDD Planning Plan, com a capacidade afetada e os usos a avaliar. |
+| Lacuna no padrão compartilhado ou no manual de uso do componente | SDD Interaction Standards, com a ficha, o exemplo ou a decisão a rever. |
 | `[Gap]` de tela, comando, estado, acessibilidade ou rastreabilidade da interação | SDD Planning Interface Design, com a alteração esperada no contrato de interação. |
 | `[Gap]` de requisito a ser especificado no backlog | Create Tasks, com ação explícita de definir ou especificar o requisito, referenciando o `CHK`. |
 | `{humano}` em aberto | Responsável pela decisão de produto, risco ou outra área pertinente. |

@@ -27,6 +27,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Registre as verificações antes de gravar, o processamento, a confirmação de sucesso e a recuperação após falha, conflito ou resultado incerto. Indique como vincular o descarte à revisão atual, preservar o rascunho ao continuar editando e concluir ou cancelar a operação. Registre o destino e, quando aplicável, a recuperação de filtro, página, posição e foco no retorno. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

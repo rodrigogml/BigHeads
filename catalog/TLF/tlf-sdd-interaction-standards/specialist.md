@@ -17,6 +17,7 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 - Ambos os trabalhos — Leia [contratos comuns de mensagens e campos](references/fundamental-components.md) para definição ou auditoria dos componentes fundamentais a partir da v5.
 - Ambos os trabalhos — Leia [tipos de botão](references/buttons.md) ao definir ou auditar os botões gerais de uma GUI a partir da v6.
 - Ambos os trabalhos — Leia o [índice de componentes da GUI](references/basic-components.md) e siga os contratos dos componentes usados ou previstos. A partir da v8, registre e audite as capacidades dos componentes detalhados nos destinos canônicos.
+- Ambos os trabalhos — Para componentes reutilizáveis, consulte o [manual de uso](references/component-usage.md). Em mudanças compartilhadas, aplique também a [análise de impacto](references/component-impact.md). Respeite a versão e as decisões adotadas pelo projeto.
 - Ambos os trabalhos — Leia [iconografia](references/iconography.md) para registrar a aplicabilidade, o inventário e a política técnica, ou verificar seu cumprimento.
 - `define-interaction-standards` — Use a referência da fundação e os [templates](templates/foundation.md) para registrar as regras do projeto.
 - `audit-interaction-standards` — Leia [auditoria de interações](references/audit.md) para avaliar evidências e entregar o relatório.

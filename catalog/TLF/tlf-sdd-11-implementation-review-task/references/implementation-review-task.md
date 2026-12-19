@@ -45,6 +45,10 @@ Para trabalho provavelmente concluído mas ainda pendente, registre a marca atua
 
 Cruze `SURF-*` e `INT-*` das fontes aplicáveis com as tarefas e suas evidências. Verifique estados, form factors, métodos de entrada e acessibilidade para UI gráfica. Para CLI/TUI, confira as evidências exigidas de comandos, ajuda, saída, códigos e modo não interativo. Um componente ou comando existente sustenta a presença da implementação. Para confirmar a interação como concluída, exija também evidência dos critérios declarados. Quando o contrato for insuficiente, encaminhe ao SDD Planning Interface Design. Se o projeto for headless ou a interface não se aplicar, registre o motivo.
 
+Para alterações em componentes compartilhados de GUI, confronte a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) disponível no plano, os consumidores diretos e indiretos identificáveis no código e as tarefas referenciadas. Confira as evidências de compatibilidade, migração e regressão por capacidade e consumidor afetado. Compare o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `docs-tlf/interaction-standards/gui.md` e nas fichas vinculadas com a API pública entregue e os resultados dos exemplos. Uma demonstração isolada comprova apenas o caso demonstrado.
+
+Em `Cobertura de Interfaces`, indique consumidores e capacidades com evidência atual ou pendente. Registre omissões e divergências em `Possíveis Inconsistências`, com a fonte e o responsável. Encaminhe a manutenção das fichas ao SDD Interaction Standards e preserve as marcações e as métricas do backlog.
+
 ## 4. Verificar dependências e priorizar
 
 Leia `Ref:`, dependências entre tarefas e fases, matriz de dependências e bloqueios entre serviços. Informe a causa e a ação necessária para desbloquear. Reconcile o status registrado com o andamento real das dependências. Sinalize dependências indefinidas, ciclos ou bloqueios aparentes cuja conclusão ainda precise de evidência.

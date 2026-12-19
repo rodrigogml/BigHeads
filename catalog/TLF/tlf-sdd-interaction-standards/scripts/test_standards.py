@@ -44,8 +44,8 @@ class InteractionStandardsTest(unittest.TestCase):
         return {"channel": channel, "rule_id": rule, "location": "fixture.txt", "state": result,
                 "evidence": evidence, **fields}
 
-    def all_checks(self, channel, iconography_applies=False):
-        rules = standards.documents_for(standards.catalog(standards.VERSION), [channel])
+    def all_checks(self, channel, iconography_applies=False, version=standards.VERSION):
+        rules = standards.documents_for(standards.catalog(version), [channel])
         return [self.check(channel, rule["id"]) for name, document in rules.items() for rule in document
                 if not rule.get("component")
                 and (name != standards.ICONOGRAPHY or iconography_applies or rule["id"] == "iconography.scope")]
@@ -270,7 +270,7 @@ class InteractionStandardsTest(unittest.TestCase):
         for name, contents in self.textual_documents(["gui"], version=15).items():
             (self.curated / name).write_text(contents, encoding="utf-8")
         snapshot = self.files()
-        old_checks = [check for check in self.all_checks("gui") if check["rule_id"] != rule]
+        old_checks = self.all_checks("gui", version=15)
         regular = standards.audit(self.root, {**payload, "require_clarity": False, "checks": old_checks}, save=False)
         self.assertEqual(regular["blocking_count"], 0)
         self.assertNotIn(rule, regular["audit_report"])
@@ -523,7 +523,8 @@ class InteractionStandardsTest(unittest.TestCase):
         draft = standards.draft(channels)
         gui_rows = [line for line in draft["gui.md"].splitlines()
                     if line.startswith(("| gui.field-presentation |", "| gui.regional-selectors |",
-                                        "| gui.text-input |", "| gui.button-types |", "| gui.loading |"))]
+                                        "| gui.text-input |", "| gui.button-types |", "| gui.loading |",
+                                        "| gui.component-usage |", "| gui.component-impact |"))]
         basic_prefixes = tuple(f"| {rule} |" for rule in BASIC_COMPONENT_RULES)
         component_prefixes = tuple(f"| {rule['id']} |" for rule in standards.catalog(standards.VERSION)["rules"]
                                    if rule.get("component") and rule["id"] != "gui.text-input")
@@ -1308,7 +1309,8 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual(initial["catalog_version"], 21)
         snapshot = self.files()
 
-        updated = self.textual_documents(channels)["foundation.md"]
+        current = self.textual_documents(channels)
+        updated = current["foundation.md"]
         heading = "\n## Validação e formatação de dados estruturados\n"
         before, _, matrix = updated.partition(heading)
         separator = "|---|---|---|---|---|---|---|\n"
@@ -1316,14 +1318,17 @@ class InteractionStandardsTest(unittest.TestCase):
                "Três dígitos e uma letra | `001-A` | Rejeitar `001-AA` e preservar o rascunho. |\n")
         self.assertIn(separator, matrix)
         updated = before + heading + matrix.replace(separator, separator + row, 1)
-        result = self.publish({"foundation.md": updated}, initial["revision"])
+        result = self.publish({"foundation.md": updated, "gui.md": current["gui.md"]}, initial["revision"])
         self.assertEqual(result["catalog_version"], standards.VERSION)
         self.assertEqual(standards.validate(self.root), result)
         self.assertEqual(set(result["artifact_paths"]), set(initial["artifact_paths"]))
         self.assertIn(row, (self.curated / "foundation.md").read_text(encoding="utf-8"))
         published = self.files()
-        for path in set(initial["artifact_paths"]) - {(standards.BASE / "foundation.md").as_posix()}:
-            self.assertEqual(published[path], snapshot[path], path)
+        for path in initial["artifact_paths"]:
+            if Path(path).name not in {"foundation.md", "gui.md"}:
+                self.assertEqual(published[path], snapshot[path], path)
+        for code, prior in initial["decisions"]["gui.md"].items():
+            self.assertEqual(result["decisions"]["gui.md"][code], prior)
         decision = result["decisions"]["foundation.md"][rule]
         self.assertNotEqual(decision, initial["decisions"]["foundation.md"][rule])
 
@@ -1338,6 +1343,90 @@ class InteractionStandardsTest(unittest.TestCase):
         self.assertEqual((finding["channel"], finding["rule_id"], finding["state"], finding["evidence"]),
                          ("gui", rule, "nonconforming", evidence))
         self.assertEqual(finding["recommendation"], decision["verification"])
+
+    def test_v23_embeds_one_usage_guide_in_every_gui_contract_without_extra_files(self):
+        previous, current = standards.catalog(22), standards.catalog(23)
+        self.assertEqual(current["components"], previous["components"])
+        self.assertEqual(current["rules"][:-2], previous["rules"])
+        self.assertEqual([item["id"] for item in current["rules"][-2:]],
+                         ["gui.component-usage", "gui.component-impact"])
+        selected = tuple(current["components"])
+        old = standards.draft(["gui"], version=22, components=selected)
+        draft = standards.draft(["gui"], version=23, components=selected)
+        self.assertEqual(set(draft), set(old))
+        heading = "## Manual de uso"
+        for name, content in draft.items():
+            with self.subTest(document=name):
+                self.assertNotIn("{{component_usage}}", content + old[name])
+                self.assertNotIn(heading, old[name])
+                if name == "components/layouts.md":
+                    self.assertEqual(content.count("#### Integração e exemplos"), 1)
+                    self.assertNotIn(heading, content)
+                elif name == "gui.md" or name.startswith("components/"):
+                    self.assertEqual(content.count(heading), 1)
+                    self.assertIn("#### API pública", content)
+                    self.assertIn("#### Exemplos e variantes", content)
+                    self.assertIn("#### Acessibilidade e evidências", content)
+                    if name.startswith("components/"):
+                        self.assertLess(content.index(heading), content.index("## Capacidades"))
+                else:
+                    self.assertNotIn(heading, content)
+        simple = standards.draft(["gui"], version=23)
+        self.assertIn(heading, simple["gui.md"])
+        self.assertFalse(any(name.startswith("components/") for name in simple))
+        other = standards.draft(["console", "reports", "emails", "notifications"], version=23)
+        self.assertNotIn(heading, "".join(other.values()))
+        self.assertNotIn("gui.component-", "".join(other.values()))
+
+    def test_v23_upgrade_retains_component_evidence_and_requires_both_gui_decisions(self):
+        table = "components/data-table.md"
+        existing = self.textual_documents(["gui"], version=22, components=("data-table",))
+        existing[table] = existing[table].replace("Demonstração registrada.", "Teste de seleção por teclado.")
+        for name, content in existing.items():
+            path = self.curated / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        initial = standards.validate(self.root)
+        self.assertEqual(initial["catalog_version"], 22)
+        snapshot = self.files()
+        current = self.textual_documents(["gui"], components=("data-table",))
+        with self.assertRaisesRegex(ValueError, "gui.component-impact, gui.component-usage"):
+            self.publish({"foundation.md": current["foundation.md"]}, initial["revision"])
+        self.assertEqual(self.files(), snapshot)
+        guide = current[table].split("## Manual de uso", 1)[1].split("## Capacidades", 1)[0]
+        guide = guide.replace("[Nome público do componente]", "Tabela")
+        updated = existing[table].replace("## Capacidades", "## Manual de uso" + guide + "## Capacidades")
+        result = self.publish({"foundation.md": current["foundation.md"], "gui.md": current["gui.md"],
+                               table: updated}, initial["revision"])
+        self.assertEqual(standards.validate(self.root), result)
+        self.assertEqual(result["catalog_version"], standards.VERSION)
+        self.assertEqual(result["artifact_paths"], initial["artifact_paths"])
+        self.assertEqual(result["component_capabilities"], initial["component_capabilities"])
+        self.assertIn("### Tabela", (self.curated / table).read_text(encoding="utf-8"))
+
+    def test_v23_distinguishes_stale_example_and_unverified_indirect_consumer(self):
+        documents = self.textual_documents(["gui"], components=("data-table",))
+        documents["gui.md"] += ("\n| gui.component-impact | gui | SURF-SELETOR | required | "
+                                "Preserve a seleção única. | Verifique a tabela no seletor. | Contrato aprovado |\n")
+        self.publish(documents)
+        snapshot = self.files()
+        checks = []
+        for surface in ("SURF-LISTA", "SURF-SELETOR"):
+            for check in self.all_checks("gui"):
+                if surface == "SURF-SELETOR" and check["rule_id"] == "gui.component-impact":
+                    continue
+                if surface == "SURF-LISTA" and check["rule_id"] == "gui.component-usage":
+                    check.update(state="nonconforming", evidence="O exemplo usa uma opção removida.")
+                checks.append(dict(check, surface=surface))
+            checks.append(self.check("gui", "gui.data-table", capability="contrato", surface=surface))
+        report = standards.audit(self.root, {"scope": "Mudança da seleção na tabela", "channels": ["gui"],
+            "surfaces": {"gui": ["SURF-LISTA", "SURF-SELETOR"]}, "checks": checks}, save=False)
+        self.assertEqual(report["blocking_count"], 1)
+        self.assertEqual([(item["rule_id"], item["state"], item["blocking"]) for item in report["findings"]],
+                         [("gui.component-usage", "nonconforming", False),
+                          ("gui.component-impact", "unverified", True)])
+        self.assertIn("SURF-SELETOR", report["findings"][1]["location"])
+        self.assertEqual(self.files(), snapshot)
 
     def test_v8_draft_routes_only_selected_gui_components(self):
         draft = standards.draft(["gui"], components=("data-table", "form"))

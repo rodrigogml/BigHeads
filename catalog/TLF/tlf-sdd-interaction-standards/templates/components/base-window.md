@@ -29,6 +29,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Registre as variantes adotadas para apresentação, tamanho, alternância, movimentação, atalhos e recuperação. Vincule os padrões visuais ao catálogo de layouts do projeto e as regras da feature à sua especificação de interface. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

@@ -29,6 +29,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Vincule o resumo às mensagens nos campos. Registre a quantidade inicial, Mostrar todos, o primeiro alvo de foco, como revelar o campo escolhido e o destino se ele deixar de existir. Inclua os problemas gerais e a preservação dos rascunhos. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

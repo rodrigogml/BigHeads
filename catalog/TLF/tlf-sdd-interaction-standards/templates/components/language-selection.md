@@ -25,6 +25,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Defina a recuperação para falha de preparo, gravação recusada ou incerta, preferência salva ainda sem aplicação, armazenamento indisponível e resposta superada. Registre como reconciliar a preferência e qual mensagem ou ação a pessoa recebe. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

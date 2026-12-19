@@ -25,6 +25,8 @@ Regras relacionadas no catálogo. {{rule_ids}}.
 
 <!-- Para detalhes, registre como a identidade do item é preservada e vincule a apresentação em espaço amplo e reduzido à ficha de layout aplicável. Indique como recuperar critérios, página, posição, seleção e foco ao voltar, inclusive quando o alvo de origem estiver indisponível. -->
 
+{{component_usage}}
+
 ## Capacidades
 
 | Regra | ID da capacidade | Estado observado | Decisão efetiva | Verificação | Evidência ou justificativa |

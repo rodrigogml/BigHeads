@@ -38,6 +38,18 @@ Itens exemplo para validar a qualidade do contrato técnico de superfícies huma
 - Componentes e tokens reutilizados ou novos apontam para o design system correto? [Rastreabilidade]
 - Cache, stale data, atualização otimista e falhas remotas têm comportamento de interface definido? [Cobertura]
 
+## Componentes compartilhados
+
+Use as referências de [uso](../../tlf-sdd-interaction-standards/references/component-usage.md) e [impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) para escolher perguntas. Cite as fontes do projeto. Em caso de simples reutilização, confira a adequação ao contrato vigente. Reserve a análise de impacto para mudanças compartilhadas.
+
+- A interação identifica o componente, a capacidade usada e a fonte do contrato público? [Rastreabilidade]
+- Quando o uso previsto requer uma mudança, o plano explica por que evoluir o componente, criar uma especialização ou adotar outro? [Clareza]
+- A ficha distingue recursos disponíveis e comprovados de comportamentos planejados ou ainda sem evidência? [Clareza]
+- O exemplo de uso indica configuração mínima e resultado observável, com uma variante quando ela esclarece outro comportamento? [Mensurabilidade]
+- O plano identifica consumidores diretos e indiretos, inclusive em outras funcionalidades, e registra os limites do levantamento? [Cobertura]
+- A comparação entre o comportamento atual e o proposto sustenta a conclusão sobre compatibilidade e, se houver quebra, define como migrar os consumidores? [Consistência]
+- Estão identificados os exemplos e contratos a atualizar e os cenários de regressão com resultado esperado para os usos afetados? [Completude]
+
 ## Wireframes e Rastreabilidade
 
 - Toda interação que exige wireframe possui artefato coerente com o texto? [Completude]

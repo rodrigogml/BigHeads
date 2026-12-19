@@ -99,6 +99,15 @@ Mapeie cada superfície `FULL` ou `PARTIAL` e todo `INT-*` aplicável para pelo 
 - Renderização nos form factors e evidência de inspeção visual em UI gráfica.
 - Ajuda, stdout, stderr, exit codes e modo não interativo em CLI/TUI, quando aplicáveis.
 
+### Componentes compartilhados
+
+Para reutilizar um componente, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `docs-tlf/interaction-standards/gui.md` ou na ficha de `components/` vinculada ali. Vincule em `Ref:` a fonte disponível, a capacidade usada e os `INT-*` aplicáveis, preservando a referência ao requisito. Para uso coberto pelo contrato atual, planeje a integração e a verificação da interação consumidora.
+
+Ao criar, alterar, substituir ou remover um componente compartilhado, siga a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) e cite em `Ref:` a decisão em `Impacto em componentes compartilhados` do plano ou a fonte equivalente disponível.
+
+- Planeje uma vez a alteração comum. Relacione às tarefas os consumidores diretos e indiretos afetados. Em caso de quebra, explicite dependências e ordem de migração. Registre consumidores fora do escopo e o encaminhamento necessário, sem ampliar a autorização de execução.
+- Inclua testes de regressão com resultado esperado por uso afetado. Agrupe apenas usos com o mesmo impacto e a mesma verificação, justificando a equivalência e mantendo os vínculos. Preveja a verificação dos exemplos e demonstrações aplicáveis e encaminhe a criação ou revisão da ficha ao SDD Interaction Standards, com as evidências a reunir após a implementação.
+
 ### Dependências e sincronização
 
 Represente a ordem efetiva de execução na Matriz de Dependências. Use IDs existentes e confira dependências entre fases e tarefas. Uma pendência não resolvida deve aparecer antes das tarefas que dependem dela. Corrija ciclos ou lacunas de sequência antes de concluir.

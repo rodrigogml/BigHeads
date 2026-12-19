@@ -68,6 +68,7 @@ Apontar:
 - Requisitos não funcionais não refletidos em tasks: performance, security, observability.
 - Edge cases da spec sem tarefa correspondente.
 - Gaps de checklist não consumidos pelo backlog.
+- Para mudanças compartilhadas, rastrear a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) até as tarefas de alteração, migração, atualização do manual e regressão aplicáveis. Conferir os consumidores diretos e indiretos, os agrupamentos justificados e o encaminhamento dos usos fora do escopo. Apontar limites do levantamento quando faltarem evidências.
 - Para cada regra de persistência afetada, rastrear o requisito pelo plano, pelo modelo de dados aplicável e pelas tarefas. Conferir a camada responsável, a garantia prevista e as verificações planejadas. Ao mudar uma restrição, conferir a cobertura do tratamento dos dados existentes.
 - Quando aplicável, procurar cenários com resultados observáveis para gravações concorrentes, conflitos de integridade e falha parcial. Verificar se descrevem o estado final esperado dos dados e a recuperação prevista, sem executar os testes.
 - Para nomes únicos, verificar se as tarefas cobrem edição do próprio registro, duplicação, mudança de escopo, reativação, restauração e conflitos dentro do lote de importação conforme o recorte. Ao adotar ou alterar a comparação, conferir se o plano prevê identificar colisões e obter a decisão do responsável antes de recomendar a migração.
@@ -83,6 +84,7 @@ Apontar:
 - **Drift de terminologia**: mesmo conceito nomeado de forma diferente entre artefatos, por exemplo "cliente" na spec, "customer" no plan e "user" nas tasks.
 - Entidades referenciadas no plan ausentes na spec, ou vice-versa.
 - Contradições de ordenação de tasks, como tasks de integração antes de setup sem nota de dependência.
+- Confrontar a compatibilidade declarada com os usos documentados. Por exemplo, uma alteração de valor padrão pode mudar o comportamento de quem omite a propriedade. Em caso de quebra, conferir se a ordem das tarefas preserva os consumidores até a migração prevista.
 - Requisitos conflitantes, por exemplo uma seção requer Next.js e outra especifica Vue.
 - State transitions na spec divergentes do data model no plan.
 - Confrontar as garantias de integridade exigidas com o mecanismo previsto no modelo e nas tarefas. Por exemplo, se duas gravações concorrentes disputam a mesma chave, uma consulta prévia isolada não oferece a garantia atômica de unicidade.
@@ -132,6 +134,7 @@ Apontar:
 - Verificar wireframe obrigatório e coerência com o texto, que permanece fonte de verdade.
 - Comparar campos e operações consumidos contra `contracts/*.md`.
 - Verificar rastreabilidade `INT-* -> Story/FR -> Contract -> Task`.
+- Comparar cada capacidade consumida com a ficha e os exemplos do [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md). Distinguir o contrato atual da evolução planejada. Conferir os resultados esperados das regressões sem tratar exemplos ou tarefas previstas como prova de execução. Encaminhar divergências da ficha ao SDD Interaction Standards.
 - Verificar se tasks planejam testes, dados reais, inspeção visual ou contrato CLI/TUI conforme aplicável.
 - Se um conflito de integridade atingir o usuário, conferir no contrato e na interação a orientação para recuperação, sem expor detalhes internos ou dados de outro registro.
 - Para duplicidade de nome em formulário, conferir se a interação vincula o erro ao campo e preserva o rascunho para correção, inclusive após uma indicação preliminar de disponibilidade.

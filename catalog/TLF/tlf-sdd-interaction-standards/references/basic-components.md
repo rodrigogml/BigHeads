@@ -4,6 +4,8 @@ Use este índice para definir e auditar controles básicos, compostos e o Picker
 
 Para conferir o comportamento efetivo de um componente, consulte o design system, a implementação, as superfícies e os testes do projeto consumidor em escopo. A definição e a auditoria registram seus resultados nos destinos curados daquele projeto.
 
+Antes de criar uma variante, consulte o [manual de uso](component-usage.md) e procure uma configuração ou composição pública que atenda ao caso. Para mudanças no contrato ou no comportamento compartilhado, siga a [análise de impacto](component-impact.md).
+
 ## Controles simples
 
 - **Tooltip (`gui.tooltip`).** Use texto curto e complementar. O controle conserva seu nome e as instruções de correção ficam na interação. Defina gatilhos e fechamento para os meios suportados. Na referência, o ponteiro estacionário abre a dica após 1 s. Movimento reinicia a espera e sair do alvo fecha a dica. Quando habilitado, o toque longo abre após 500 ms e mantém a dica por até 1,5 s após soltar. Movimento acima de 10 px, rolagem, cancelamento ou perda da janela interrompem o gesto. O foco por teclado preserva o nome acessível e `Escape` fecha a dica aberta quando o menu não detém a tecla. A soltura após um toque longo informativo preserva a ação para um acionamento deliberado. Verifique identificação com a dica fechada e reproduza a sequência por dispositivo.

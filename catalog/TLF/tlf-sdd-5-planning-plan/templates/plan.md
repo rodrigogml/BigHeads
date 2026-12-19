@@ -27,6 +27,16 @@
 |------------|------------------|---------------------|-------------------|-------|
 | SURF-WEB-ADMIN | FULL/PARTIAL/DEFERRED/N/A | [language, framework and runtime] | [real path] | [design system or constraints] |
 
+## Impacto em componentes compartilhados
+
+<!-- Omita esta seção se a feature não criar, alterar, substituir ou remover um componente compartilhado de GUI. Agrupe apenas consumidores com o mesmo impacto e verificação. -->
+
+| Componente e capacidade | Consumidores e evidência | Compatibilidade e decisão | Manual e regressões |
+|---|---|---|---|
+| [Origem, identidade pública, capacidade e mudança] | [Uso direto ou indireto, caminho, SURF-* e INT-* existentes ou jornada] | [Antes e depois, compatibilidade, migração ou encaminhamento] | [Ficha e exemplos afetados, teste e resultado esperado] |
+
+<!-- Registre os limites da busca e o que falta confirmar. Não atribua IDs futuros às interações. -->
+
 ## Comunicação com o usuário
 
 | Canal | Situação | Recorte |
