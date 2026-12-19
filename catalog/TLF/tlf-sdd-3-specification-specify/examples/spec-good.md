@@ -53,7 +53,7 @@ Usuário recebe o email, clica no link e define nova senha. Após sucesso, todas
 ### Edge Cases
 
 - What happens when o serviço de email está indisponível no momento da solicitação?
-- How does system handle concurrent requests do mesmo usuário em janelas diferentes?
+- Se duas janelas enviarem novas senhas diferentes ao mesmo tempo com o mesmo link válido, apenas uma redefinição será concluída. A outra tentativa será recusada por uso anterior do link e a senha da operação confirmada permanecerá válida (FR-002).
 - What happens when a conta foi deletada entre a emissão do link e a tentativa de uso?
 
 ## Requirements

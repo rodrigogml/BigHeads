@@ -59,6 +59,8 @@ Do not include frameworks, languages, routes, components or implementation detai
 
 ### Edge Cases
 
+<!-- Se outra ação puder alterar o resultado da jornada, descreva o efeito esperado de cada tentativa e o estado final conforme as regras do projeto. -->
+
 - What happens when [condição de contorno]?
 - How does system handle [cenário de erro]?
 

@@ -76,6 +76,8 @@ Antes de propor um componente de GUI, consulte o [manual de uso](../../tlf-sdd-i
 
 Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
 
+Quando operações puderem interferir entre si, consulte [operações concorrentes](concurrency.md). Parta do resultado exigido pela spec e confira o que a arquitetura já garante. Avalie alternativas apenas para as lacunas relevantes. Se faltar uma decisão sobre quais efeitos o negócio aceita, siga o tratamento de lacunas funcionais da Etapa 1.
+
 Para nomes únicos, siga a [referência de normalização e unicidade](name-uniqueness.md). Confira na spec a equivalência, o escopo, os estados participantes e as exceções. Encaminhe lacunas funcionais relevantes à clarificação antes de escolher o mecanismo de comparação. Avalie o impacto da política sobre os dados existentes.
 
 Se uma decisão de negócio no banco exigir exceção, vincule o ADR que registra escopo, justificativa, responsável, aprovação, efeitos, concorrência e testes. Se a governança aceitar esse formato, use uma seção `Decision N` de `research.md` como ADR. Quando faltar uma autorização indispensável, use `needs_creator`. Preserve os limites de curadoria e o bloqueio por violação de `MUST`.

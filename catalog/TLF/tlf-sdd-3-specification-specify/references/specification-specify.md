@@ -94,6 +94,16 @@ Escreva requisitos funcionais verificáveis sobre o comportamento esperado. Regi
 
 Use `[NEEDS CLARIFICATION: pergunta específica]` em ambiguidades críticas, com prioridade para escopo e cobertura de interfaces, depois segurança, UX e detalhes técnicos. Limite a spec a três marcadores.
 
+#### Operações concorrentes
+
+Ao analisar uma jornada, considere se outra ação pode mudar o resultado entre o início e a conclusão da operação. Procure indícios na descrição e nas fontes do projeto, como edições em sessões diferentes, uma importação durante o preenchimento ou duas solicitações que disputam o mesmo recurso. O número de usuários, por si só, não determina se há conflito. Se a sobreposição não afetar o comportamento esperado, dispense o tema na spec.
+
+Quando houver impacto, recupere a regra de negócio vigente. Em `Functional Requirements` e nos cenários pertinentes, descreva quais ações interferem entre si, o que cada participante pode observar e quais efeitos devem permanecer. Diferencie tentativas independentes da repetição do mesmo pedido. Reserve a escolha do mecanismo para o planejamento.
+
+Por exemplo, duas pessoas podem acrescentar observações ao mesmo atendimento. Se cada observação for uma contribuição independente, o cenário pode prever que ambas permaneçam. Se as duas pessoas revisarem uma única conclusão, o resultado depende de quem pode substituí-la e em quais condições.
+
+Quando as fontes deixarem uma decisão crítica em aberto, registre a dúvida dentro do limite de marcadores e siga a Etapa 5. Por exemplo, `[NEEDS CLARIFICATION: Se a conclusão mudar durante a revisão, em que condições a segunda pessoa poderá substituí-la?]`
+
 #### Unicidade de nomes
 
 Ao especificar um nome, identifique se o negócio admite repetições. Para nomes que precisam ser únicos, consulte a [política de normalização e unicidade](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) e proponha os padrões pertinentes ao projeto. Considere a possibilidade de homônimos e avalie separadamente nomes legais, códigos, identificadores, e-mails e nomes de usuário. Registre na spec as decisões funcionais e as exceções justificadas, sem incluir o link interno ou as escolhas de implementação.
@@ -117,7 +127,7 @@ Para features com runtime de longo prazo, explicite requisitos funcionais sobre 
 | Agendamento | `FR-NN-INFRA-SCHED`. Declarar modos disponíveis e modo padrão. A referência ilustra `autoSchedule` com `cron`, `wakeup`, `manual` ou `auto`. | Trabalho periódico ou agendado. |
 | Rotação de chaves | `FR-NN-INFRA-KEY`. Declarar a capacidade de versionar chaves e fazer rotação sem indisponibilidade. A referência ilustra `SESSION_ENCRYPTION_KEY` com `v1:<base64>` e `v2:<base64>`. | A feature criptografa dados persistentes. |
 | Renovação de tokens externos | `FR-NN-INFRA-REFRESH`. Declarar quando renovar e a janela de indisponibilidade tolerada. A referência ilustra renovação sob demanda combinada com verificação periódica a cada `X` minutos e janela `Y`. | A feature consome IdP, OAuth ou recurso com TTL. |
-| Exclusão mútua entre réplicas | `FR-NN-INFRA-LOCK`. Declarar a garantia de serialização sobre estado compartilhado. A referência ilustra `pg_try_advisory_xact_lock`, Redis lock ou `SELECT FOR UPDATE` como opções de implementação. | Implantação com múltiplas réplicas e estado compartilhado. |
+| Exclusão mútua entre réplicas | `FR-NN-INFRA-LOCK`. Delimitar quais operações exigem exclusividade, sobre qual recurso e o resultado esperado das tentativas concorrentes. A escolha de mecanismos como `pg_try_advisory_xact_lock`, Redis lock ou `SELECT FOR UPDATE` cabe ao planejamento. | A regra do projeto exige que apenas uma réplica por vez execute a operação sobre o mesmo recurso. |
 | Backup e restauração | `FR-NN-INFRA-BACKUP`. Declarar intervalo dos backups, retenção e recuperação testada. A referência ilustra snapshot a cada `X` horas, retenção de `Y` dias e teste associado a `RB-NNN`. | A feature persiste dados críticos. |
 | Idempotência | `FR-NN-INFRA-IDEMP`. Declarar qual repetição representa a mesma requisição, a janela e o escopo dessa garantia. A referência ilustra chave, TTL e escopo. | A feature admite repetição de requisições. |
 
