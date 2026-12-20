@@ -94,6 +94,24 @@ Escreva requisitos funcionais verificáveis sobre o comportamento esperado. Regi
 
 Use `[NEEDS CLARIFICATION: pergunta específica]` em ambiguidades críticas, com prioridade para escopo e cobertura de interfaces, depois segurança, UX e detalhes técnicos. Limite a spec a três marcadores.
 
+#### Permissões e autorização
+
+Quando o acesso afetar a jornada, consulte a política vigente e identifique quem pode fazer o quê, sobre quais dados e em quais condições. Considere pessoas, serviços e operações em nome de terceiros conforme o recorte. Se a operação for pública por decisão do projeto, delimite o conteúdo público no próprio requisito. Uma regra simples dispensa a criação de perfis ou de uma matriz.
+
+Em `Functional Requirements`, separe ações cujos direitos possam variar, como consultar, alterar, aprovar, imprimir e exportar. Verifique se o alcance depende da empresa, do estabelecimento, do departamento, da propriedade do registro, de um vínculo ou do estado do registro. Distinga os campos que o ator pode ler daqueles que pode alterar. Reaproveite definições existentes por referência.
+
+Se a comparação facilitar a leitura, organize as regras em uma **matriz de permissões** dentro da spec. Use os IDs dos requisitos e apenas as dimensões relevantes. O exemplo supõe uma política de atendimento restrita à unidade de trabalho.
+
+| Requisito | Ator | Operação | Dados e condições | Resultado esperado |
+|---|---|---|---|---|
+| FR-001 | Atendente | Consultar | Pedido da própria unidade | Exibir o pedido sem o custo interno. |
+| FR-002 | Atendente | Alterar | Pedido aberto da própria unidade | Permitir alterar apenas o endereço de entrega. |
+| FR-003 | Atendente | Exportar | Pedidos da própria unidade | Recusar a exportação, inclusive de pedidos que pode consultar. |
+
+Descreva nos cenários de aceite quais informações o ator pode obter, quais efeitos são admitidos e, quando houver restrições, o que acontece fora do escopo permitido. Considere os canais afetados e, quando pertinente, a perda de acesso entre abertura, confirmação e entrega do resultado. Especifique a disponibilidade da ação e o retorno esperado sem escolher controles visuais nem mecanismos técnicos.
+
+Para combinações ausentes da matriz, consulte a regra geral do projeto. A omissão, por si só, não define o acesso. Se uma lacuna ou um conflito entre regras mudar o aceite, registre a dúvida crítica dentro do limite de marcadores e siga a Etapa 5. Por exemplo, `[NEEDS CLARIFICATION: Quem perdeu o vínculo com a unidade pode baixar um relatório solicitado antes da transferência?]`
+
 #### Ciclo de vida dos registros
 
 Ao especificar uma jornada, verifique se o resultado depende da situação de um registro, de sua vigência ou do que acontece quando ele deixa de estar disponível. Use os termos e as decisões do projeto. Se o recorte não envolver essa distinção, dispense o tema. A existência de um cadastro, por si só, não implica ações de inativação, exclusão ou restauração.

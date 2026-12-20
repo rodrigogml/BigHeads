@@ -76,6 +76,8 @@ Antes de propor um componente de GUI, consulte o [manual de uso](../../tlf-sdd-i
 
 Quando a feature alterar a persistência, identifique os caminhos de gravação e a política aprovada. Avalie gatilhos, procedimentos e funções pelos efeitos que produzem. Diferencie mecanismos de integridade, como chaves estrangeiras e restrições de unicidade, de decisões de negócio, como autorizar uma transição de estado.
 
+Quando a feature definir, alterar ou depender de regras de acesso, consulte [permissões e autorização](authorization.md). Relacione os requisitos aos mecanismos existentes e aos pontos em que cada operação e entrega de dados precisa respeitar a decisão. Trate dúvidas sobre quem deve ter acesso como lacunas funcionais da Etapa 1.
+
 Quando a feature depender de mudanças de estado, vigência, conservação ou remoção de registros, consulte [ciclo de vida dos registros](record-lifecycle.md). Confira os efeitos previstos na spec sobre os vínculos e o histórico antes de escolher a representação técnica. Reaproveite garantias existentes que atendam ao recorte.
 
 Quando operações puderem interferir entre si, consulte [operações concorrentes](concurrency.md). Parta do resultado exigido pela spec e confira o que a arquitetura já garante. Avalie alternativas apenas para as lacunas relevantes. Se faltar uma decisão sobre quais efeitos o negócio aceita, siga o tratamento de lacunas funcionais da Etapa 1.
@@ -119,7 +121,7 @@ Quando a feature criar, alterar, substituir ou remover um componente compartilha
 
 ### Contratos de interface
 
-Para APIs, CLI, eventos e demais interfaces externas afetadas, use o [template de contratos](../templates/contracts.md). Separe os grupos de endpoints, comandos ou eventos em arquivos de `contracts/` e descreva entradas, saídas, autenticação, validações e erros aplicáveis. Ferramentas puramente internas que não exponham uma interface externa do recorte dispensam estes arquivos.
+Para APIs, CLI, eventos e demais interfaces externas afetadas, use o [template de contratos](../templates/contracts.md). Separe os grupos de endpoints, comandos ou eventos em arquivos de `contracts/` e descreva entradas, saídas, autenticação, autorização, validações e erros aplicáveis. Ferramentas puramente internas que não exponham uma interface externa do recorte dispensam estes arquivos.
 
 Quando houver conflito de integridade observável, defina como reconhecê-lo no contrato e qual recuperação é segura. Distinga recusa confirmada, falha parcial e resultado incerto quando aplicáveis. Exponha somente efeitos autorizados, sem revelar dados de outros registros ou detalhes internos do banco. Para o retorno à pessoa, aplique os [padrões de mensagem do canal](../../tlf-sdd-interaction-standards/references/fundamental-components.md#conflitos-de-integridade).
 

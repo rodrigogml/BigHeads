@@ -5,7 +5,12 @@ Contratos de interface externa (APIs, CLI, eventos). Um arquivo por grupo de end
 ## [Endpoint/Command/Event]
 
 **Method**: POST /api/v1/resource
-**Auth**: Required (JWT)
+
+**Authentication**: [Como a identidade é verificada, se exigida pelo projeto]
+
+**Authorization**: [Requisito e escopo da operação, incluindo os dados permitidos ou o alcance público previsto]
+
+<!-- Quando pertinente, indique nos campos de entrada e saída as restrições por ator e contexto. Descreva o resultado da recusa sem revelar dados protegidos. -->
 
 ### Request
 

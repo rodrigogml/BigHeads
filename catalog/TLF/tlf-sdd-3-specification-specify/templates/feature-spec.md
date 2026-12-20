@@ -68,6 +68,8 @@ Do not include frameworks, languages, routes, components or implementation detai
 
 ### Functional Requirements
 
+<!-- Quando o acesso afetar a jornada, vincule aos requisitos os atores, operações, dados, condições e resultados permitidos ou recusados. Use uma matriz de permissões apenas se facilitar a comparação. -->
+
 <!-- Para nomes únicos, declare o campo, o escopo, os estados que reservam o nome, a grafia exibida e as regras de equivalência. Inclua nos cenários de aceite exemplos de nomes equivalentes e distintos e o resultado esperado em caso de conflito. -->
 
 - **FR-001**: System MUST [capacidade específica]

@@ -15,3 +15,4 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 - `planning-plan` — Leia [normalização e unicidade de nomes](references/name-uniqueness.md) quando a feature definir, consumir ou alterar uma regra de unicidade de nomes.
 - `planning-plan` — Consulte [operações concorrentes](references/concurrency.md) quando a sobreposição de operações puder afetar uma garantia da feature.
 - `planning-plan` — Consulte [ciclo de vida dos registros](references/record-lifecycle.md) quando a feature depender de mudanças de estado, vigência, conservação ou remoção de registros e seus vínculos.
+- `planning-plan` — Consulte [permissões e autorização](references/authorization.md) quando a feature definir, alterar ou depender de uma regra de acesso a dados ou operações.
