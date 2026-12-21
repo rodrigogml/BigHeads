@@ -1,5 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"}
+  },
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -130,6 +133,94 @@
                 "impact_report": {"type": "string", "pattern": "\\S"}
               },
               "required": ["feature_short_name", "change_state", "impacts", "limitations", "impact_report"]
+            }
+          },
+          "required": ["status", "outcome", "outputs"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {"type": "string", "const": "completed"},
+            "outcome": {"type": "string", "const": "conformance_assessed"},
+            "outputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scope": {"$ref": "#/$defs/text"},
+                "assessed_version": {"$ref": "#/$defs/text"},
+                "checks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {"type": "string", "pattern": "^CONF-[0-9]{3,}$"},
+                          "criterion": {"$ref": "#/$defs/text"},
+                          "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+                          "target": {"$ref": "#/$defs/text"},
+                          "expected": {"$ref": "#/$defs/text"},
+                          "observed": {"$ref": "#/$defs/text"},
+                          "evidence": {"$ref": "#/$defs/text"},
+                          "classification": {"type": "string", "enum": ["nonconforming", "partial"]},
+                          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+                          "impact": {"$ref": "#/$defs/text"},
+                          "recommendation": {"$ref": "#/$defs/text"},
+                          "verification": {"$ref": "#/$defs/text"},
+                          "owner": {"$ref": "#/$defs/text"}
+                        },
+                        "required": ["id", "criterion", "sources", "target", "expected", "observed", "evidence", "classification", "severity", "impact", "recommendation", "verification", "owner"]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {"type": "string", "pattern": "^CONF-[0-9]{3,}$"},
+                          "criterion": {"$ref": "#/$defs/text"},
+                          "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+                          "target": {"$ref": "#/$defs/text"},
+                          "expected": {"$ref": "#/$defs/text"},
+                          "observed": {"$ref": "#/$defs/text"},
+                          "evidence": {"$ref": "#/$defs/text"},
+                          "classification": {"type": "string", "enum": ["unverified", "conflict"]},
+                          "severity": {"type": "null"},
+                          "impact": {"$ref": "#/$defs/text"},
+                          "recommendation": {"$ref": "#/$defs/text"},
+                          "verification": {"$ref": "#/$defs/text"},
+                          "owner": {"$ref": "#/$defs/text"}
+                        },
+                        "required": ["id", "criterion", "sources", "target", "expected", "observed", "evidence", "classification", "severity", "impact", "recommendation", "verification", "owner"]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {"type": "string", "pattern": "^CONF-[0-9]{3,}$"},
+                          "criterion": {"$ref": "#/$defs/text"},
+                          "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+                          "target": {"$ref": "#/$defs/text"},
+                          "expected": {"$ref": "#/$defs/text"},
+                          "observed": {"$ref": "#/$defs/text"},
+                          "evidence": {"$ref": "#/$defs/text"},
+                          "classification": {"type": "string", "enum": ["conforming", "not_applicable"]},
+                          "severity": {"type": "null"},
+                          "impact": {"type": "null"},
+                          "recommendation": {"type": "null"},
+                          "verification": {"type": "null"},
+                          "owner": {"type": "null"}
+                        },
+                        "required": ["id", "criterion", "sources", "target", "expected", "observed", "evidence", "classification", "severity", "impact", "recommendation", "verification", "owner"]
+                      }
+                    ]
+                  }
+                },
+                "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+                "conformance_report": {"$ref": "#/$defs/text"}
+              },
+              "required": ["scope", "assessed_version", "checks", "limitations", "conformance_report"]
             }
           },
           "required": ["status", "outcome", "outputs"]

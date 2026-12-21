@@ -1,8 +1,8 @@
 [specialist]
 id = "tlf-sdd-9-implementation-analyze"
 name = "SDD Implementation Analyze"
-short_description = "Audita a consistência dos artefatos SDD e avalia o impacto de mudanças funcionais."
-version = 2
+short_description = "Audita a consistência dos artefatos SDD, o impacto de mudanças e a conformidade da implementação."
+version = 3
 
 [[works]]
 id = "implementation-analyze"
@@ -77,3 +77,43 @@ description = "Restrições das fontes, da comparação ou da busca que limitam 
 [[works.outputs]]
 id = "impact_report"
 description = "Relatório Markdown de impacto e encaminhamentos, entregue na resposta."
+
+[[works]]
+id = "implementation-conformance"
+category = "audit"
+description = "Confrontar regras vigentes com a implementação de uma funcionalidade ou de uma regra transversal em modo somente leitura."
+startup_prompt = """
+Audite a conformidade da implementação no escopo indicado. Compare as regras aplicáveis à versão examinada com os caminhos de execução e as evidências disponíveis. Entregue o relatório na resposta, sem executar testes, alterar arquivos ou acionar outros trabalhos.
+project_root: {{workflow.project_root}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+request: {{workflow.request}}
+source_paths: {{workflow.source_paths}}
+target_version: {{workflow.target_version}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "conformance_assessed"
+description = "A auditoria foi concluída com resultados por critério e caminho examinado, evidências, limites e encaminhamentos."
+
+[[works.outputs]]
+id = "scope"
+description = "Regras, funcionalidades e limites do recorte examinado."
+
+[[works.outputs]]
+id = "assessed_version"
+description = "Versão ou estado efetivamente examinado e sua relação com a entrega solicitada."
+
+[[works.outputs]]
+id = "checks"
+description = "Verificações por critério e caminho, com fontes, resultado esperado e observado, evidência, classificação e providências aplicáveis."
+
+[[works.outputs]]
+id = "limitations"
+description = "Restrições que limitam a cobertura ou a interpretação dos resultados."
+
+[[works.outputs]]
+id = "conformance_report"
+description = "Relatório Markdown com cobertura, fichas dos achados e prioridades de tratamento, entregue na resposta."
