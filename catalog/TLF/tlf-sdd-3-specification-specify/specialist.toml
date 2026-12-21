@@ -1,8 +1,8 @@
 [specialist]
 id = "tlf-sdd-3-specification-specify"
 name = "SDD Specification Specify"
-short_description = "Conduz a triagem SDD e cria especificações funcionais de features novas."
-version = 1
+short_description = "Conduz a triagem SDD, cria especificações funcionais e revisa requisitos existentes."
+version = 2
 
 [[works]]
 id = "specification-specify"
@@ -56,3 +56,65 @@ description = "Indica se o trabalho criou o AGENTS.md do diretório curado nesta
 [[works.outputs]]
 id = "recommended_action"
 description = "Encaminhamento da triagem e motivo pelo qual a abordagem indicada é adequada ao pedido."
+
+[[works]]
+id = "specification-revise"
+category = "production"
+description = "Propor uma revisão funcional de uma spec existente ou aplicar a mudança autorizada, preservando IDs e histórico."
+startup_prompt = """
+Revise a especificação funcional existente. Em preview, apresente a mudança sem gravar. Em apply, confira e aplique apenas a proposta autorizada.
+project_root: {{workflow.project_root}}
+mode: {{workflow.mode}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+change_request: {{workflow.change_request}}
+reason: {{workflow.reason}}
+source_paths: {{workflow.source_paths}}
+proposal: {{workflow.proposal}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "revision_proposed"
+description = "A revisão foi preparada e conferida em memória. A spec permanece intacta."
+
+[[works.outcomes]]
+id = "spec_revised"
+description = "A mudança autorizada e seu histórico foram aplicados e conferidos na spec."
+
+[[works.outcomes]]
+id = "spec_unchanged"
+description = "A spec já contempla integralmente a mudança. Nenhuma revisão foi acrescentada."
+
+[[works.outcomes]]
+id = "request_routed"
+description = "O pedido pertence a outro trabalho. A resposta informa o encaminhamento."
+
+[[works.outputs]]
+id = "spec_path"
+description = "Caminho da spec existente relativo à raiz do projeto."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da funcionalidade revisada."
+
+[[works.outputs]]
+id = "base_sha256"
+description = "SHA-256 dos bytes da spec antes da revisão, em hexadecimal minúsculo."
+
+[[works.outputs]]
+id = "revision"
+description = "Identificador da revisão proposta ou aplicada segundo a convenção do projeto."
+
+[[works.outputs]]
+id = "reason"
+description = "Motivo informado ou síntese do pedido quando não houver justificativa adicional."
+
+[[works.outputs]]
+id = "changes"
+description = "Alterações localizadas com operação, seção, IDs de origem e destino e textos antes e depois, incluindo mudanças nos aceites."
+
+[[works.outputs]]
+id = "recommended_action"
+description = "Encaminhamento recomendado e motivo pelo qual o pedido fica fora da revisão funcional."

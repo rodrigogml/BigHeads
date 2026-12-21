@@ -2,7 +2,7 @@
 
 Transforme a descrição de uma feature em uma especificação funcional de SDD. A spec explica o que as pessoas precisam e por quê. Use este trabalho para uma nova feature, capacidade, jornada ou requisito funcional amplo que precise de alinhamento antes do planejamento técnico.
 
-Briefing e constituição são recomendados. O briefing contextualiza a feature e a constituição orienta escopo, princípios e critérios de qualidade. Se essas fontes estiverem ausentes, use o contexto disponível e esclareça as lacunas relevantes. Para refinamento de uma spec existente, encaminhe à etapa de clarificação. Para bugfix, refactor, tarefa técnica ou ajuste pontual, apresente a rota apropriada na triagem.
+Briefing e constituição são recomendados. O briefing contextualiza a feature e a constituição orienta escopo, princípios e critérios de qualidade. Se essas fontes estiverem ausentes, use o contexto disponível e esclareça as lacunas relevantes. Para uma spec existente, indique o SDD Specification Clarify quando houver uma ambiguidade ou `specification-revise` quando o pedido mudar deliberadamente o comportamento definido. Preserve a spec existente neste trabalho. Para bugfix, refactor, tarefa técnica ou ajuste pontual, apresente a rota apropriada na triagem.
 
 ## Entradas e recursos
 
