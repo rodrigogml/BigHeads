@@ -24,6 +24,10 @@ Leia a descrição, o erro, os logs, o teste que falhou e a apresentação visua
 
 Para uma feature identificada, consulte `docs-tlf/specs/<feature>/spec.md`, o plano em `docs-tlf/planning/<feature>/`, seus contratos e modelo de dados, `docs-tlf/interface-design/<feature>/interface-spec.md`, `docs-tlf/planning/interaction-surfaces.md` e `docs-tlf/checklists/<feature>/` quando pertinentes. Consulte também a constituição em `docs-tlf/constitution/constitution.md`. Relacione `SURF-*` e `INT-*` aplicáveis ao sintoma e preserve os arquivos curados como insumos de leitura.
 
+Quando houver [revisão funcional](../../tlf-sdd-3-specification-specify/references/revision-consumption.md), confronte também o `expected_behavior` informado com a regra exigível na versão investigada. Confira o escopo da entrega e a aplicabilidade dos testes anteriores. Uma tarefa em aberto, isoladamente, não confirma nem descarta um defeito.
+
+Se a investigação demonstrar que o relato pede apenas uma mudança ainda por especificar ou implementar, entregue `bug_investigated` sem aplicar correção. Indique `specification-revise` para mudar a regra, Create Tasks para trabalho complementar ou Execute Task para uma tarefa existente. Se faltar uma decisão indispensável, use `needs_creator`. Prossiga com a investigação dos desvios da regra aplicável, inclusive em pedidos mistos.
+
 ## 3. Conferir artefatos obsoletos
 
 Antes de aprofundar o diagnóstico, compare a origem, a revisão e o estado dos artefatos em uso. Quando houver Git, confira o estado do projeto e os commits relevantes, por exemplo com `git status --short` e `git log --oneline -3`. Em defeitos de produção, confronte o commit ou identificador do build implantado com o código investigado, de acordo com a evidência disponível.

@@ -8,9 +8,12 @@
 
 ## Registrar conclusão e pendências
 
+Antes de sincronizar, reconfirme os critérios vigentes afetados. Se uma mudança concorrente invalidar o trabalho, preserve os registros anteriores, descreva o progresso e a divergência no relatório e deixe a sincronização afetada pendente. Uma revisão funcional por si só não autoriza reabrir, cancelar, substituir ou ampliar o item selecionado.
+
 - Para cada item executado ou já implementado, confronte o código ou documento e a verificação real com o critério. Marque `[x]` somente quando a evidência sustentar a conclusão. Acrescente uma nota curta inline ou uma referência verificável à evidência. Registre alterações apenas na tarefa atual ou em dependências diretamente necessárias e comprovadas no mesmo backlog.
 - Preserve o nível da tarefa e das subtarefas. No formato do Create Tasks, a tarefa `N.M` é um cabeçalho e as subtarefas `N.M.K` são checkboxes. Atualize as subtarefas verificadas e derive o estado do pai desse conjunto. Se houver uma marcação preexistente para a tarefa pai, atualize-a apenas quando os itens necessários e as verificações exigidas justificarem. Preserve o cabeçalho aceito pelo validador.
 - Para execução parcial, mantenha em aberto os itens cuja conclusão ainda depende de trabalho ou verificação. Use `[~]` ou `[!]` para progresso ou bloqueio confirmado quando a convenção do backlog e o contexto autorizarem a atualização. Se o bloqueio for detectado antes da execução, reporte a dependência e preserve os checkboxes pendentes. Quando necessário, registre a razão no relatório.
+- Para itens já marcados, preserve a prova anterior e acrescente apenas evidência nova pertinente, com o critério que ela confirma. Se a prova atual for insuficiente, relate a lacuna, sem contar o ID em `completed_item_ids`. Considere somente subtarefas vigentes ao confirmar o pai. Evite repetir notas, criar trabalho emergente equivalente ou regravar um backlog já sincronizado.
 
 Exemplo de evidência junto à marcação.
 

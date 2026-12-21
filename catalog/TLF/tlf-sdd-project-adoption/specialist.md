@@ -14,3 +14,4 @@ Informe a etapa atual e use o esquema de saída quando aplicado pelo chamador. T
 
 - `adopt-sdd` — Leia [references/adopt-sdd.md](references/adopt-sdd.md) e [references/sdd-workflow.md](references/sdd-workflow.md) para conduzir o levantamento, a documentação, as decisões e as chamadas aos especialistas.
 - `adopt-sdd` — Leia [references/adoption-record-curation.md](references/adoption-record-curation.md) e use [templates/adoption.md](templates/adoption.md) para criar, atualizar e retomar o registro do recorte.
+- `adopt-sdd` — Em revisões funcionais, leia [como usar a spec revisada](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para reavaliar as fontes. Quando houver exclusões ou substituições, consulte a [revisão do backlog](../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md) antes de selecionar tarefas.

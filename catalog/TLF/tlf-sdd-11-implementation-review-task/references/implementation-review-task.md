@@ -19,6 +19,8 @@ Resolva `project_root` a partir do diretório de trabalho quando relativo. Leia 
 
 Se faltar o backlog, indique o SDD Implementation Create Tasks, ou solicite o caminho existente quando for possível resolver a seleção. Consulte, conforme a feature e as referências, `docs-tlf/specs/<feature>/spec.md`, `docs-tlf/planning/<feature>/plan.md` e seus anexos, `docs-tlf/planning/interaction-surfaces.md`, `docs-tlf/interface-design/<feature>/interface-spec.md`, `docs-tlf/checklists/<feature>/`, a constituição e a documentação local. Registre a fonte e qualquer limite que impeça a verificação.
 
+Em caso de [revisão da spec](../../tlf-sdd-3-specification-specify/references/revision-consumption.md) ou de itens retirados, confira o [escopo vigente do backlog](../../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md). Use o recorte textual de `request`, se fornecido, e diferencie o efeito de uma proposta da situação efetiva da entrega.
+
 ## 2. Apurar as métricas registradas
 
 Identifique fases, tarefas, subtarefas, criticidade e os estados `[ ]` pendente, `[~]` em andamento, `[x]` concluído e `[!]` bloqueado. Ignore checkboxes de legendas, exemplos, blocos de código e listas auxiliares que estejam fora do backlog operacional.
@@ -35,11 +37,15 @@ O script conta os checkboxes pelos quatro marcadores, cabeçalhos de tarefa `N.M
 - Use a marca explícita da tarefa quando existir. Em uma tarefa pai sem marca explícita, derive o estado pelas subtarefas. Todas concluídas indicam conclusão. Uma subtarefa necessária bloqueada indica bloqueio. Algum progresso nos demais casos indica andamento. Um cabeçalho de tarefa sem marca nem subtarefas é pendente. Relate marcas conflitantes como inconsistências.
 - Para cada nível, `total = done + in_progress + pending + blocked`. Use a parte inteira de `done × 100 / total` em `percent_done` e `null` com total zero. As métricas descrevem o que está registrado. Exponha prontidão efetiva e conclusão comprovada na análise de evidências e dependências.
 
+Quando houver retiradas ou substituições, identifique no resumo os totais de `metrics` como registros brutos, inclusive as marcas históricas. Apresente separadamente os IDs excluídos e os totais vigentes por nível. Desconte do progresso vigente também a entrega comprovadamente substituída por inteiro, mesmo que exista um complemento. Se faltar o registro da substituição, aponte a divergência ao Create Tasks. Quando houver dúvida sobre o que permanece aplicável, informe a limitação em vez de presumir uma exclusão. Derive a situação do pai pelas subtarefas ainda exigidas. Se todos os itens tiverem sido retirados, informe que não há trabalho vigente, sem atribuir 100% de conclusão.
+
 ## 3. Auditar status e evidências
 
 Compare o que o item pede com o estado observável do projeto. Para uma tarefa documental, confirme que o arquivo correto existe e o conteúdo contempla o pedido. Para código, procure a implementação coerente com os requisitos e evidências verificáveis de comportamento, build ou teste. Cite sempre a referência concreta, como caminho e seção, símbolo, trecho de output ou registro de teste. Quando houver histórico Git, use `git status --short`, `git log --oneline -20` ou `git log --oneline --grep="<termo>"` como fontes auxiliares. Corrobore o histórico com evidência do artefato ou do comportamento. Mantenha as verificações em leitura.
 
 Para trabalho provavelmente concluído mas ainda pendente, registre a marca atual, as evidências e o que precisa ser confirmado. Encaminhe ao SDD Implementation Execute Task para validar e sincronizar as marcações com autorização. Para alterações estruturais do backlog, indique o SDD Implementation Create Tasks. Registre separadamente conclusões marcadas sem evidência suficiente ou em conflito com o escopo. Se nenhuma inconsistência for encontrada, declare o resultado explicitamente.
+
+Ao revisar uma entrega anterior, indique por critério o que a evidência ainda demonstra, o que ficou histórico e o que exige nova prova. Mantenha distinta a conclusão original de um complemento pendente, mesmo sob o mesmo ID de requisito. Se já houver tarefa para a diferença, cite-a. Registre uma lacuna quando faltar o vínculo, o trabalho ou a verificação necessária.
 
 ### Interfaces
 
@@ -52,6 +58,8 @@ Em `Cobertura de Interfaces`, indique consumidores e capacidades com evidência 
 ## 4. Verificar dependências e priorizar
 
 Leia `Ref:`, dependências entre tarefas e fases, matriz de dependências e bloqueios entre serviços. Informe a causa e a ação necessária para desbloquear. Reconcile o status registrado com o andamento real das dependências. Sinalize dependências indefinidas, ciclos ou bloqueios aparentes cuja conclusão ainda precise de evidência.
+
+Desconsidere itens retirados nas recomendações e nos bloqueios vigentes. Um vínculo antigo que deixe um pré-requisito atual sem comprovação exige esclarecimento. Exclua de `recommended_task_refs` itens superados ou incompatíveis com os critérios vigentes, mesmo se continuarem pendentes no arquivo. Avalie cada sucessor por suas próprias dependências.
 
 Entre as tarefas pendentes comprovadamente prontas, ordene por criticidade, com `[C]`, `[A]` e `[M]` nessa ordem no padrão. Respeite as dependências e, dentro da mesma criticidade, priorize impacto e proximidade da fase atual. Use a ordem do backlog em empate. Aponte as tarefas provavelmente já feitas para validação e sincronização. Recomende até três tarefas prontas e explique a ordem e o próximo passo. Se houver várias áreas, também descreva as prontas e bloqueadas por módulo.
 

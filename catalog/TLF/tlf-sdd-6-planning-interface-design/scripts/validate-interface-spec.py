@@ -175,8 +175,11 @@ def validate(spec_path: Path, project_root: Path | None = None) -> list[str]:
         errors.append("missing '# Interface Specification: <name>' title")
 
     for heading in REQUIRED_HEADINGS:
-        if not re.search(rf"^{re.escape(heading)}\s*$", text, re.MULTILINE):
+        matches = re.findall(rf"^{re.escape(heading)}\s*$", text, re.MULTILINE)
+        if not matches:
             errors.append(f"missing required heading: {heading}")
+        elif len(matches) > 1:
+            errors.append(f"duplicate required heading: {heading}")
 
     placeholders = contains_placeholder(text)
     if placeholders:
@@ -233,7 +236,7 @@ def validate(spec_path: Path, project_root: Path | None = None) -> list[str]:
                 f"surface {surface_id} is {status} but has no interaction inventory item"
             )
 
-    details, duplicate_detail_ids = parse_details(text)
+    details, duplicate_detail_ids = parse_details(extract_section(text, "## Interaction Details"))
     for interaction_id in duplicate_detail_ids:
         errors.append(f"duplicate interaction detail section: {interaction_id}")
     missing_details = sorted(set(inventory) - set(details))

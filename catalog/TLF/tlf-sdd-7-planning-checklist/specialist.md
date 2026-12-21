@@ -11,4 +11,5 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 ## Referências
 
 - `planning-checklist` — Leia [references/planning-checklist.md](references/planning-checklist.md) e [references/checklists-curation.md](references/checklists-curation.md) em toda execução. A primeira referência define entradas, avaliação, formato, rastreabilidade, salvamento e encaminhamento. A segunda define a curadoria.
+- `planning-checklist` — Quando uma revisão da spec afetar o domínio, leia [como interpretar a revisão](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para distinguir os critérios vigentes das verificações históricas.
 - `planning-checklist` — Use o [template do checklist](templates/checklist.md) e a referência do domínio selecionado. As referências são [requirements](references/requirements.md), [interface](references/interface.md), [ux](references/ux.md), [api](references/api.md), [security](references/security.md) e [performance](references/performance.md). Em domínio personalizado, use o contexto e as referências pertinentes como base.

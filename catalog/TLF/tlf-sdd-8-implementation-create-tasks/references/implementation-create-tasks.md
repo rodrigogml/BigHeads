@@ -40,6 +40,10 @@ Leia as instruções do projeto e as seções pertinentes das fontes para caract
 
 Para origem independente, leia os documentos indicados pelo criador e, quando pertinente, a documentação adjacente do módulo identificado. Use a fonte que realmente sustenta cada item do backlog. A ausência de plano ou checklist não impede por si só um backlog de escopo suficientemente claro. Lacunas materiais sobre o escopo ou arquitetura devem ser resolvidas com os responsáveis pelos insumos antes de detalhar trabalho que dependa delas.
 
+### Mudança de requisito
+
+Quando houver [revisão da spec](../../tlf-sdd-3-specification-specify/references/revision-consumption.md), use o recorte textual de `request`, se fornecido, e confira a mudança efetiva nas fontes. Aplique as [regras de revisão do backlog](backlog-revisions.md) antes da decomposição. Se o plano ou outro contrato necessário ainda descrever o comportamento superado, identifique o conflito e o curador em `needs_creator` antes de detalhar trabalho dependente.
+
 ### Interface Design obrigatório
 
 Se o plano marcar `Interface Design Applicability` como `REQUIRED`, confira a existência de `interface-spec.md` da mesma feature antes da decomposição. Execute o [validador publicado pelo Interface Design](../../tlf-sdd-6-planning-interface-design/scripts/validate-interface-spec.py) com Python 3, resolvendo o caminho absoluto do script a partir do catálogo e passando o caminho da especificação de interface. Além disso, confronte cobertura, inventário, rastreabilidade, estados e decisões com a spec e o plano. Para artefato ausente ou inválido, indique a correção ao SDD Planning Interface Design e suspenda a gravação do backlog. Use `needs_creator` para obter o insumo corrigido. Se o validador ou o interpretador obrigatório estiver indisponível, informe o impedimento com `failed`.
@@ -54,7 +58,7 @@ Em tarefas com ícones, referencie as chaves e as variantes aprovadas em `iconog
 
 ### Pendências dos checklists
 
-Em checklists da feature, colete itens ainda abertos com `[Gap]`, `[Conflict]`, `[Ambiguity]` ou `{humano}` que impliquem trabalho. Transforme cada pendência pertinente em tarefa explícita de resolução, em geral na fase inicial de requisitos, alinhamento ou fundação. Cite o arquivo e o `CHK` no `Ref:`. Por exemplo:
+Em checklists da feature, colete itens ainda abertos com `[Gap]`, `[Conflict]`, `[Ambiguity]` ou `{humano}` que impliquem trabalho. Confira as notas de revisão. Para cada critério, siga somente as pendências vigentes e seus sucessores, mesmo que o `CHK` superado conserve a marca aberta. Transforme cada pendência pertinente em tarefa explícita de resolução, em geral na fase inicial de requisitos, alinhamento ou fundação. Cite o arquivo e o `CHK` no `Ref:` conforme o exemplo.
 
 ```markdown
 Ref: docs-tlf/checklists/status-servico/interface.md CHK016
@@ -90,7 +94,7 @@ Use `Ref:` para identificar os requisitos, histórias, UCs, ADRs, decisões téc
 
 ### Interações humanas
 
-Mapeie cada superfície `FULL` ou `PARTIAL` e todo `INT-*` aplicável para pelo menos uma tarefa. Coloque o ID da interação no título ou em `Ref:` e preencha `Cobertura de Interfaces` com a correspondência real de superfícies, interações e tarefas. Quando houver várias interações, detalhe os respectivos entregáveis e verificações. Registre `DEFERRED` e exclusões conforme os insumos. Decomponha cada interação aplicável em trabalho verificável que contemple:
+Mapeie cada superfície `FULL` ou `PARTIAL` e todo `INT-*` aplicável para pelo menos uma tarefa vigente. Inclua `REMOVED` quando representar uma remoção a executar e verificar. Desconsidere IDs apenas históricos. Coloque o ID da interação no título ou em `Ref:` e preencha `Cobertura de Interfaces` com a correspondência real de superfícies, interações e tarefas. Quando houver várias interações, detalhe os respectivos entregáveis e verificações. Registre `DEFERRED` e exclusões conforme os insumos. Decomponha cada interação aplicável em trabalho verificável considerando os aspectos pertinentes.
 
 - Componentes e contratos declarados, estados, permissões, validações e feedback.
 - Responsividade, adaptação, métodos de entrada, acessibilidade e localização.
@@ -143,6 +147,8 @@ Além da validação estrutural, confirme que cada fase tem tarefa, que as subta
 Prepare e valide a alteração antes de gravar. Confira o papel ativo, o caminho e a [curadoria de tarefas](tasks-curation.md). Respeite a aprovação prévia quando exigida. Na criação, preserve qualquer arquivo que tenha surgido entre a última conferência e a gravação. Na atualização, releia o conteúdo atual se houver mudança concorrente e refaça as comparações afetadas. Grave dentro do escopo autorizado, releia o Markdown final e execute nele a validação disponível. Se uma falha impedir a conclusão, informe o que foi gravado e o que ficou pendente. Se o estado atual já atender ao pedido, preserve o arquivo e reporte `unchanged`.
 
 Na entrega, informe arquivo, origem, ação realizada, fases, tarefas, subtarefas, pendências de checklist consumidas, interações cobertas e método de validação. Registre estrutura, dependências e caminho crítico relevantes e as pendências ou exclusões justificadas. Recomende a análise de consistência do backlog, a execução conforme as dependências e a revisão do progresso após as tarefas concluídas.
+
+Em revisão, indique em `summary` os IDs ajustados, preservados com evidência relevante, retirados ou complementados e o motivo. Separe os totais registrados dos vigentes quando houver retiradas. Conte apenas as pendências e interações aplicáveis ao escopo atual nos indicadores de cobertura.
 
 ## Resultados e estados
 

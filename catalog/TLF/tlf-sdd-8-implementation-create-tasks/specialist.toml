@@ -7,7 +7,7 @@ version = 1
 [[works]]
 id = "implementation-create-tasks"
 category = "production"
-description = "Criar ou ampliar um backlog rastreável a partir de uma spec, de um documento ou de um escopo textual."
+description = "Criar, ampliar ou revisar um backlog rastreável a partir de uma spec, de um documento ou de um escopo textual."
 startup_prompt = """
 Organize o escopo em fases, tarefas e subtarefas verificáveis. Preserve as marcações e os IDs de um backlog existente.
 project_root: {{workflow.project_root}}
@@ -50,7 +50,7 @@ description = "Quantidade de subtarefas no backlog conferido."
 
 [[works.outputs]]
 id = "checklist_gaps_consumed"
-description = "Quantidade de pendências abertas de checklist vinculadas a tarefas, por arquivo e CHK distintos."
+description = "Quantidade de pendências abertas e vigentes de checklist vinculadas a tarefas atuais, por arquivo e CHK distintos."
 
 [[works.outputs]]
 id = "applicable_interaction_count"

@@ -41,6 +41,14 @@ Sempre inclua `project_root`. Os campos abaixo complementam a chamada conforme o
 
 Reaproveite os artefatos oficiais existentes quando os caminhos e o conteúdo aplicável estiverem confirmados. Registre os passos reaproveitados e os que ficaram fora do recorte com justificativa. Encaminhe ao especialista responsável a revisão que os contratos permitirem. A criação de uma versão, a edição de uma existente e a avaliação em leitura seguem o trabalho e a autorização correspondentes. Preserve as confirmações e aprovações que o trabalho exigir.
 
+### Quando a spec existente precisar mudar
+
+`spec_already_exists` identifica a spec. Confira se o comportamento decidido já está representado. Para uma ambiguidade vigente, use Clarify. Para uma alteração funcional solicitada dentro da adoção, siga o recorte abaixo, inclusive em retomadas.
+
+1. Use `specification-revise` de Specify em `preview` com `change_request` e a identificação da spec. Para aplicar `revision_proposed`, confira a autorização da proposta e envie `mode: apply` com os `result.outputs` como `proposal`. Preserve o escopo das decisões. Em `request_routed`, confira a orientação antes de seguir.
+2. Se precisar dimensionar as consequências, use `change-impact` de Analyze com a mesma proposta ou com `change_request` e a identificação da spec. O trabalho admite consulta antes da aplicação e sem backlog. Use `impact_analyzed` como diagnóstico. A auditoria de consistência da etapa 9 continua a cargo de `implementation-analyze`.
+3. Após `spec_revised` ou `spec_unchanged`, confira a [spec vigente](../../tlf-sdd-3-specification-specify/references/revision-consumption.md) e reavalie os vínculos afetados no registro. Reaproveite decisões e evidências válidas. Encaminhe apenas as adequações necessárias ao responsável, indicando em `request`, quando aceito, o trecho vigente, a origem da mudança e o que falta. Confira de novo a auditoria da etapa 9 se os insumos analisados mudarem.
+
 ## Fase de implementação
 
 Confira o recorte autorizado antes de executar cada tarefa. Use o `backlog_path` confirmado como `tasks_path`. Para mudanças de comunicação, confirme que Execute Task obteve a auditoria de Interaction Standards e registrou as evidências e os bloqueios antes de concluir a tarefa.
@@ -55,4 +63,4 @@ Confira o recorte autorizado antes de executar cada tarefa. Use o `backlog_path`
 
 Use a sessão original quando o executor permitir. Para uma nova chamada com campos de retomada suportados, reapresente as entradas da chamada e as referências atualizadas. Passe em `message_to_creator` a solicitação original do especialista acionado e em `creator_response` a resposta correspondente recebida do criador. Se houver conversa em várias rodadas, preserve no contexto os fatos e decisões aceitos anteriormente, pelas referências e pelos campos que o trabalho admitir. Atualize o registro a cada rodada. O [contrato de retomada](../../../../docs/specialist-structure.md#10-interação-com-o-criador-e-retomada) define a associação entre pergunta e resposta.
 
-Analyze, Execute Task e Review Task aceitam `request` como contexto e seus esquemas atuais não declaram o par. Depois de resolver a pendência declarada, faça uma chamada nova com os campos aceitos e a decisão aplicável em `request`. Se a autorização ou o material depender de uma condição que continua em aberto, preserve a etapa pendente. Trate respostas insuficientes e confirmações fora do recorte como questões abertas.
+`implementation-analyze`, `implementation-execute-task` e `implementation-review-task` aceitam `request` como contexto e seus esquemas atuais não declaram o par. Depois de resolver a pendência declarada, faça uma chamada nova com os campos aceitos e a decisão aplicável em `request`. Para `specification-revise` e `change-impact`, use o par de retomada com as entradas da modalidade original. Se a autorização ou o material depender de uma condição que continua em aberto, preserve a etapa pendente. Trate respostas insuficientes e confirmações fora do recorte como questões abertas.

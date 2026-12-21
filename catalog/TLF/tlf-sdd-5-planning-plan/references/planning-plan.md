@@ -40,6 +40,14 @@ Use `spec_path` ou o caminho `docs-tlf/specs/<feature-short-name>/spec.md` deter
 
 Uma spec suficientemente clara sustenta decisões técnicas sem mudar requisitos ou escopo funcional. Uma lacuna factual sobre o comportamento pertence ao criador ou à clarificação da spec. Use `needs_creator` para resolver o impedimento ou encaminhar ao SDD Specification Clarify. Uma dúvida técnica admissível pode ser resolvida na Fase 0.
 
+### Revisão do planejamento
+
+Quando a spec mudar, aplique as [regras de revisão](../../tlf-sdd-3-specification-specify/references/revision-consumption.md). Confronte os requisitos e aceites afetados com o plano e siga seus vínculos até a pesquisa, o modelo, os contratos, as superfícies e os cenários de validação pertinentes. Reavalie a aplicabilidade de Interface Design e mantenha a verificação da constituição nas etapas 2 e 7. Restrinja a escrita às diferenças necessárias.
+
+- Preserve decisões compatíveis. Se uma decisão for substituída, identifique a anterior, o motivo e a sucessora onde a decisão estiver documentada. Em `research.md`, preserve a numeração de `Decision N` e vincule a nova decisão à anterior.
+- Ao retirar ou desdobrar uma regra, atualize os vínculos e resultados esperados. Identifique como histórico o conteúdo superado que for mantido. Confira os demais consumidores antes de propor a retirada de um contrato ou de uma superfície compartilhada. Se apenas esta feature deixar de usar uma superfície, preserve o `SURF-*` no catálogo.
+- Se o desenho já atender à revisão, informe os artefatos conferidos como `unchanged`. Evite repetir pesquisa, decisões ou cenários equivalentes.
+
 ## Etapa 2 — Constitution Check
 
 Quando existir constituição aplicável, verifique cada princípio `MUST` e `SHOULD` contra a spec e o contexto. Registre `PASS`, `FAIL` ou `N/A` com evidência e justificativa para cada princípio. A verificação é obrigatória antes da Fase 0 e será repetida após a Fase 1.

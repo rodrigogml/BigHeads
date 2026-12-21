@@ -37,6 +37,12 @@ Antes de criar ou adaptar um componente de GUI, consulte o [manual de uso](../..
 
 ## 2. Confirmar prontidão
 
+Em caso de [revisão da spec](../../tlf-sdd-3-specification-specify/references/revision-consumption.md) ou de itens retirados, confira primeiro o [escopo vigente do backlog](../../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md). Use `request` como contexto opcional. Confira o ID, o pai, os critérios e as dependências antes de alterar arquivos.
+
+- Se o item foi retirado ou a tarefa inteira perdeu a finalidade, preserve o projeto e reporte `task_blocked`, com o motivo e o sucessor conhecido. Não execute o sucessor por conta própria. Se a seleção ou a regra vigente estiver ambígua, use `needs_creator`.
+- Se o item ainda exigir comportamento superado ou faltar a definição de trabalho complementar, indique a adequação necessária ao Create Tasks. Uma incompatibilidade que impeça executar o item como solicitado resulta em `task_blocked`, sem alterar o backlog ou a implementação.
+- Se o item continua válido, aproveite a execução parcial comprovada, implemente apenas o que resta no recorte e verifique o comportamento vigente. Ao executar a tarefa pai, desconsidere subtarefas retiradas. Confirme novamente os critérios aplicáveis mesmo que o ID e a marca de conclusão sejam os mesmos.
+
 Leia o item completo, as subtarefas pertinentes, criticidade, domínio, `Ref:`, matriz e dependências declaradas. Resolva as dependências aplicáveis antes da implementação. Se uma dependência pendente aparentar já existir, verifique o comportamento e registre a evidência. A atualização de uma dependência comprovada segue a [referência de atualização](backlog-update.md). Se a dependência ainda impedir o item, reporte `task_blocked` e preserve o código. Quando uma divergência crítica conhecida bloquear a tarefa, indique o artefato e o responsável pela resolução.
 
 Para trabalho que afete uma interação humana, confirme a especificação e o contrato de cada interação envolvida. Se o plano exigir Interface Design ou o item referenciar `INT-*` e faltar informação indispensável para o comportamento que será implementado, indique o SDD Planning Interface Design antes de alterar a interação. Encaminhe ao SDD Implementation Analyze quando houver necessidade de cruzar os artefatos antes de prosseguir.

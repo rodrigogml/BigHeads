@@ -48,6 +48,8 @@ Comece pelos requisitos e aceites afetados. Procure vínculos explícitos e depo
 
 Consulte apenas fontes necessárias à comparação. Registre o limite da busca. Distinga teste planejado, teste existente e resultado observado. Preserve o valor histórico de uma tarefa concluída. Quando uma evidência cobrir só parte da nova regra, explique o que ela sustenta e qual comportamento falta demonstrar.
 
+Se já houver adequações, siga as notas de revisão dos checklists e as [substituições ou exclusões do backlog](../../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md) até os itens vigentes. Verifique se o trabalho complementar já atende à mudança antes de recomendar outra tarefa. Uma pendência preservada apenas como histórico não justifica reabertura.
+
 ## 3. Classificar e encaminhar
 
 Classifique cada alvo pela evidência disponível. Separe a existência do impacto da providência ainda necessária.

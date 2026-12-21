@@ -35,11 +35,13 @@ A fase inicial de um recorte é `documentation`. Nela, faça o levantamento e ch
 
 - Preserve o código nessa fase, inclusive ao descobrir um defeito. Registre alterações de código acordadas como entradas para o Create Tasks. Descreva o estado observado, o pretendido, a origem da decisão e a evidência que comprovará a mudança.
 - Em uma capacidade já implementada, use evidências da implementação para compor a documentação inicial e a fila real de pendências. Encaminhe a validação e sincronização de trabalho existente ao Execute Task quando essa atuação estiver autorizada. O registro de adoção não altera marcações no backlog.
-- Execute Analyze sobre a spec e o backlog confirmados. Use as divergências entre artefatos para retomar os especialistas responsáveis. Quando houver `CRITICAL` aplicável, trate a causa antes de acionar implementação dependente. Se o achado exigir decisão do criador, apresente apenas o bloqueio e a decisão concreta.
+- Execute `implementation-analyze` sobre a spec e o backlog confirmados. Use as divergências entre artefatos para retomar os especialistas responsáveis. Quando houver `CRITICAL` aplicável, trate a causa antes de acionar implementação dependente. Se o achado exigir decisão do criador, apresente apenas o bloqueio e a decisão concreta.
 
 Entregue `documentation_adopted` quando os artefatos documentais aplicáveis tiverem sido confirmados, as decisões indispensáveis para fechar a documentação estiverem registradas, Analyze tiver sido executado e o backlog mostrar as pendências de implementação. A conclusão documental pode registrar débitos de código e decisões adiadas com impacto delimitado. Informe quais tarefas estão prontas e quais dependem de resolução. Se houver pedido de implementação já autorizado, siga para a fase seguinte após conferir a transição.
 
 ## 4. Conduzir a implementação autorizada
+
+Em uma [revisão do backlog](../../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md), retire da seleção os itens cancelados ou substituídos e confira o escopo remanescente dos itens parciais. A autorização de um ID retirado não se transfere automaticamente ao sucessor. Registre a mudança e a decisão necessária se o novo trabalho ultrapassar o recorte autorizado.
 
 Use `phase = implementation`, a fase vigente no registro ou um pedido inequívoco para executar trabalho de código como direção de execução. Antes de chamar um trabalho que possa alterar código, confira a conclusão documental, o estado do Analyze, o backlog e a autorização explícita do recorte de implementação pelo criador. Um pedido direto para executar IDs específicos no backlog confirmado autoriza esses itens, observadas as regras do projeto e do trabalho acionado. Se o pedido for genérico e não delimitar que alterações de código podem ser executadas, apresente as tarefas prontas e a escolha que falta. A aprovação da documentação tem efeito na fase documental.
 

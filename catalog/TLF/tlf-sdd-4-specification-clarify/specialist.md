@@ -11,3 +11,4 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 ## Referências
 
 - `specification-clarify` — Leia [references/specification-clarify.md](references/specification-clarify.md) e [references/specs-curation.md](references/specs-curation.md) em toda execução. A primeira referência define a seleção da spec, a análise, as perguntas, a integração incremental e os resultados. A segunda define como verificar e aplicar a autorização de escrita na spec existente.
+- `specification-clarify` — Se a spec tiver sido revisada, leia [como usar a spec revisada](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para distinguir respostas vigentes das superadas.

@@ -38,6 +38,8 @@ Marque cada categoria como `Clear`, `Partial` ou `Missing`. Avalie os itens que 
 
 Nas categorias `Partial` e `Missing`, separe as questões cuja resposta pode mudar materialmente a implementação ou a estratégia de validação. Classifique como `Deferred` o que pertence ao planejamento. Desconsidere dúvidas já respondidas, preferências estilísticas e escolhas técnicas que não bloqueiem a correção ou a clareza funcional.
 
+Em uma [spec revisada](../../tlf-sdd-3-specification-specify/references/revision-consumption.md), considere respondida uma questão somente se a decisão ainda valer para o requisito e seus aceites. Uma resposta explicitamente superada não gera ambiguidade. Se a intenção for mudar uma regra já definida, preserve a regra e indique `specification-revise` do SDD Specification Specify. Reserve as perguntas para dúvidas sobre o comportamento vigente.
+
 Quando a repetição de nomes afetar a feature, confronte a spec com a política aprovada do projeto. Use a [referência de unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) para formular opções funcionais, sem presumir que o nome deva ser único. Verifique se o escopo, a grafia exibida, as equivalências e a reutilização após inativação ou exclusão estão claros. Considere as consequências de uma reativação, transferência ou mudança de regra sobre nomes já cadastrados.
 
 Para uma lacuna relevante, escolha uma pergunta concreta por decisão, dentro da fila e da cota da sessão. Por exemplo, “O mesmo nome pode ser usado em dois catálogos da mesma empresa?”, “No mesmo catálogo, `Café` e `Cafe` podem coexistir?” ou “Um nome continua reservado enquanto o registro estiver inativo?”. Mantenha os detalhes da chave de comparação e da persistência no planejamento.
@@ -97,6 +99,8 @@ Pare quando as ambiguidades críticas tiverem sido resolvidas, o criador sinaliz
 
 ## Etapa 5 — Integrar cada resposta aceita
 
+Antes de integrar, inclusive na retomada, confira se a pergunta ainda se aplica aos trechos atuais. Se uma revisão a tiver resolvido, preserve a decisão vigente. Se tiver mudado as alternativas, esclareça a decisão ainda necessária antes de gravar. Preserve o histórico e as perguntas e respostas anteriores também ao normalizar a terminologia.
+
 1. Confira a [curadoria da spec](specs-curation.md), o conteúdo atual e a correspondência entre a resposta e a pergunta. Uma resposta aceita no escopo da chamada autoriza sua integração, observadas as aprovações previstas pelo criador e pelas instruções aplicáveis. Se for exigida aprovação adicional para a gravação, apresente a alteração proposta e aguarde pelo estado `needs_creator`.
 2. Garanta que exista `## Clarifications` logo após a seção de contexto ou visão geral. Se ela não existir e a spec não tiver essa seção de contexto, insira `## Clarifications` após os metadados iniciais. Preserve a posição de `## Clarifications` quando já existir. Sob `### Session YYYY-MM-DD`, acrescente uma linha `- Q: [pergunta] -> A: [resposta final]` para a resposta aceita. Use o cabeçalho da data que já existir, se houver.
 3. Aplique o conteúdo da decisão na seção pertinente. Substitua afirmações invalidadas pela resposta, retire os marcadores resolvidos e normalize o termo canônico quando a decisão for terminológica. Preserve a ordem e a hierarquia das seções existentes.
@@ -143,7 +147,7 @@ Entregue o relatório de cobertura na resposta final. Indique os títulos atuali
 
 - **Spec clarificada** (`spec_clarified`) — Uma ou mais respostas foram aplicadas e conferidas. Use também quando o criador encerrar a sessão depois de integrações verificadas, informando o que restou em aberto.
 - **Sem ambiguidades significativas** (`no_significant_ambiguities`) — A análise inicial encontrou cobertura suficiente e nenhuma pergunta de clarificação foi feita. Use `questions_asked` igual a zero e `updated_sections` vazio.
-- **Sessão encerrada sem alterações** (`clarification_stopped`) — O criador encerrou após a seleção da spec e antes de qualquer integração. Registre as perguntas já feitas, se houver, e use `updated_sections` vazio.
+- **Sessão encerrada sem alterações** (`clarification_stopped`) — O criador encerrou após a seleção da spec e antes de qualquer integração, ou uma revisão resolveu as perguntas já feitas sem restar questão relevante nem resposta a integrar. Informe o motivo, preserve a contagem das perguntas feitas e use `updated_sections` vazio.
 
 Para os três resultados, use `completed` com `spec_path` relativo à raiz e separadores `/`, `questions_asked`, `updated_sections` e `coverage_report` com o relatório em Markdown. Em `summary`, informe a síntese do resultado.
 

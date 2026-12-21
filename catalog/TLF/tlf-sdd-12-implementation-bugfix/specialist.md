@@ -11,3 +11,4 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 ## Referências
 
 - `implementation-bugfix` — Leia [references/implementation-bugfix.md](references/implementation-bugfix.md) e [references/change-scope.md](references/change-scope.md) em toda execução. Use a primeira para investigar, planejar, corrigir e verificar. A segunda define o escopo de gravação, a aprovação de operações de banco, a retomada e a integração com o backlog.
+- `implementation-bugfix` — Quando o comportamento esperado tiver mudado, leia [como usar a spec revisada](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para conferir a regra e as evidências aplicáveis à versão investigada.

@@ -72,6 +72,14 @@ Use referências como `[Spec §FR-002]`, `[Plan §Technical Context]`, `[Interfa
 
 Garanta rastreabilidade em pelo menos 80% dos itens. Conte um item rastreável uma única vez, mesmo que tenha várias referências. Priorize por risco ou impacto e use 40 itens por domínio como limite orientativo. Consolide verificações equivalentes e agregue casos extremos de baixo impacto quando houver mais de cinco. Ao ampliar um arquivo existente, compare também com seus itens anteriores para evitar duplicatas. Preserve os itens anteriores ainda que o arquivo já supere o limite orientativo.
 
+### Revisão de critérios existentes
+
+Quando a spec mudar, aplique as [regras de revisão](../../tlf-sdd-3-specification-specify/references/revision-consumption.md). Leia as notas de revisão já existentes e confira se as perguntas, os resultados e as evidências dos `CHK` afetados continuam válidos.
+
+- Reutilize verificações ainda válidas. Se mudar a pergunta, a resposta ou a evidência que a sustenta, acrescente os itens necessários com IDs novos e avalie cada um pelas fontes vigentes. Preserve as marcações anteriores e não as transfira automaticamente.
+- Quando houver itens superados, acrescente ao fim do arquivo uma nota de revisão em texto, sem checkbox, identificando a fonte, os `CHK` anteriores e seus sucessores ou o motivo da retirada. Se só parte de um critério perder validade, cubra a parte remanescente antes de considerar o item anterior superado. Uma retirada integral dispensa sucessor.
+- Por exemplo, “A revisão 2 de FR-004 substitui CHK007 por CHK014 e CHK015 para avaliar os prazos de cada canal separadamente.” Em nova execução, confira os sucessores e evite duplicar a nota ou os itens. Encaminhe somente pendências vigentes.
+
 ## Etapa 4 — Encaminhar pendências
 
 Preserve os marcadores literais e o dono no próprio item, para que os responsáveis possam consumir a pendência pela referência `CHK`. Registre no texto do item novo ou no relatório a ação concreta e o destino de cada pendência aberta.
@@ -97,6 +105,8 @@ Em arquivo existente, prepare um acréscimo ao final. Use IDs a partir do maior 
 Confira os itens novos antes de gravar e depois confira o arquivo efetivamente entregue. Verifique a sequência dos IDs adicionados, o dono no fim de cada item novo, a ausência de duplicação, as evidências dos itens automáticos resolvidos e o destino das pendências. Verifique pelo menos 80% de rastreabilidade nos itens novos e no conjunto final. Se o histórico preservado impedir atingir o mínimo no conjunto, informe a situação e peça orientação antes da gravação afetada. Em revisões, registre no relatório os itens antigos que exijam correção ou decisão.
 
 ## Etapa 6 — Relatar o resultado
+
+Em revisões, discrimine os itens superados no relatório. Mantenha `total_items` e `traceability_percent` sobre todos os itens do arquivo. Para `auto_resolved_count`, `pending_human_count` e `open_findings_count`, considere apenas os itens vigentes. Se o único acréscimo for uma nota, avalie a rastreabilidade apenas no conjunto do arquivo e use `appended` com `items_added` igual a zero.
 
 Entregue um relatório com arquivo, domínio, escopo, áreas de foco, fontes, ação realizada nesta execução, itens novos, resolução automática, pendências humanas e achados abertos. Descreva uma nova chamada ou revisão como próximo passo quando for pertinente. Identifique cada pendência pelo `CHK`, com ação e próximo responsável. Indique, quando pertinente, revisão em outro domínio, criação de tarefas com as pendências restantes e análise de consistência entre spec, plano, interface e tarefas.
 

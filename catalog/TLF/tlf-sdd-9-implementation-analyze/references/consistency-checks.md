@@ -68,6 +68,7 @@ Apontar:
 - Requisitos não funcionais não refletidos em tasks: performance, security, observability.
 - Edge cases da spec sem tarefa correspondente.
 - Gaps de checklist não consumidos pelo backlog.
+- Após revisão, compare cada aceite com o trabalho que continua aplicável e seus complementos. Uma marca `[x]` ou um ID mantido, por si só, não sustenta o vínculo. Ignore pendências de checklist explicitamente superadas e confira as sucessoras, inclusive nos casos de divisão ou consolidação.
 - Para mudanças compartilhadas, rastrear a [análise de impacto](../../tlf-sdd-interaction-standards/references/component-impact.md) até as tarefas de alteração, migração, atualização do manual e regressão aplicáveis. Conferir os consumidores diretos e indiretos, os agrupamentos justificados e o encaminhamento dos usos fora do escopo. Apontar limites do levantamento quando faltarem evidências.
 - Para cada regra de persistência afetada, rastrear o requisito pelo plano, pelo modelo de dados aplicável e pelas tarefas. Conferir a camada responsável, a garantia prevista e as verificações planejadas. Ao mudar uma restrição, conferir a cobertura do tratamento dos dados existentes.
 - Quando aplicável, procurar cenários com resultados observáveis para gravações concorrentes, conflitos de integridade e falha parcial. Verificar se descrevem o estado final esperado dos dados e a recuperação prevista, sem executar os testes.
@@ -83,6 +84,7 @@ Apontar:
 
 - **Drift de terminologia**: mesmo conceito nomeado de forma diferente entre artefatos, por exemplo "cliente" na spec, "customer" no plan e "user" nas tasks.
 - Entidades referenciadas no plan ausentes na spec, ou vice-versa.
+- Verificar se decisões antigas ainda governam contratos, exemplos, cenários ou dependências ativas. Distinguir esse conflito de uma referência histórica ou de uma transição documentada.
 - Contradições de ordenação de tasks, como tasks de integração antes de setup sem nota de dependência.
 - Confrontar a compatibilidade declarada com os usos documentados. Por exemplo, uma alteração de valor padrão pode mudar o comportamento de quem omite a propriedade. Em caso de quebra, conferir se a ordem das tarefas preserva os consumidores até a migração prevista.
 - Requisitos conflitantes, por exemplo uma seção requer Next.js e outra especifica Vue.
@@ -115,6 +117,7 @@ Apontar:
 - Comparar Interface Coverage da spec, catálogo `interaction-surfaces.md`, plan e `interface-spec.md`.
 - Exigir ao menos um `INT-*` para cada superfície `FULL` ou `PARTIAL`.
 - Exigir task para cada `INT-*` de superfícies `FULL` ou `PARTIAL`.
+- Distinguir uma interação retirada do planejamento de uma remoção a implementar (`REMOVED`). Conferir a tarefa e a verificação da remoção quando esta ainda fizer parte do escopo.
 - Verificar se `PARTIAL` e `DEFERRED` explicitam omissões; não inferir paridade automática.
 - Apontar tecnologia, form factor, design system ou módulo divergentes do catálogo.
 - Não tratar diferença intencional e documentada entre canais como drift.

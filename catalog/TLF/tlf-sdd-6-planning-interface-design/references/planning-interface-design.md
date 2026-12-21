@@ -22,6 +22,8 @@ Localize a feature e confirme os caminhos resolvidos da spec e do plano. Sem ide
 
 Leia a spec e o plano e verifique se a feature cria, altera ou remove interação humana. Considere CLI, TUI, desktop, web desktop, web responsiva, Android, iOS e outras superfícies operadas por pessoas. API, webhook, evento, fila e tarefas agendadas consumidos apenas por sistemas são descritos em seus contratos. A existência de uma superfície humana no projeto só torna a etapa aplicável quando a feature afeta a interação.
 
+Quando a spec mudar, aplique as [regras de revisão](../../tlf-sdd-3-specification-specify/references/revision-consumption.md). Confira se o plano sustenta os novos aceites. Diferencie a retirada de uma interação apenas planejada da remoção de uma interação existente. A remoção a executar exige Interface Design. Se a revisão dispensar toda interação humana, preserve os arquivos anteriores e identifique na resposta o que perdeu aplicabilidade.
+
 Se a spec e o plano confirmarem que a feature não afeta interação humana, use `interface_design_not_applicable`. Se a aplicabilidade indicada no plano divergir das mudanças da spec, informe a divergência e peça a confirmação ou revisão do insumo responsável antes de concluir.
 
 Para uma feature aplicável, verifique se a spec está clara e se o plano já define a stack, a arquitetura e os contratos que afetam as interações. Lacunas funcionais vão ao SDD Specification Clarify. Lacunas de tecnologia, arquitetura, design system ou contrato vão ao SDD Planning Plan. Use `needs_creator` para encaminhar a decisão necessária ou aguardar o insumo revisado. Preserve a spec, o plano, o catálogo e os contratos como fontes de leitura.
@@ -53,6 +55,10 @@ Use os IDs `SURF-*` estáveis do catálogo, como `SURF-WEB-ADMIN` e `SURF-IOS-CU
 
 Registre as diferenças intencionais entre canais e confira a paridade apenas quando estiver prevista. Identifique cada tela, diálogo, painel, notificação, comando ou fluxo com um `INT-<SURFACE>-NNN` único, como `INT-WEB-001` ou `INT-CLI-001`. Classifique cada alteração como `NEW`, `MODIFIED`, `REMOVED` ou `UNCHANGED`. Nas revisões, preserve o ID de cada interação que já esteja identificada e mantenha as referências cruzadas.
 
+Nas interações afetadas, confronte ações, estados, contratos, wireframes e evidências com o comportamento vigente. Mantenha o `INT-*` quando a interação continuar a mesma, ainda que os requisitos tenham sido divididos ou consolidados. Atualize seus vínculos. Para interações substituídas, registre origens, sucessoras e motivo fora das seções de cobertura, inventário, detalhes e rastreabilidade. Reserve os IDs retirados.
+
+Use `REMOVED` para uma remoção prevista em story ou requisito vigente. Mantenha o detalhe, a evidência do estado atual e o resultado esperado após a remoção. Uma interação apenas histórica fica fora das tabelas e contagens vigentes. Preserve capturas anteriores com seu contexto e confira se ainda representam o estado observado antes de reutilizá-las.
+
 ## Etapa 4 — Clarificação
 
 Faça uma pergunta por vez, com até sete perguntas por execução. Consulte o criador somente quando houver decisão material que afete comportamento, arquitetura já aprovada, acessibilidade, tarefas ou estratégia de validação. Preserve a escolha de tecnologia do plano e o escopo da spec. Trate as lacunas desses insumos conforme a etapa 1.
@@ -71,7 +77,7 @@ Use `needs_creator` com a pergunta ou ação necessária. Em `summary`, registre
 
 ## Etapa 5 — Especificação
 
-Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente. Refira os IDs das regras de comunicação aplicadas a cada interação e encaminhe novas regras de apresentação ou conteúdo ao SDD Interaction Standards.
+Preencha o [template](../templates/interface-spec.md) conservando os títulos, rótulos e tabelas que o validador reconhece. Use uma única ocorrência de cada seção obrigatória e mantenha os detalhes vigentes em `## Interaction Details`. Use links relativos para a spec, o plano, o catálogo de superfícies e os contratos. Mantenha `Current-State Evidence` quando alguma interação modificar ou remover interface existente. Refira os IDs das regras de comunicação aplicadas a cada interação e encaminhe novas regras de apresentação ou conteúdo ao SDD Interaction Standards.
 
 Para interações com ícones, vincule `docs-tlf/interaction-standards/iconography.md` em `Communication Standards` e registre as chaves efetivas por interação. Confira significado, contexto e tamanho de uso. Quando a alteração introduzir símbolo ou uso ainda sem definição, encaminhe a decisão ao SDD Interaction Standards antes de especificar a adoção da chave.
 

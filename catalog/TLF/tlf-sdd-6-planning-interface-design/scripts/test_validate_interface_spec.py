@@ -326,6 +326,42 @@ class InterfaceSpecValidatorTest(unittest.TestCase):
         self.assertNotEqual(0, result.returncode)
         self.assertIn("duplicate Interaction ID", result.stderr)
 
+    def test_ignores_previous_and_retired_details_in_history(self) -> None:
+        content = document(
+            [("SURF-WEB-ADMIN", "WEB", "FULL")],
+            [("INT-WEB-001", "SURF-WEB-ADMIN", "WEB", "MODIFIED")],
+        )
+        history = "\n## Histórico de revisões\n\n" + detail(
+            "INT-WEB-001", "SURF-WEB-ADMIN", "WEB"
+        ) + detail("INT-WEB-002", "SURF-WEB-ADMIN", "WEB")
+        result = self.run_validator(content + history)
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_rejects_detail_present_only_in_history(self) -> None:
+        content = document(
+            [("SURF-CLI-OPS", "CLI", "FULL")],
+            [("INT-CLI-001", "SURF-CLI-OPS", "CLI", "REMOVED")],
+            details=[],
+        )
+        history = "\n## Histórico de revisões\n\n" + detail(
+            "INT-CLI-001", "SURF-CLI-OPS", "CLI", "REMOVED"
+        )
+        result = self.run_validator(content + history)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("inventory items without details: INT-CLI-001", result.stderr)
+
+    def test_rejects_duplicate_interaction_details_sections(self) -> None:
+        content = document(
+            [("SURF-WEB-ADMIN", "WEB", "FULL")],
+            [("INT-WEB-001", "SURF-WEB-ADMIN", "WEB", "NEW")],
+        )
+        duplicate = "\n## Interaction Details\n\n" + detail(
+            "INT-WEB-001", "SURF-WEB-ADMIN", "WEB"
+        )
+        result = self.run_validator(content + duplicate)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("duplicate required heading: ## Interaction Details", result.stderr)
+
     def test_rejects_missing_canonical_state(self) -> None:
         valid_detail = detail("INT-WEB-001", "SURF-WEB-ADMIN", "WEB")
         result = self.run_validator(
