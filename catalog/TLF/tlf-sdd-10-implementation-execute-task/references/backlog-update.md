@@ -15,10 +15,10 @@ Antes de sincronizar, reconfirme os critérios vigentes afetados. Se uma mudanç
 - Para execução parcial, mantenha em aberto os itens cuja conclusão ainda depende de trabalho ou verificação. Use `[~]` ou `[!]` para progresso ou bloqueio confirmado quando a convenção do backlog e o contexto autorizarem a atualização. Se o bloqueio for detectado antes da execução, reporte a dependência e preserve os checkboxes pendentes. Quando necessário, registre a razão no relatório.
 - Para itens já marcados, preserve a prova anterior e acrescente apenas evidência nova pertinente, com o critério que ela confirma. Se a prova atual for insuficiente, relate a lacuna, sem contar o ID em `completed_item_ids`. Considere somente subtarefas vigentes ao confirmar o pai. Evite repetir notas, criar trabalho emergente equivalente ou regravar um backlog já sincronizado.
 
-Exemplo de evidência junto à marcação.
+Junto à marcação, deixe uma evidência curta que permita reconhecer o critério, o alvo e o resultado ou uma referência precisa ao registro disponível. Se a prova for parcial, registre seu limite sem atribuir conclusão ao restante. Exemplo de uma verificação de persistência.
 
 ```markdown
-- [x] 1.1.3 Implementar UserRepository <!-- validado no código existente e pelo teste do repositório -->
+- [x] 1.1.3 Verificar a unicidade concorrente no repositório <!-- Teste de integração de gravações concorrentes, build 42, banco do cenário de unicidade do quickstart. Duas tentativas, uma inserção e um conflito. -->
 ```
 
 ## Registrar trabalho emergente

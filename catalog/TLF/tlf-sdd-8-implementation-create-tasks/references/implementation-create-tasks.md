@@ -32,7 +32,7 @@ Use `output_path` quando explicitamente fornecido. Nos demais casos, aplique `ou
 Leia as instruções do projeto e as seções pertinentes das fontes para caracterizar o escopo e suas dependências:
 
 - `docs-tlf/specs/<feature-short-name>/spec.md` para requisitos, histórias, entidades, critérios de sucesso e casos extremos.
-- `docs-tlf/planning/<feature-short-name>/plan.md`, contratos e modelo de dados para arquitetura, estrutura, dependências e cenários de validação.
+- `docs-tlf/planning/<feature-short-name>/plan.md`, contratos e modelo de dados para arquitetura, estrutura e dependências. Consulte `quickstart.md` na mesma pasta, quando existir, para os cenários de validação.
 - `docs-tlf/planning/interaction-surfaces.md` para o catálogo de superfícies, quando disponível.
 - `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` para cobertura, estados, wireframes e rastreabilidade das interações aplicáveis.
 - `docs-tlf/checklists/<feature-short-name>/*.md` para achados, ambiguidades e decisões humanas em aberto.
@@ -91,6 +91,8 @@ Ordene as fases pelas dependências reais. Uma sequência possível inclui funda
 Numere fases, tarefas e subtarefas hierarquicamente. Mantenha pelo menos uma tarefa por fase e pelo menos três subtarefas por tarefa, salvo justificativa explícita para uma tarefa menor. A subtarefa herda a criticidade da tarefa. Use as tags efetivas da configuração e as descreva na legenda. No padrão, `[C]` é crítico por impacto financeiro, regulatório, segurança, SLA ou bloqueio operacional. `[A]` é essencial à operação da feature. `[M]` é necessário e adiável no recorte.
 
 Use `Ref:` para identificar os requisitos, histórias, UCs, ADRs, decisões técnicas, contratos e pendências reais que sustentam a tarefa. Inclua subtarefa concreta de teste, validação ou verificação em cada tarefa de implementação. Dimensione os testes pelo risco. Documente o que está fora do backlog e o motivo. Se a exclusão também afetar o MVP, indique esse efeito e o que pode entrar em outro incremento.
+
+Preserve as [condições de verificação](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md#planejar-a-verificação) na subtarefa ou em `Ref:` com vínculo preciso ao cenário. Identifique o resultado observável e as dependências que precisam ser reais. Se uma simulação cobrir só parte do critério, deixe explícita a verificação complementar exigida. Na ausência de quickstart, use os critérios das fontes disponíveis.
 
 ### Interações humanas
 

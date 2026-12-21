@@ -22,3 +22,4 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 - Ambos os trabalhos — Leia [iconografia](references/iconography.md) para registrar a aplicabilidade, o inventário e a política técnica, ou verificar seu cumprimento.
 - `define-interaction-standards` — Use a referência da fundação e os [templates](templates/foundation.md) para registrar as regras do projeto.
 - `audit-interaction-standards` — Leia [auditoria de interações](references/audit.md) para avaliar evidências e entregar o relatório.
+- `audit-interaction-standards` — Ao usar resultados de teste, consulte a [validade das evidências](../tlf-sdd-10-implementation-execute-task/references/test-evidence.md) para conferir a superfície e a versão efetivamente observadas.

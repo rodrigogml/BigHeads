@@ -141,6 +141,8 @@ Use o [template de quickstart](../templates/quickstart.md) para descrever os pas
 - **Interface Design `REQUIRED`** — Inclua `Human Interaction Roundtrip`, partindo de uma interação humana crítica, atravessando o contrato real e terminando no estado, erro ou retorno observável aprovado. O detalhamento da interação será feito na etapa apropriada.
 - **Persistência** — Para os fluxos críticos com regras na matriz de integridade, vincule os cenários às respectivas regras. Cubra gravações concorrentes, conflito e falha parcial conforme o risco. Declare o resultado de cada tentativa e o estado final dos dados, inclusive após recuperação. Por exemplo, duas inclusões válidas e concorrentes de um código livre e exclusivo por catálogo devem produzir um registro e um conflito no mesmo catálogo. Em catálogos distintos, ambas devem ter sucesso.
 
+Para cada cenário, aplique as [orientações de planejamento da verificação](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md#planejar-a-verificação). Relacione o critério às condições que tornam o resultado conclusivo. Quando houver mais de uma versão ou ambiente possível, indique como reconhecer o alvo certo. Especifique as simulações aceitáveis e os limites do que demonstram, preservando os percursos reais exigidos acima.
+
 Identifique como planejadas as verificações que dependam da implementação e diferencie-as de verificações executadas durante o trabalho.
 
 ### Convenções de borda

@@ -10,6 +10,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado da revisã
 
 ## Referências
 
+- `implementation-review-task` — Ao conferir provas de execução, consulte a [validade das evidências de teste](../tlf-sdd-10-implementation-execute-task/references/test-evidence.md) para avaliar a versão, as condições e as limitações.
 - `implementation-review-task` — Leia [references/implementation-review-task.md](references/implementation-review-task.md) e [references/reports-curation.md](references/reports-curation.md) em toda execução. Use a primeira para selecionar o backlog, calcular métricas, auditar evidências e relatar o resultado. Use a segunda para verificar a autorização e o destino de uma gravação solicitada.
 - `implementation-review-task` — Use [scripts/metrics.sh](scripts/metrics.sh) para extrair métricas quando compatível com o backlog e o ambiente.
 - `implementation-review-task` — Quando houver revisão funcional ou itens retirados, consulte [revisões da spec](../tlf-sdd-3-specification-specify/references/revision-consumption.md) e [revisões do backlog](../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md).

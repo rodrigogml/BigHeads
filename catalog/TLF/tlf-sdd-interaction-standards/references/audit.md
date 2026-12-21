@@ -4,6 +4,8 @@ Identifique canais, superfícies, requisitos, IDs `INT-*` e tarefa do recorte. L
 
 Para uma mudança que afete comunicação, avalie as regras aplicáveis ao comportamento alterado e reúna evidência reproduzível.
 
+Ao avaliar [evidências de teste](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md), delimite em `evidence` o alvo efetivamente observado e as simulações que influenciam a conclusão. Uma prévia pode comprovar a composição da mensagem. Se a regra também exigir comprovação da entrega ao destinatário, confira a evidência dessa etapa separadamente. Para uma aplicação servida, confirme que a versão carregada corresponde ao recorte quando isso afetar o resultado.
+
 Se a regra ou o aceite mudou, compare o cenário, a superfície e a versão observados com os atuais. Preserve as auditorias anteriores. Identifique a parte ainda comprovada e registre como `unverified` o critério incidente sem prova suficiente. Quando a evidência demonstrar violação, use `nonconforming`.
 
 - GUI — Observe os estados habilitado, desabilitado e somente leitura, as affordances de edição, o resultado da ativação de botões e as variações nos tamanhos ou métodos de entrada relevantes.

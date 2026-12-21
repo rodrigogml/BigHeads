@@ -2,6 +2,16 @@
 
 Cenários de teste que validam a implementação end-to-end. Um cenário por fluxo crítico (happy path + pelo menos um error case).
 
+<!-- Em cada cenário aplicável, associe o critério ao resultado observável. Indique as condições que afetam a conclusão e compartilhe as comuns entre cenários. -->
+
+## Condições de verificação
+
+| Cenário e critério | Alvo e como reconhecê-lo | Condições e dependências reais necessárias | Simulações permitidas e limites da prova |
+|---|---|---|---|
+| [Cenário e requisito] | [Versão, serviço ou módulo, conforme o risco] | [Condições que mudam o resultado] | [O que pode ser substituído e o que fica sem comprovação] |
+
+<!-- Omita a tabela quando os passos já registrarem essas condições. Registre aqui o que será verificado. Os resultados da execução pertencem ao trabalho que realizar a verificação. -->
+
 ## Scenario 1: [Happy Path]
 
 1. [Passo]

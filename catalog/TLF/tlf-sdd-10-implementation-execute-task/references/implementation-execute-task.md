@@ -15,7 +15,7 @@ Resolva os caminhos relativos dos arquivos a partir de `project_root`. Na ausên
 
 ## 0. Confirmar premissas técnicas
 
-Antes de decidir com base numa afirmação sobre runtime, problema técnico, presença de símbolo, versão, schema, tipo, API ou payload, execute uma sonda empírica e guarde o comando e o fragmento literal da saída. Aplique esta regra antes e durante a implementação. Exemplos de sondas úteis seguem na tabela.
+Antes de decidir com base numa afirmação sobre runtime, problema técnico, presença de símbolo, versão, schema, tipo, API ou payload, confirme o alvo e as permissões da sonda empírica. Execute a sonda autorizada e guarde o comando e o fragmento literal pertinente da saída, omitindo dados sensíveis e sinalizando as omissões. Se faltar acesso, mantenha a premissa sem confirmação. Aplique esta regra antes e durante a implementação. Exemplos de sondas úteis seguem na tabela.
 
 | Afirmação | Evidência adequada |
 |-----------|--------------------|
@@ -75,6 +75,8 @@ Se surgir trabalho em outra camada, interrompa a etapa afetada, revise o plano e
 
 ## 5. Testar
 
+Confira os critérios da tarefa e os cenários aplicáveis de `quickstart.md`, quando houver. Use a [referência de evidências de teste](test-evidence.md) para confrontar o alvo previsto com o efetivamente exercitado, identificar substituições e conferir quais casos rodaram. Se descobrir que o teste atingiu outra versão, corrija o alvo dentro da autorização e repita os casos afetados quando possível. Preserve a distinção entre as tentativas.
+
 Execute os testes existentes pertinentes e acrescente cobertura quando a alteração exigir. Use primeiro os comandos do projeto. Para documentação, confira links internos, Mermaid, tabelas, ortografia e terminologia. Quando faltar ferramenta documental, faça a revisão manual pertinente e declare o método.
 
 Para `INT-*`, combine testes de unidade, componente, integração ou ponta a ponta conforme o risco. Verifique os contratos com dados de teste reais ou com a execução real do comando, complementando os mocks. Renderize a UI gráfica nos form factors declarados e verifique os estados e a acessibilidade. Registre evidência visual quando exigida. Para CLI/TUI, verifique ajuda, stdout, stderr, códigos de saída e modo não interativo quando aplicáveis. Use evidências proporcionais ao risco.
@@ -101,6 +103,8 @@ Corrija falhas dentro do escopo e rode novamente. Quando uma falha for preexiste
 
 Prepare o relatório com o item selecionado, o tipo, os arquivos e a evidência por verificação. Distinga as verificações aprovadas das falhas e omissões. Use o estado efetivamente confirmado após atualizar o backlog.
 
+Reconfira a validade dos resultados após as últimas alterações e o build. Registre as condições comuns uma vez. Quando a execução sustentar apenas parte do critério, separe a parte confirmada da pendência. Enquanto faltar uma verificação obrigatória do item, preserve as marcas anteriores e deixe o ID fora de `completed_item_ids`. Use os estados da etapa 9 conforme o progresso e o impedimento reais.
+
 ```markdown
 ## Tarefa Executada
 
@@ -118,8 +122,10 @@ Prepare o relatório com o item selecionado, o tipo, os arquivos e a evidência 
 
 ### Testes e validações
 
-- [x] `comando` — código de saída e evidência
-- [ ] `comando` — falha ou motivo de não execução
+[Alvo e versão observados, como foram identificados, ambiente e simulações relevantes.]
+
+- [x] Critério e `comando` ou procedimento — código de saída quando houver, resultado esperado, observado e alcance da evidência
+- [ ] Critério e verificação pendente — falha, bloqueio, omissão ou limite da prova e o que falta verificar
 
 ### Evidências de interface
 

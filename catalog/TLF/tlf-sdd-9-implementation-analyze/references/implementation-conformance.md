@@ -31,7 +31,7 @@ Parta da operação e siga os pontos que podem alterar seu resultado. Conforme o
 Monte uma verificação para cada combinação pertinente de critério e caminho. Agrupe caminhos somente com evidência de comportamento equivalente, identificando os usos cobertos. Evite contar novamente como verificação uma síntese dos mesmos itens. Se a busca não permitir identificar todos os consumidores, descreva onde procurou e o que ficou de fora.
 
 - **Leitura da implementação** — Cite o arquivo e o símbolo ou trecho decisivo. Demonstre por que o caminho alcança a condição e qual resultado decorre dela. Para alegar uma omissão, mostre o caminho que permite contornar a obrigação. Uma busca textual sem correspondência é insuficiente.
-- **Evidência de execução** — Diferencie um teste escrito de um resultado observado. Confira o cenário, a versão e os limites das provas disponíveis. Se a conclusão depender de comportamento em execução, indique a verificação que ainda falta. Uma marca de conclusão no backlog não comprova o critério.
+- **Evidência de execução** — Diferencie um teste escrito de um resultado observado. Confira a [validade da prova](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md) pelo caso executado, pelo alvo efetivo e pelas dependências reais ou simuladas. Se o critério depender de execução e a prova for insuficiente, use `unverified` e indique a verificação necessária. Uma marca de conclusão no backlog não comprova o critério.
 - **Proteção das informações** — Use caminhos relativos com `/`, referências localizáveis e o mínimo de conteúdo necessário. Omita segredos, dados pessoais e valores sensíveis.
 
 ## 4. Classificar cada verificação

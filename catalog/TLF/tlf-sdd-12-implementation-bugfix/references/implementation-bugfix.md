@@ -65,6 +65,10 @@ Faça mudanças localizadas. Se a correção expuser outra discrepância relevan
 
 ## 8. Verificar
 
+Compare a reprodução com a verificação posterior conforme a [validade das evidências de teste](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md). Confira se o artefato corrigido foi efetivamente exercitado e se as condições relevantes do defeito foram mantidas ou justificadamente reproduzidas. Em `Verification`, distinga os alvos, as simulações e o efeito observado em cada tentativa. Em investigação, respeite o modo de leitura e registre as sondas separadamente.
+
+Se a correção já foi aplicada e faltar uma prova exigida, use `bugfix_partial` com o `verification_status` correspondente às verificações pós-correção. Uma validação adicional em outro ambiente só condiciona a conclusão quando o critério ou o projeto a exigir.
+
 Use os comandos do projeto para a cadeia aplicável de build, testes e lint ou análise estática. Exemplos incluem `npm run build`, `npx tsc --noEmit`, `go build ./...`, `cargo build`, `python -m compileall .`, `mvn compile`, `dotnet build`, `npm test`, `go test ./...`, `cargo test`, `pytest`, `mvn test`, `dotnet test`, `npm run lint`, `ruff check .`, `go vet ./...` e `cargo clippy -- -D warnings`. Use os que o stack e o módulo realmente sustentam. Registre comando, código de saída e evidência de cada verificação. Justifique o que ficar sem execução e relate as falhas e seus efeitos.
 
 Para um bug sutil ou recorrente, escreva ou use um teste de regressão e confirme a falha antes do fix. Cubra casos extremos relevantes, aplique a correção mínima, repita o teste específico e rode a verificação ampla aplicável. Procure referências residuais com `rg` após renomeações ou refatorações, inclusive em tipos gerados, configs, fixtures, contratos e testes.

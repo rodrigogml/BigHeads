@@ -41,6 +41,10 @@ Quando houver retiradas ou substituições, identifique no resumo os totais de `
 
 ## 3. Auditar status e evidências
 
+Compare os critérios e os cenários previstos, inclusive em `quickstart.md` quando disponível, com a [evidência de teste](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md) registrada. Em leitura, identifique o que foi exercitado, a versão, as dependências reais ou simuladas e as lacunas relevantes. Aceite provas equivalentes sustentadas pelas fontes, inclusive registros anteriores em outros formatos.
+
+Em `Possíveis Inconsistências`, identifique por ID uma conclusão sem prova suficiente, o alcance confirmado e a menor verificação ainda necessária. Preserve as marcações e `metrics`. Uma dúvida sobre o ambiente ou um caso ignorado, por si só, não demonstra falha do produto.
+
 Compare o que o item pede com o estado observável do projeto. Para uma tarefa documental, confirme que o arquivo correto existe e o conteúdo contempla o pedido. Para código, procure a implementação coerente com os requisitos e evidências verificáveis de comportamento, build ou teste. Cite sempre a referência concreta, como caminho e seção, símbolo, trecho de output ou registro de teste. Quando houver histórico Git, use `git status --short`, `git log --oneline -20` ou `git log --oneline --grep="<termo>"` como fontes auxiliares. Corrobore o histórico com evidência do artefato ou do comportamento. Mantenha as verificações em leitura.
 
 Para trabalho provavelmente concluído mas ainda pendente, registre a marca atual, as evidências e o que precisa ser confirmado. Encaminhe ao SDD Implementation Execute Task para validar e sincronizar as marcações com autorização. Para alterações estruturais do backlog, indique o SDD Implementation Create Tasks. Registre separadamente conclusões marcadas sem evidência suficiente ou em conflito com o escopo. Se nenhuma inconsistência for encontrada, declare o resultado explicitamente.
@@ -56,6 +60,8 @@ Para alterações em componentes compartilhados de GUI, confronte a [análise de
 Em `Cobertura de Interfaces`, indique consumidores e capacidades com evidência atual ou pendente. Registre omissões e divergências em `Possíveis Inconsistências`, com a fonte e o responsável. Encaminhe a manutenção das fichas ao SDD Interaction Standards e preserve as marcações e as métricas do backlog.
 
 ## 4. Verificar dependências e priorizar
+
+Deixe fora de `recommended_task_refs` a tarefa que depende de uma garantia obrigatória ainda sem comprovação, mesmo que o pré-requisito esteja marcado como concluído. Identifique o vínculo e a condição de liberação. Avalie normalmente o trabalho independente e a própria tarefa de verificação, se estiver pronta.
 
 Leia `Ref:`, dependências entre tarefas e fases, matriz de dependências e bloqueios entre serviços. Informe a causa e a ação necessária para desbloquear. Reconcile o status registrado com o andamento real das dependências. Sinalize dependências indefinidas, ciclos ou bloqueios aparentes cuja conclusão ainda precise de evidência.
 

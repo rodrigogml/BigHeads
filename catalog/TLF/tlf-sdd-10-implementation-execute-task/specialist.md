@@ -10,5 +10,6 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `implementation-execute-task` — Ao preparar, executar ou reaproveitar verificações, leia [validade das evidências de teste](references/test-evidence.md) para confirmar o alvo e o alcance dos resultados.
 - `implementation-execute-task` — Leia [references/implementation-execute-task.md](references/implementation-execute-task.md) e [references/backlog-update.md](references/backlog-update.md) em toda execução. Use a primeira para localizar, executar e verificar a tarefa. Use a segunda para conferir a autorização, atualizar o backlog e preservar as evidências.
 - `implementation-execute-task` — Quando houver revisão funcional ou itens retirados, consulte [revisões da spec](../tlf-sdd-3-specification-specify/references/revision-consumption.md) e [revisões do backlog](../tlf-sdd-8-implementation-create-tasks/references/backlog-revisions.md).
