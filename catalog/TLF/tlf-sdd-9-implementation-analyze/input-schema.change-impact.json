@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_root": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Raiz acessível do projeto consumidor, absoluta ou relativa ao diretório de trabalho."
+    },
+    "feature_short_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}(?![\\s\\S])",
+      "description": "Identificador da funcionalidade de origem quando a mudança é descrita em texto."
+    },
+    "spec_path": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Caminho da spec em docs-tlf/specs/<feature>/spec.md para a mudança em texto. Resolva caminhos relativos a partir de project_root."
+    },
+    "change_request": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Mudança funcional em texto, com a regra anterior, o novo resultado e os limites conhecidos."
+    },
+    "source_paths": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "\\S"},
+      "description": "Fontes complementares de leitura no projeto, como um contrato, um teste ou uma evidência. Caminhos relativos partem de project_root."
+    },
+    "proposal": {
+      "description": "Mudança no formato de result.outputs de revision_proposed ou spec_revised, inclusive dados equivalentes de outra origem. base_sha256 identifica a versão anterior.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spec_path": {"type": "string", "pattern": "^docs-tlf/specs/[a-z0-9]+(?:-[a-z0-9]+){1,3}/spec\\.md$"},
+        "feature_short_name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,3}$"},
+        "base_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "revision": {"type": "string", "pattern": "\\S"},
+        "reason": {"type": "string", "pattern": "\\S"},
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {"type": "string", "enum": ["add", "modify", "remove", "split", "merge"]},
+              "location": {"type": "string", "pattern": "\\S"},
+              "before_ids": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+              "after_ids": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+              "before": {"type": "string"},
+              "after": {"type": "string"}
+            },
+            "required": ["kind", "location", "before_ids", "after_ids", "before", "after"],
+            "oneOf": [
+              {"properties": {"kind": {"const": "add"}, "before": {"const": ""}, "after": {"pattern": "\\S"}, "before_ids": {"maxItems": 0}}},
+              {"properties": {"kind": {"const": "remove"}, "before": {"pattern": "\\S"}, "after": {"const": ""}, "after_ids": {"maxItems": 0}}},
+              {"properties": {"kind": {"const": "modify"}, "before": {"pattern": "\\S"}, "after": {"pattern": "\\S"}}},
+              {"properties": {"kind": {"const": "split"}, "before": {"pattern": "\\S"}, "after": {"pattern": "\\S"}, "before_ids": {"minItems": 1, "maxItems": 1}, "after_ids": {"minItems": 2}}},
+              {"properties": {"kind": {"const": "merge"}, "before": {"pattern": "\\S"}, "after": {"pattern": "\\S"}, "before_ids": {"minItems": 2}, "after_ids": {"minItems": 1, "maxItems": 1}}}
+            ]
+          }
+        }
+      },
+      "required": ["spec_path", "feature_short_name", "base_sha256", "revision", "reason", "changes"]
+    },
+    "message_to_creator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Pergunta original em uma retomada sem a sessão anterior."
+    },
+    "creator_response": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Resposta do criador à pergunta original."
+    }
+  },
+  "required": ["project_root"],
+  "oneOf": [
+    {
+      "required": ["proposal"],
+      "properties": {"feature_short_name": false, "spec_path": false, "change_request": false}
+    },
+    {
+      "required": ["change_request"],
+      "properties": {"proposal": false},
+      "anyOf": [{"required": ["feature_short_name"]}, {"required": ["spec_path"]}]
+    }
+  ],
+  "dependentRequired": {
+    "message_to_creator": ["creator_response"],
+    "creator_response": ["message_to_creator"]
+  }
+}

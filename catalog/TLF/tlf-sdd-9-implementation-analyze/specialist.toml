@@ -1,8 +1,8 @@
 [specialist]
 id = "tlf-sdd-9-implementation-analyze"
 name = "SDD Implementation Analyze"
-short_description = "Audita a consistência e a cobertura entre os artefatos SDD."
-version = 1
+short_description = "Audita a consistência dos artefatos SDD e avalia o impacto de mudanças funcionais."
+version = 2
 
 [[works]]
 id = "implementation-analyze"
@@ -37,3 +37,43 @@ description = "Contagens de achados por severidade, linhas de achados exibidas e
 [[works.outputs]]
 id = "coverage"
 description = "Métricas de requisitos, tarefas, superfícies e interações da feature."
+
+[[works]]
+id = "change-impact"
+category = "audit"
+description = "Avaliar em leitura o impacto de uma mudança proposta ou aplicada e indicar evidências, limites e responsáveis."
+startup_prompt = """
+Avalie somente o impacto da mudança funcional indicada. Use a proposta estruturada ou a descrição e a spec. Entregue o relatório na resposta, sem editar arquivos.
+project_root: {{workflow.project_root}}
+proposal: {{workflow.proposal}}
+feature_short_name: {{workflow.feature_short_name}}
+spec_path: {{workflow.spec_path}}
+change_request: {{workflow.change_request}}
+source_paths: {{workflow.source_paths}}
+message_to_creator: {{workflow.message_to_creator}}
+creator_response: {{workflow.creator_response}}
+"""
+
+[[works.outcomes]]
+id = "impact_analyzed"
+description = "A comparação foi concluída e o relatório apresenta impactos, evidências, limitações e ações pertinentes."
+
+[[works.outputs]]
+id = "feature_short_name"
+description = "Identificador da funcionalidade de origem."
+
+[[works.outputs]]
+id = "change_state"
+description = "Relação observada entre a mudança e a especificação vigente."
+
+[[works.outputs]]
+id = "impacts"
+description = "Itens avaliados com referências à mudança, alvo, classificação, evidência, providência, responsável e recomendação."
+
+[[works.outputs]]
+id = "limitations"
+description = "Restrições das fontes, da comparação ou da busca que limitam as conclusões."
+
+[[works.outputs]]
+id = "impact_report"
+description = "Relatório Markdown de impacto e encaminhamentos, entregue na resposta."
