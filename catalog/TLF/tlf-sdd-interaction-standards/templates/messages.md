@@ -4,7 +4,14 @@
 
 <!-- Registre contexto, texto ou chave e ação esperada para cada mensagem reutilizável. -->
 
-<!-- Se houver conflitos de integridade visíveis, vincule o resultado da operação à mensagem e à ação segura para cada canal. Diferencie recusa, falha parcial e resultado incerto quando aplicáveis. Omita detalhes internos e dados do outro registro. -->
+## Tratamento de erros por canal
+
+<!-- Registre famílias reutilizáveis e exceções. Vincule a fonte vigente pelo escopo e código ou pela operação e condição. Indique se o texto é resolvido na origem, no canal ou em ambos, com a precedência adotada. Preserve os limites de divulgação inclusive em conflitos de integridade. -->
+
+| Fonte e condição | Canal e destino | Texto ou chave e parâmetros públicos | Efeito confirmado e ação segura | Contingência e verificação |
+|---|---|---|---|---|
+
+<!-- Diferencie recusa, falha parcial e efeito incerto. Defina o tratamento de código, campo ou tradução desconhecidos e parâmetros incompletos. Registre quando exibir a referência da ocorrência e como evitar que respostas superadas afetem dados atuais. -->
 
 ## Clareza dos textos ao usuário
 
@@ -16,7 +23,7 @@
 
 ## Valores e escritas em mensagens
 
-<!-- Registre como isolar nomes, códigos, e-mails e outros valores incorporados, preservando seu conteúdo e direção na apresentação, cópia e exportação. -->
+<!-- Distinga descrições geradas do texto livre da pessoa. Registre como isolar nomes, códigos, e-mails e outros valores incorporados, preservando seu conteúdo e direção na apresentação, cópia e exportação. -->
 
 ## Apresentação de mensagens
 

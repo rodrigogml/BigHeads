@@ -102,6 +102,7 @@ Apontar:
 **Objetivo**: detectar divergência entre convenções declaradas e uso real nos artefatos.
 
 - Comparar `plan.md` seção `Convenções de Borda` contra `data-model.md`, `contracts/*.md`, exemplos de payload e tasks.
+- Para falhas, confrontar os resultados publicados com os que cada consumidor declara tratar. Conferir significado, escopo, parâmetros, alvos e recuperação nas versões suportadas. Quando houver códigos, apontar reutilização incompatível ou dependência de código retirado. Distinguir a identidade do erro de uma eventual referência da ocorrência.
 - Se o plan declara DB em `snake_case`, mas `data-model.md` cita coluna `userName`, apontar `HIGH`.
 - Se contracts declaram payload em `camelCase`, mas exemplo usa `user_name`, apontar `HIGH`.
 - Se tasks atravessam fronteiras sem subtarefa de mapper ou validação de paridade, apontar `MEDIUM` ou `HIGH`, conforme risco.
@@ -137,6 +138,7 @@ Apontar:
 - Comparar acessibilidade contra princípios MUST da constitution.
 - Verificar wireframe obrigatório e coerência com o texto, que permanece fonte de verdade.
 - Comparar campos e operações consumidos contra `contracts/*.md`.
+- Confrontar o efeito declarado da falha com a orientação de `messages.md`, a ação oferecida pela interação e os cenários previstos nas tarefas. Verificar, quando aplicável, a contingência para código desconhecido ou parâmetro ausente, a associação de erros à versão enviada e a confirmação do resultado antes de repetir uma operação de efeito incerto.
 - Verificar rastreabilidade `INT-* -> Story/FR -> Contract -> Task`.
 - Comparar cada capacidade consumida com a ficha e os exemplos do [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md). Distinguir o contrato atual da evolução planejada. Conferir os resultados esperados das regressões sem tratar exemplos ou tarefas previstas como prova de execução. Encaminhar divergências da ficha ao SDD Interaction Standards.
 - Verificar se tasks planejam testes, dados reais, inspeção visual ou contrato CLI/TUI conforme aplicável.

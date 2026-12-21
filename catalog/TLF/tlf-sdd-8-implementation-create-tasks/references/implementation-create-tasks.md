@@ -94,6 +94,12 @@ Use `Ref:` para identificar os requisitos, histórias, UCs, ADRs, decisões téc
 
 Preserve as [condições de verificação](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md#planejar-a-verificação) na subtarefa ou em `Ref:` com vínculo preciso ao cenário. Identifique o resultado observável e as dependências que precisam ser reais. Se uma simulação cobrir só parte do critério, deixe explícita a verificação complementar exigida. Na ausência de quickstart, use os critérios das fontes disponíveis.
 
+### Erros e validações
+
+Para cada falha relevante no recorte, vincule em `Ref:` o contrato vigente da operação e a definição oficial do erro. Quando adotado, consulte `docs-tlf/planning/error-catalog.md` e siga o vínculo à fonte mantida pelo projeto. Planeje a emissão e o tratamento nas versões afetadas, com a ordem de implantação quando houver risco de incompatibilidade. Reaproveite as verificações comuns.
+
+Inclua uma verificação concreta com a condição que provoca a falha, o resultado da operação e a reação esperada do consumidor. Quando aplicável, vincule a interação e `docs-tlf/interaction-standards/messages.md`. Cubra contingências conforme o risco. Por exemplo, após reordenar as linhas durante o envio, um erro deve alcançar o item enviado ainda válido, preservando os valores dos demais.
+
 ### Interações humanas
 
 Mapeie cada superfície `FULL` ou `PARTIAL` e todo `INT-*` aplicável para pelo menos uma tarefa vigente. Inclua `REMOVED` quando representar uma remoção a executar e verificar. Desconsidere IDs apenas históricos. Coloque o ID da interação no título ou em `Ref:` e preencha `Cobertura de Interfaces` com a correspondência real de superfícies, interações e tarefas. Quando houver várias interações, detalhe os respectivos entregáveis e verificações. Registre `DEFERRED` e exclusões conforme os insumos. Decomponha cada interação aplicável em trabalho verificável considerando os aspectos pertinentes.

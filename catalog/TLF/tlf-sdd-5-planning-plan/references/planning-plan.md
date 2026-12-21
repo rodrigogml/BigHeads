@@ -21,6 +21,7 @@ Gere um plano técnico de implementação a partir de uma feature spec suficient
 | Contratos | `docs-tlf/planning/<feature-short-name>/contracts/*.md` | Quando houver interfaces externas aplicáveis, como APIs, CLI ou eventos. |
 | Quickstart | `docs-tlf/planning/<feature-short-name>/quickstart.md` | Quando houver fluxos críticos para validação. É obrigatório nas condições da Fase 1. |
 | Catálogo de superfícies | `docs-tlf/planning/interaction-surfaces.md` | Um por projeto que tenha superfícies de interação humana. |
+| Catálogo de erros | `docs-tlf/planning/error-catalog.md` | Compartilhado e opcional. Avalie a necessidade em todo planejamento, inclusive sem interface humana. |
 
 Use nomes descritivos em minúsculas para os Markdown em `contracts/`. Mantenha os arquivos existentes e a pesquisa que continuem válidos e pertinentes ao escopo. Siga a [curadoria do planejamento](planning-curation.md) para todas as gravações.
 
@@ -36,6 +37,7 @@ Use `spec_path` ou o caminho `docs-tlf/specs/<feature-short-name>/spec.md` deter
 - Leia `AGENTS.md`, `README.md` e as instruções pertinentes aos diretórios da feature e do planejamento, quando existirem.
 - Consulte `docs-tlf/constitution/constitution.md` quando existir e nenhuma alternativa tiver sido fornecida. Para um briefing não indicado, procure o documento pertinente em `docs-tlf/discovery/`. Se a escolha entre candidatos plausíveis afetar o planejamento, consulte o criador.
 - Leia o catálogo vigente em `docs-tlf/planning/interaction-surfaces.md`, os artefatos existentes da feature, incluindo `research.md`, e as decisões arquiteturais pertinentes quando disponíveis. Revalide fontes, premissas e decisões anteriores antes de reaproveitá-las.
+- Consulte `docs-tlf/planning/error-catalog.md` quando houver, os contratos de falha aplicáveis e os registros oficiais dos produtores e consumidores. Verifique se já há uma decisão sobre a identidade e a exposição de erros no projeto.
 - Registre os caminhos e fatos relevantes para as decisões. Contexto recebido para leitura não amplia o escopo autorizado de gravação.
 
 Uma spec suficientemente clara sustenta decisões técnicas sem mudar requisitos ou escopo funcional. Uma lacuna factual sobre o comportamento pertence ao criador ou à clarificação da spec. Use `needs_creator` para resolver o impedimento ou encaminhar ao SDD Specification Clarify. Uma dúvida técnica admissível pode ser resolvida na Fase 0.
@@ -127,6 +129,10 @@ Quando a feature criar, alterar, substituir ou remover um componente compartilha
 - Compare o comportamento atual com o proposto por consumidor, inclusive valores padrão e efeitos observáveis mesmo quando a assinatura se mantém. Justifique a compatibilidade, a decisão e a sequência de migração quando necessária. Identifique impactos fora da feature e encaminhe-os aos responsáveis, preservando o escopo autorizado.
 - Encaminhe a criação ou revisão das fichas e exemplos do manual ao SDD Interaction Standards. Identifique as demonstrações e os testes a atualizar na implementação. Planeje regressões por comportamento afetado, incluindo consumidores que devem conservar o resultado anterior. Vincule os cenários críticos ao `quickstart.md` quando aplicável.
 
+### Contratos de erros
+
+Aplique os [critérios de definição e reutilização](error-contracts.md). Registre no plano o modelo aplicável, a justificativa e a fonte oficial, inclusive quando a decisão for dispensar o catálogo. Se o recorte exigir uma definição compartilhada ou um índice, use o [template de catálogo de erros](../templates/error-catalog.md). Preserve os escopos e códigos existentes. Nos contratos da feature, vincule cada falha à operação e indique apenas os detalhes próprios da fronteira. Para uma operação interna sem contrato externo, registre a decisão pertinente no plano.
+
 ### Contratos de interface
 
 Para APIs, CLI, eventos e demais interfaces externas afetadas, use o [template de contratos](../templates/contracts.md). Separe os grupos de endpoints, comandos ou eventos em arquivos de `contracts/` e descreva entradas, saídas, autenticação, autorização, validações e erros aplicáveis. Ferramentas puramente internas que não exponham uma interface externa do recorte dispensam estes arquivos.
@@ -181,15 +187,15 @@ Preencha `Complexity Tracking` somente para decisões que precisem de justificat
 
 ## Etapa 7 — Revalidar a constituição
 
-Após o design, repita a verificação dos princípios aplicáveis. Compare pesquisa, modelo, contratos, catálogo, quickstart e plano. Corrija conflitos resolvíveis no escopo, atualize a tabela e repita as verificações afetadas. Se persistir violação de `MUST`, consulte o criador antes da conclusão e do salvamento. O trabalho só fica pronto quando os princípios obrigatórios forem atendidos e as lacunas impeditivas estiverem resolvidas.
+Após o design, repita a verificação dos princípios aplicáveis. Compare pesquisa, modelo, contratos, catálogos aplicáveis, quickstart e plano. Corrija conflitos resolvíveis no escopo, atualize a tabela e repita as verificações afetadas. Se persistir violação de `MUST`, consulte o criador antes da conclusão e do salvamento. O trabalho só fica pronto quando os princípios obrigatórios forem atendidos e as lacunas impeditivas estiverem resolvidas.
 
 ## Etapa 8 — Salvar, conferir e relatar
 
 Confira a autorização, os caminhos, as versões atuais e a [curadoria do planejamento](planning-curation.md) antes de gravar. Se houver aprovação prévia exigida, apresente os artefatos propostos, os efeitos das alterações e a criação da curadoria, quando aplicável. Prepare e confira o conjunto antes da gravação. Preserve encoding, quebras de linha e conteúdo fora do escopo em edições.
 
-Grave primeiro os artefatos de apoio que o plano referencia, incluindo o catálogo quando houver atualização. Confira cada gravação e grave `plan.md` depois de verificar as dependências e os links. Se um arquivo novo surgir entre as verificações e a criação, preserve-o e reavalie o caso. Se houver falha parcial, informe os arquivos efetivamente gravados e o que ficou pendente. Em nova tentativa, confira o estado atual, preserve mudanças alheias e complete apenas o que faltar no escopo autorizado.
+Grave primeiro os artefatos de apoio que o plano referencia, incluindo os catálogos com alterações. Confira cada gravação e grave `plan.md` depois de verificar as dependências e os links. Se um arquivo novo surgir entre as verificações e a criação, preserve-o e reavalie o caso. Se houver falha parcial, informe os arquivos efetivamente gravados e o que ficou pendente. Em nova tentativa, confira o estado atual, preserve mudanças alheias e complete apenas o que faltar no escopo autorizado.
 
-Antes de concluir, confirme que os arquivos e links pertinentes existem, que o catálogo mantém IDs estáveis, que os contratos e cenários de validação são coerentes e que o plano não contém `NEEDS CLARIFICATION` pendente. Registre a aplicabilidade de Interface Design com o motivo quando for `N/A`.
+Antes de concluir, confirme que os arquivos e links pertinentes existem, que os catálogos mantêm IDs estáveis, que os contratos e cenários de validação são coerentes e que o plano não contém `NEEDS CLARIFICATION` pendente. Registre a aplicabilidade de Interface Design com o motivo quando for `N/A`. Em `artifacts`, inclua o catálogo de erros uma única vez quando aplicável e conferido. Fontes externas apenas consultadas ficam no relato das fontes.
 
 Na entrega, liste os artefatos aplicáveis criados, atualizados ou conferidos sem alterações, o resultado da constituição e as fontes usadas. Indique, conforme o plano, Interface Design quando aplicável, checklist de requisitos, criação de tarefas e análise de consistência após a decomposição.
 

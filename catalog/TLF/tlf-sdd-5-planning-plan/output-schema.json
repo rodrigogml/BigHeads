@@ -50,7 +50,12 @@
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
-                      "path": {"type": "string", "pattern": "^docs-tlf/planning/(interaction-surfaces\\.md|[a-z0-9]+(?:-[a-z0-9]+){1,3}/((plan|research|data-model|quickstart)\\.md|contracts/[a-z0-9][a-z0-9._-]*\\.md))$"},
+                      "path": {
+                        "anyOf": [
+                          {"type": "string", "enum": ["docs-tlf/planning/interaction-surfaces.md", "docs-tlf/planning/error-catalog.md"]},
+                          {"type": "string", "pattern": "^docs-tlf/planning/[a-z0-9]+(?:-[a-z0-9]+){1,3}/((plan|research|data-model|quickstart)\\.md|contracts/[a-z0-9][a-z0-9._-]*\\.md)$"}
+                        ]
+                      },
                       "status": {"type": "string", "enum": ["created", "updated", "unchanged"]}
                     },
                     "required": ["path", "status"]

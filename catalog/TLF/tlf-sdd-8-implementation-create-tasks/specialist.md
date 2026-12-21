@@ -10,6 +10,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `implementation-create-tasks` — Quando o escopo envolver tratamento de erros ou validações, consulte o [contrato de erros](../tlf-sdd-5-planning-plan/references/error-contracts.md) para planejar a verificação entre produtor e consumidores. Quando houver comunicação com pessoas, consulte também as [mensagens de erro](../tlf-sdd-interaction-standards/references/error-messages.md) para prever a recuperação no canal.
 - `implementation-create-tasks` — Leia [references/implementation-create-tasks.md](references/implementation-create-tasks.md) e [references/tasks-curation.md](references/tasks-curation.md) em toda execução. A primeira referência define origem, insumos, estrutura, pré-requisitos e validação. A segunda define a curadoria e os destinos autorizados.
 - `implementation-create-tasks` — Use o [template de tarefas](templates/tasks.md) e a [configuração padrão](config.json). Consulte os scripts de numeração e de validação na referência do trabalho conforme o ambiente de execução.
 - `implementation-create-tasks` — Quando houver revisão funcional ou itens retirados, consulte [revisões da spec](../tlf-sdd-3-specification-specify/references/revision-consumption.md) e [revisões do backlog](references/backlog-revisions.md).

@@ -45,12 +45,12 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 **Shared Layout**: [layout name](../../interaction-standards/components/layouts.md#layout-id)
 **Content and Data**: [hierarchy, fields, values and source]
 **Actions and Behavior**: [actions, transitions, confirmations and destructive behavior]
-**Validation and Feedback**: [client/server validation, messages, retry and success feedback]
+**Validation and Feedback**: [client/server validation, message reference, field, row or summary, focus, fallback for unknown or incomplete errors, safe recovery and success feedback]
 **Responsive/Adaptive Behavior**: [desktop, tablet, phone, orientation and input method]
 **Accessibility**: [keyboard, focus, screen reader, contrast, reduced motion and touch target]
 **Localization**: [message keys, formats, long text and RTL behavior]
 **Components and Design System**: [reused/new components and token sources. For shared GUI components, link the usage guide or identify a documentation gap. Describe the capability, configuration and expected effect for this interaction.]
-**Integration and Contracts**: [contract links, operations, payload fields consumed and stale/cache policy]
+**Integration and Contracts**: [contract links, operations, payload fields consumed, applicable error codes or conditions, submitted context and row identity, stale response and cache policy]
 **Telemetry**: [events, properties and sensitive-data exclusions]
 **Wireframe Requirement**: REQUIRED
 **Wireframe**: [embedded diagram or relative path under wireframes/]
@@ -65,11 +65,11 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 | ready | [behavior] | [actions] | [transition] |
 | processing | [behavior or N/A — reason] | [actions] | [transition] |
 | success | [behavior or N/A — reason] | [actions] | [transition] |
-| validation-error | [behavior or N/A — reason] | [actions] | [transition] |
-| remote-error | [behavior or N/A — reason] | [actions] | [transition] |
+| validation-error | [target, message and draft preservation or N/A — reason] | [correction] | [revalidation] |
+| remote-error | [known effects, guidance and public support reference when available or N/A — reason] | [safe actions] | [recovery] |
 | offline | [behavior or N/A — reason] | [actions] | [transition] |
 | access-denied | [behavior or N/A — reason] | [actions] | [transition] |
-| partial-stale | [behavior or N/A — reason] | [actions] | [transition] |
+| partial-stale | [confirmed, pending or outdated results or N/A — reason] | [check uncertain effects before retry] | [reconciliation] |
 
 Duplicate the `### INT-*` section for each inventory item. Omit `Shared Layout` when the interaction uses a feature-specific composition or when there is no applicable shared layout. When a layout applies, link to its stable heading and describe the feature-specific regions, states and adaptations in the interaction detail.
 

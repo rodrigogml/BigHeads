@@ -45,6 +45,8 @@ Se encontrar build, cache ou deploy obsoleto, informe a descoberta e o efeito an
 
 Em cada fronteira, compare o valor observado e o valor esperado. Confirme o comportamento com teste, observação controlada ou código e contrato coerentes com a execução. Cite a origem de cada evidência e separe hipóteses dos fatos verificados.
 
+Para um erro mal interpretado, localize a primeira divergência entre a condição original, o resultado efetivo, o transporte e a reação do consumidor. Compare as versões e a definição oficial no contrato ou na fonte indicada por `docs-tlf/planning/error-catalog.md`, se adotado. Ao correlacionar registros autorizados, diferencie o código do erro da referência de uma ocorrência. Se a falha atingir o usuário, confira a interação e `docs-tlf/interaction-standards/messages.md`. Em validações tardias, reconstrua a associação entre o envio, o registro e o valor atual.
+
 Quando o defeito envolver um componente compartilhado de GUI, compare o uso que falhou com o exemplo mínimo do [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `docs-tlf/interaction-standards/gui.md` ou na ficha vinculada, se houver. Confronte a API pública e o comportamento contratado para distinguir falha do componente, configuração incorreta do consumidor e documentação desatualizada.
 
 ## 5. Identificar discrepâncias
@@ -74,6 +76,8 @@ Use os comandos do projeto para a cadeia aplicável de build, testes e lint ou a
 Para um bug sutil ou recorrente, escreva ou use um teste de regressão e confirme a falha antes do fix. Cubra casos extremos relevantes, aplique a correção mínima, repita o teste específico e rode a verificação ampla aplicável. Procure referências residuais com `rg` após renomeações ou refatorações, inclusive em tipos gerados, configs, fixtures, contratos e testes.
 
 Reverifique o `INT-*` afetado nos estados e form factors declarados. Capture screenshot quando a prova for visual. Em CLI/TUI, registre comando real, stdout, stderr e código de saída conforme o contrato. Distinga o que foi observado localmente do que deve ser verificado depois do deploy.
+
+Quando a correção afetar o tratamento de erros, confira a falha original e a recuperação pelo caminho corrigido. Verifique as contingências pertinentes, como código novo para um consumidor anterior ou linha já editada. Se houver resultado incerto, confirme a proteção contra repetição indevida. Respeite o modo e as permissões da chamada.
 
 Após uma correção compartilhada, repita o cenário original, confira os exemplos afetados e verifique os demais usos em risco, incluindo variações que devem manter o comportamento anterior. Em `Verification`, identifique a capacidade, os consumidores cobertos, os resultados e as lacunas. Encaminhe divergências da ficha e as evidências ao SDD Interaction Standards, preservando os documentos curados.
 

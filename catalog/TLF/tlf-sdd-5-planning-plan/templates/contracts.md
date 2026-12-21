@@ -26,7 +26,10 @@ Contratos de interface externa (APIs, CLI, eventos). Um arquivo por grupo de end
 
 ### Error Responses
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | VALIDATION_ERROR | Invalid input |
-| 409 | CONFLICT | Resource already exists |
+<!-- Adapte o sinal de erro e a representação ao protocolo e à decisão do plano. Vincule a definição compartilhada pelo escopo e pelo identificador quando houver. Mantenha aqui a definição local quando esta operação for a fonte oficial. -->
+
+| Sinal ou status | Identidade ou condição e origem | Parâmetros e alvo permitidos | Efeito confirmado e recuperação |
+|---|---|---|---|
+| [Resposta, evento, saída ou exceção] | [Código e referência ou condição reconhecível] | [Tipos, obrigatoriedade, campo ou item, se aplicável] | [O que ocorreu e o que pode ser feito] |
+
+<!-- Quando pertinente, descreva a associação ao envio e à versão dos valores, múltiplas falhas, referência de ocorrência, texto de contingência autorizado e reação a resposta desconhecida ou incompleta. Inclua exemplos compatíveis com os dados permitidos ao consumidor. -->

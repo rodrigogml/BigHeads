@@ -18,6 +18,12 @@
 **Constraints**: [ex: <200ms p95, <100MB memory ou NEEDS CLARIFICATION]
 **Scale/Scope**: [ex: 10k users, 1M LOC ou NEEDS CLARIFICATION]
 
+## Contratos de erros
+
+[Decisão sobre o uso do catálogo, motivo e fonte oficial no escopo da feature. Vincule o catálogo, o registro existente ou os contratos aplicáveis. Quando não houver erro relevante, justifique.]
+
+<!-- Registre o modelo de comunicação e as convenções adotadas ou referencie a fonte que já os define. Em fluxos internos sem contrato externo, identifique condições observáveis, parâmetros, efeitos e recuperação. -->
+
 ## Interaction Surface Architecture
 
 **Surface Catalog**: [link para docs-tlf/planning/interaction-surfaces.md ou N/A — sem superfície humana]
@@ -61,6 +67,7 @@ docs-tlf/
 │   └── spec.md                   # Functional specification
 └── planning/
     ├── interaction-surfaces.md  # Shared catalog, when applicable
+    ├── error-catalog.md         # Shared error definitions or index, when adopted
     └── <feature-short-name>/
         ├── plan.md               # This file
         ├── research.md           # Phase 0, when applicable

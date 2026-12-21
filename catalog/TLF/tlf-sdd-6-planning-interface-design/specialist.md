@@ -10,6 +10,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `planning-interface-design` — Quando uma interação tratar falhas, consulte a [apresentação de erros entre camadas](../tlf-sdd-interaction-standards/references/error-messages.md) para aplicar a política do canal ao destino, à validade da resposta e à recuperação.
 - `planning-interface-design` — Leia [references/planning-interface-design.md](references/planning-interface-design.md) e [references/interface-design-curation.md](references/interface-design-curation.md) em toda execução. A primeira referência define os insumos, a aplicabilidade, a especificação e a validação. A segunda define a curadoria e os destinos autorizados.
 - `planning-interface-design` — Quando uma revisão da spec afetar as interações, leia [como interpretar a revisão](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para conferir a vigência dos vínculos e das evidências.
 - `planning-interface-design` — Em features com interação humana afetada, use o [template da especificação de interface](templates/interface-spec.md) e a [referência de rastreabilidade](references/traceability.md). Consulte [interfaces gráficas](references/graphical-ui.md) para web, desktop e mobile e [CLI e TUI](references/cli-tui.md) para interfaces de terminal. Execute [o validador](scripts/validate-interface-spec.py) segundo a referência do trabalho.

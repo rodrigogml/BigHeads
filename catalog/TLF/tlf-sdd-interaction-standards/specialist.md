@@ -11,6 +11,7 @@ Informe o estado do trabalho. Trate `NULL` no prompt inicial como entrada omitid
 ## Referências
 
 - Ambos os trabalhos — Leia [fundação e curadoria](references/foundation.md) para usar o catálogo, selecionar canais e conferir os destinos.
+- Ambos os trabalhos — Ao definir ou auditar falhas comunicadas a pessoas, leia [apresentação de erros entre camadas](references/error-messages.md) para vincular a origem, o canal, a recuperação e as evidências.
 - Ambos os trabalhos — Quando uma revisão funcional afetar a interação, leia [como usar a spec revisada](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para delimitar a mudança e a validade das evidências.
 - Ambos os trabalhos — Leia [fundamentos de apresentação e comunicação](references/fundamentals.md) para definir ou verificar as decisões do catálogo v3.
 - Ambos os trabalhos — Leia [validadores e formatadores](references/structured-data.md) ao definir ou auditar `foundation.data-formatting` para dados estruturados.

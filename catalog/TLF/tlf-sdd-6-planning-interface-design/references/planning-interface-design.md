@@ -39,6 +39,7 @@ Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
 - Para componentes reutilizáveis de GUI, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `gui.md` ou nas fichas de `components/` ali vinculadas. Compare as capacidades e os exemplos com a biblioteca adotada. Quando houver mudança compartilhada, consulte também `Impacto em componentes compartilhados` no plano.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - `docs-tlf/planning/<feature-short-name>/contracts/*.md` e `data-model.md` para contratos e dados.
+- Para falhas, `docs-tlf/interaction-standards/messages.md` e a fonte técnica indicada no plano ou contrato da operação, inclusive `docs-tlf/planning/error-catalog.md` quando adotado. Em canal sem fundação, use as decisões aprovadas disponíveis e indique a lacuna.
 - Telas, componentes, rotas, menus, comandos e handlers existentes no escopo.
 - `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` e seus artefatos auxiliares nas revisões.
 
@@ -85,6 +86,7 @@ Para cada `INT-*`, detalhe:
 
 - Superfície, tipo e mudança, propósito, atores, permissões e ponto de entrada.
 - Navegação, hierarquia de conteúdo, dados exibidos, ações, transições, validações e feedback.
+- Nas interações com falhas, aplique a [apresentação de erros entre camadas](../../tlf-sdd-interaction-standards/references/error-messages.md). Em `Integration and Contracts`, vincule a origem por escopo e código ou condição. Em `Validation and Feedback`, associe os casos aplicáveis à mensagem, ao campo, item ou resumo e à recuperação permitida. Defina a contingência para respostas desconhecidas ou incompletas. Para respostas assíncronas, indique como reconhecer a solicitação e a revisão enviadas, localizar o item após reordenação e impedir que um retorno superado substitua o estado atual.
 - Estados `initial`, `loading`, `empty`, `ready`, `processing`, `success`, `validation-error`, `remote-error`, `offline`, `access-denied` e `partial-stale`. Registre a apresentação, as ações e a transição de saída. Para estados inaplicáveis, use `N/A — motivo`.
 - Responsividade e adaptação, métodos de entrada, acessibilidade e localização.
 - Componentes e tokens reutilizados ou novos e a origem do design system. Para componentes compartilhados de GUI, em `Components and Design System`, vincule a ficha aplicável e identifique a capacidade consumida, a configuração e o efeito esperado neste `INT-*`. Quando faltar o manual, registre a fonte disponível e a lacuna para o SDD Interaction Standards. Distinga uma capacidade planejada de uma API comprovada.
@@ -119,6 +121,7 @@ Além da validação estrutural, confira semanticamente:
 - Cada superfície `FULL` ou `PARTIAL` tem ao menos um `INT-*`, e diferenças entre canais estão fundamentadas.
 - Cada item de inventário tem detalhe e rastreabilidade consistente, e os IDs `SURF-*` correspondem ao catálogo.
 - Todos os estados canônicos foram definidos ou têm justificativa, e as regras de acessibilidade, entrada, responsividade e localização são verificáveis.
+- O tratamento das falhas confere com o contrato e a política do canal. Nos casos aplicáveis, a interação preserva o rascunho, indica o foco ou destino, delimita resultados parciais e prevê como confirmar efeitos incertos antes de repetir a operação.
 - Cada vínculo em `Shared Layout` aponta para a ficha aplicável no catálogo do projeto. As regiões, os estados e as variações declarados para a interação são coerentes com a ficha.
 - Os usos compartilhados no recorte estão coerentes com a capacidade documentada e a mudança planejada. Lacunas de documentação e dependências de migração têm encaminhamento.
 - Cada wireframe obrigatório realmente existe como diagrama ou arquivo e está associado à interação certa.

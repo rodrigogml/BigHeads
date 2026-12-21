@@ -14,6 +14,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `implementation-analyze`, `change-impact` e `implementation-conformance` — Quando a análise alcançar erros ou validações, consulte o [contrato de erros](../tlf-sdd-5-planning-plan/references/error-contracts.md) para comparar a publicação com o consumo nas versões aplicáveis. Para o retorno às pessoas, consulte também as [mensagens de erro](../tlf-sdd-interaction-standards/references/error-messages.md) para conferir destino, conteúdo e recuperação.
 - `implementation-analyze`, `change-impact` e `implementation-conformance` — Ao avaliar cenários ou resultados de teste, consulte a [validade das evidências](../tlf-sdd-10-implementation-execute-task/references/test-evidence.md). Use as condições previstas na análise documental e as provas disponíveis na avaliação de impacto e conformidade.
 - `implementation-analyze` — Leia [references/implementation-analyze.md](references/implementation-analyze.md) e [references/consistency-checks.md](references/consistency-checks.md) em toda execução. Use a primeira para descobrir os insumos, modelar e reportar a análise. A segunda detalha os nove passes e suas heurísticas.
 - `change-impact` — Leia [impacto de mudanças funcionais](references/change-impact.md) em toda execução desse trabalho. A referência define como comparar a mudança com a spec, rastrear dependências, qualificar as evidências e recomendar revisões.

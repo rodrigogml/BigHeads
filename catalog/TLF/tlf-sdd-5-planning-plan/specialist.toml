@@ -2,7 +2,7 @@
 id = "tlf-sdd-5-planning-plan"
 name = "SDD Planning Plan"
 short_description = "Transforma uma especificação funcional em plano técnico e artefatos de design."
-version = 1
+version = 2
 
 [[works]]
 id = "planning-plan"
@@ -32,7 +32,7 @@ description = "Identificador da feature, compartilhado pela spec e pelo diretór
 
 [[works.outputs]]
 id = "artifacts"
-description = "Lista dos artefatos de planejamento aplicáveis, com caminho relativo e estado de cada arquivo: created, updated ou unchanged."
+description = "Artefatos de planejamento aplicáveis, incluindo os catálogos de superfícies e de erros quando pertinentes, com caminho relativo e estado created, updated ou unchanged."
 
 [[works.outputs]]
 id = "constitution_status"

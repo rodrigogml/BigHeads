@@ -17,4 +17,5 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 - `planning-plan` — Consulte [operações concorrentes](references/concurrency.md) quando a sobreposição de operações puder afetar uma garantia da feature.
 - `planning-plan` — Consulte [ciclo de vida dos registros](references/record-lifecycle.md) quando a feature depender de mudanças de estado, vigência, conservação ou remoção de registros e seus vínculos.
 - `planning-plan` — Consulte [permissões e autorização](references/authorization.md) quando a feature definir, alterar ou depender de uma regra de acesso a dados ou operações.
+- `planning-plan` — Leia [contratos de erros](references/error-contracts.md) em todo planejamento para avaliar a aplicabilidade, a fonte oficial e o tratamento das falhas. Use o [template do catálogo de erros](templates/error-catalog.md) somente ao criar ou revisar esse artefato compartilhado.
 - `planning-plan` — Ao planejar cenários de validação, consulte a [validade das evidências de teste](../tlf-sdd-10-implementation-execute-task/references/test-evidence.md) para definir o alvo e as condições relevantes.
