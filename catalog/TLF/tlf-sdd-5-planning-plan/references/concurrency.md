@@ -32,7 +32,7 @@ Para processos automatizados, diferencie duas intenções independentes de duas 
 Use os [entregáveis aplicáveis](planning-plan.md#entregáveis) e vincule a decisão ao requisito. Se a garantia existente bastar, indique a evidência no trecho pertinente do plano quando isso for relevante. Se a sobreposição não afetar o recorte, dispense o assunto. Evite reproduzir o catálogo de alternativas no projeto.
 
 - Em `plan.md`, sintetize a abordagem. Quando houver pesquisa, registre em `research.md` a justificativa e as alternativas efetivamente consideradas.
-- Quando a garantia afetar a integridade dos dados, use a matriz de `data-model.md`. Quando uma interface externa estiver envolvida, detalhe nos contratos as condições de aceitação, os resultados distinguíveis e a recuperação permitida.
+- Quando a garantia afetar a integridade dos dados, use a matriz de persistência e integridade de `data-model.md`. Quando uma interface externa estiver envolvida, detalhe nos contratos as condições de aceitação, os resultados distinguíveis e a recuperação permitida.
 - Para um fluxo crítico, descreva em `quickstart.md` uma sequência que coloque a garantia à prova. Indique o que cada participante observa, a ordem relevante, os efeitos de cada tentativa e o estado final esperado. Escolha o cenário pelo risco do projeto.
 
 Por exemplo, considere um saldo inicial de dez unidades. Se duas entradas independentes acrescentarem uma unidade cada, o saldo esperado será doze. Se o mesmo lançamento de uma unidade chegar duas vezes e o projeto exigir efeito único, o saldo esperado será onze. A semelhança dos dados recebidos, por si só, não resolve qual cenário se aplica.

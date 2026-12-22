@@ -24,7 +24,7 @@
 | Tipo e canal | Valor canônico | Leitura | Entrada | Precisão, unidades e validação |
 |---|---|---|---|---|
 
-<!-- Registre valores de apresentação regional, como números, moedas, medidas, datas e horários. Inclua o tratamento de ausente, zero e inválido, a representação civil e temporal e as saídas usadas por automação. Registre os contratos por tipo estruturado na matriz seguinte. -->
+<!-- Vincule a fonte de domínio por tipo e canal. Para números, moedas, medidas, datas e horários, diferencie a leitura regional da saída automatizada. Inclua o tratamento de ausente, zero e inválido e a distinção entre data civil e instante. Quando houver edição, registre os limites, as conversões permitidas e como preservar o valor sem edição. Vincule os casos à verificação de foundation.data-formatting. Registre os contratos por tipo estruturado na matriz seguinte. -->
 
 ## Validação e formatação de dados estruturados
 

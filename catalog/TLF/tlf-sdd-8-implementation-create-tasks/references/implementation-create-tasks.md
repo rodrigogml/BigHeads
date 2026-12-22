@@ -94,6 +94,12 @@ Use `Ref:` para identificar os requisitos, histórias, UCs, ADRs, decisões téc
 
 Preserve as [condições de verificação](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md#planejar-a-verificação) na subtarefa ou em `Ref:` com vínculo preciso ao cenário. Identifique o resultado observável e as dependências que precisam ser reais. Se uma simulação cobrir só parte do critério, deixe explícita a verificação complementar exigida. Na ausência de quickstart, use os critérios das fontes disponíveis.
 
+### Precisão e representação de dados
+
+Quando a representação afetar o resultado, vincule em `Ref:` a regra de domínio e os contratos das transformações envolvidas. Planeje a implementação e a verificação nos pontos que podem mudar o resultado, inclusive em consumidores indiretos. Se a regra mudar, preveja o tratamento aprovado dos dados existentes e a ordem de adaptação dos consumidores.
+
+Escolha, conforme o risco, casos que diferenciem o resultado aprovado de uma conversão indevida. Indique entrada, valor esperado no ponto decisivo e resultado final, com a tolerância autorizada quando houver. Por exemplo, se só a exibição arredonda, preveja editar outro campo, salvar, reabrir e conferir o valor original com toda a precisão.
+
 ### Erros e validações
 
 Para cada falha relevante no recorte, vincule em `Ref:` o contrato vigente da operação e a definição oficial do erro. Quando adotado, consulte `docs-tlf/planning/error-catalog.md` e siga o vínculo à fonte mantida pelo projeto. Planeje a emissão e o tratamento nas versões afetadas, com a ordem de implantação quando houver risco de incompatibilidade. Reaproveite as verificações comuns.

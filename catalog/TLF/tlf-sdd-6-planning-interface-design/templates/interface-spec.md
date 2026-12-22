@@ -43,14 +43,14 @@ Allowed change types: `NEW`, `MODIFIED`, `REMOVED`, `UNCHANGED`.
 **Actors and Permissions**: [roles, visibility and authorization]
 **Entry and Navigation**: [route, menu, deep link, prior and next destinations]
 **Shared Layout**: [layout name](../../interaction-standards/components/layouts.md#layout-id)
-**Content and Data**: [hierarchy, fields, values and source]
+**Content and Data**: [hierarchy, fields, values and source. Where applicable, link the formatting rule and describe what users see, can enter or can clear.]
 **Actions and Behavior**: [actions, transitions, confirmations and destructive behavior]
 **Validation and Feedback**: [client/server validation, message reference, field, row or summary, focus, fallback for unknown or incomplete errors, safe recovery and success feedback]
 **Responsive/Adaptive Behavior**: [desktop, tablet, phone, orientation and input method]
 **Accessibility**: [keyboard, focus, screen reader, contrast, reduced motion and touch target]
 **Localization**: [message keys, formats, long text and RTL behavior]
 **Components and Design System**: [reused/new components and token sources. For shared GUI components, link the usage guide or identify a documentation gap. Describe the capability, configuration and expected effect for this interaction.]
-**Integration and Contracts**: [contract links, operations, payload fields consumed, applicable error codes or conditions, submitted context and row identity, stale response and cache policy]
+**Integration and Contracts**: [contract links, operations, payload fields consumed, applicable error codes or conditions, submitted context and row identity, stale response and cache policy. For conversions, cover unchanged and edited values and applicable machine-readable output.]
 **Telemetry**: [events, properties and sensitive-data exclusions]
 **Wireframe Requirement**: REQUIRED
 **Wireframe**: [embedded diagram or relative path under wireframes/]

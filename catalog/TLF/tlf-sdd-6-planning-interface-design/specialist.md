@@ -10,6 +10,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `planning-interface-design` — Quando a representação de um dado afetar uma interação, consulte [precisão e representação](../tlf-sdd-5-planning-plan/references/data-representation.md) e os [fundamentos de formatação e entrada](../tlf-sdd-interaction-standards/references/fundamentals.md#formatação-e-entrada-de-dados) para aplicar as decisões de domínio e do canal.
 - `planning-interface-design` — Quando uma interação tratar falhas, consulte a [apresentação de erros entre camadas](../tlf-sdd-interaction-standards/references/error-messages.md) para aplicar a política do canal ao destino, à validade da resposta e à recuperação.
 - `planning-interface-design` — Leia [references/planning-interface-design.md](references/planning-interface-design.md) e [references/interface-design-curation.md](references/interface-design-curation.md) em toda execução. A primeira referência define os insumos, a aplicabilidade, a especificação e a validação. A segunda define a curadoria e os destinos autorizados.
 - `planning-interface-design` — Quando uma revisão da spec afetar as interações, leia [como interpretar a revisão](../tlf-sdd-3-specification-specify/references/revision-consumption.md) para conferir a vigência dos vínculos e das evidências.

@@ -18,6 +18,8 @@
 **Constraints**: [ex: <200ms p95, <100MB memory ou NEEDS CLARIFICATION]
 **Scale/Scope**: [ex: 10k users, 1M LOC ou NEEDS CLARIFICATION]
 
+<!-- Quando a representação puder alterar o resultado, registre a estratégia, a fonte da regra e os vínculos com o modelo de dados e os contratos aplicáveis. Para um fluxo interno sem esses artefatos, indique aqui as transformações autorizadas e o resultado esperado. -->
+
 ## Contratos de erros
 
 [Decisão sobre o uso do catálogo, motivo e fonte oficial no escopo da feature. Vincule o catálogo, o registro existente ou os contratos aplicáveis. Quando não houver erro relevante, justifique.]

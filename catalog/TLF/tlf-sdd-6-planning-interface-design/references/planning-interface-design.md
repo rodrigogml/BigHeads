@@ -39,6 +39,7 @@ Leia as instruções do projeto e as fontes aplicáveis, quando disponíveis:
 - Para componentes reutilizáveis de GUI, consulte o [manual de uso](../../tlf-sdd-interaction-standards/references/component-usage.md) em `gui.md` ou nas fichas de `components/` ali vinculadas. Compare as capacidades e os exemplos com a biblioteca adotada. Quando houver mudança compartilhada, consulte também `Impacto em componentes compartilhados` no plano.
 - `docs-tlf/constitution/constitution.md` para princípios e critérios de qualidade.
 - `docs-tlf/planning/<feature-short-name>/contracts/*.md` e `data-model.md` para contratos e dados.
+- Para valores exibidos, recebidos ou editados, confronte as fontes de domínio e os contratos com as matrizes de `docs-tlf/interaction-standards/foundation.md` quando disponíveis. Identifique onde a representação pode alterar o significado ou a precisão.
 - Para falhas, `docs-tlf/interaction-standards/messages.md` e a fonte técnica indicada no plano ou contrato da operação, inclusive `docs-tlf/planning/error-catalog.md` quando adotado. Em canal sem fundação, use as decisões aprovadas disponíveis e indique a lacuna.
 - Telas, componentes, rotas, menus, comandos e handlers existentes no escopo.
 - `docs-tlf/interface-design/<feature-short-name>/interface-spec.md` e seus artefatos auxiliares nas revisões.
@@ -86,6 +87,7 @@ Para cada `INT-*`, detalhe:
 
 - Superfície, tipo e mudança, propósito, atores, permissões e ponto de entrada.
 - Navegação, hierarquia de conteúdo, dados exibidos, ações, transições, validações e feedback.
+- Para valores sujeitos a conversão, vincule em `Content and Data` a regra de `foundation.data-formatting` quando adotada e detalhe o que a pessoa vê, pode digitar ou limpar. Em `Integration and Contracts`, indique como a interação preserva o valor sem edição e como transmite uma mudança explícita. Distinga a saída humana da automatizada, quando coexistirem. Em `Validation and Feedback`, descreva o efeito de atingir ou exceder limites e a recuperação diante de entrada ambígua ou inválida.
 - Nas interações com falhas, aplique a [apresentação de erros entre camadas](../../tlf-sdd-interaction-standards/references/error-messages.md). Em `Integration and Contracts`, vincule a origem por escopo e código ou condição. Em `Validation and Feedback`, associe os casos aplicáveis à mensagem, ao campo, item ou resumo e à recuperação permitida. Defina a contingência para respostas desconhecidas ou incompletas. Para respostas assíncronas, indique como reconhecer a solicitação e a revisão enviadas, localizar o item após reordenação e impedir que um retorno superado substitua o estado atual.
 - Estados `initial`, `loading`, `empty`, `ready`, `processing`, `success`, `validation-error`, `remote-error`, `offline`, `access-denied` e `partial-stale`. Registre a apresentação, as ações e a transição de saída. Para estados inaplicáveis, use `N/A — motivo`.
 - Responsividade e adaptação, métodos de entrada, acessibilidade e localização.
@@ -121,6 +123,7 @@ Além da validação estrutural, confira semanticamente:
 - Cada superfície `FULL` ou `PARTIAL` tem ao menos um `INT-*`, e diferenças entre canais estão fundamentadas.
 - Cada item de inventário tem detalhe e rastreabilidade consistente, e os IDs `SURF-*` correspondem ao catálogo.
 - Todos os estados canônicos foram definidos ou têm justificativa, e as regras de acessibilidade, entrada, responsividade e localização são verificáveis.
+- Quando a apresentação abreviar um valor editável, o detalhe permite verificar o que acontece ao salvar sem modificá-lo e ao alterá-lo explicitamente. Cada mudança de precisão ou unidade corresponde a uma decisão aprovada.
 - O tratamento das falhas confere com o contrato e a política do canal. Nos casos aplicáveis, a interação preserva o rascunho, indica o foco ou destino, delimita resultados parciais e prevê como confirmar efeitos incertos antes de repetir a operação.
 - Cada vínculo em `Shared Layout` aponta para a ficha aplicável no catálogo do projeto. As regiões, os estados e as variações declarados para a interação são coerentes com a ficha.
 - Os usos compartilhados no recorte estão coerentes com a capacidade documentada e a mudança planejada. Lacunas de documentação e dependências de migração têm encaminhamento.

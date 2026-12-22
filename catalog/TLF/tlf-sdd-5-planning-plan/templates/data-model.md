@@ -21,6 +21,16 @@
 
 - [Requisito] — [Condição de origem] → [ação ou evento e condições de aceite] → [resultado e efeitos sobre vínculos e histórico]
 
+## Precisão e representação de dados
+
+<!-- Matriz opcional. Use apenas quando facilitar o confronto entre valores ou transformações relevantes. Omita se os campos ou uma fonte vinculada já registrarem as decisões. Agrupe campos com a mesma regra. -->
+
+| Requisito e dado | Significado e unidade | Representação, limites e precisão | Cálculo, conversão e excedentes | Saída e verificação |
+|---|---|---|---|---|
+| [ID e campos] | [Grandeza ou identidade e estados distintos] | [Tipo, faixa, precisão total e escala quando pertinentes] | [Regra, precisão intermediária, etapa e modo de arredondamento ou recusa] | [Vínculo ao contrato, restrição de apresentação e exemplo esperado] |
+
+<!-- Para alterações, indique a vigência, o efeito nos registros anteriores e o tratamento autorizado. Vincule a análise existente quando houver. -->
+
 ## Persistência e integridade
 
 <!-- Use uma matriz por modelo quando houver garantias de integridade afetadas. Omita a seção nos demais casos. -->

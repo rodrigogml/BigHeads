@@ -132,6 +132,14 @@ Por exemplo, duas pessoas podem acrescentar observações ao mesmo atendimento. 
 
 Quando as fontes deixarem uma decisão crítica em aberto, registre a dúvida dentro do limite de marcadores e siga a Etapa 5. Por exemplo, `[NEEDS CLARIFICATION: Se a conclusão mudar durante a revisão, em que condições a segunda pessoa poderá substituí-la?]`
 
+#### Precisão e representação de dados
+
+Em cada jornada, verifique se interpretar, calcular, converter ou apresentar um dado pode alterar o resultado aceito pelo negócio. Quando houver impacto, consulte as [orientações de precisão e representação](../../tlf-sdd-5-planning-plan/references/data-representation.md) e recupere as decisões vigentes do projeto. Registre na spec apenas as regras funcionais aplicáveis, sem copiar o link interno. Deixe a escolha de tipos técnicos e mecanismos de armazenamento para o planejamento.
+
+Em `Functional Requirements`, identifique o significado do valor e o que precisa ser preservado em cada operação. Conforme o caso, indique unidade, limites, precisão, tolerância aceita, regra e momento do arredondamento e tratamento de entradas que excedam os limites. Diferencie o valor usado no cálculo daquele exibido. Qualquer perda de precisão exige uma regra aprovada que delimite quando e quanto se admite perder.
+
+Nos cenários de aceite, use entradas que revelem a diferença entre interpretações possíveis. Por exemplo, se o projeto distingue omissão de zero em uma alteração de quantidade, indique se omitir a quantidade preserva o saldo e o que ocorre ao informar `0`. Considere também zeros iniciais de códigos e a conservação do dia de uma data civil ao mudar de fuso. Se as fontes deixarem em aberto uma escolha que altere o aceite, mostre os resultados possíveis para a mesma entrada e siga a Etapa 5 dentro do limite de marcadores.
+
 #### Unicidade de nomes
 
 Ao especificar um nome, identifique se o negócio admite repetições. Para nomes que precisam ser únicos, consulte a [política de normalização e unicidade](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) e proponha os padrões pertinentes ao projeto. Considere a possibilidade de homônimos e avalie separadamente nomes legais, códigos, identificadores, e-mails e nomes de usuário. Registre na spec as decisões funcionais e as exceções justificadas, sem incluir o link interno ou as escolhas de implementação.
@@ -172,6 +180,7 @@ Defina resultados mensuráveis por tempo, porcentagem, contagem ou taxa, observ�
 - [ ] Cada superfície humana afetada tem cobertura funcional explícita, sem escolhas de implementação na tabela.
 - [ ] As stories são testáveis de forma independente, têm cenários de aceite e cobrem casos extremos relevantes.
 - [ ] Cada requisito é verificável e os critérios de sucesso são mensuráveis e agnósticos de tecnologia.
+- [ ] Quando a precisão ou a representação afeta o aceite, as regras e os exemplos permitem verificar o resultado esperado, inclusive nos limites relevantes.
 - [ ] Para cada nome que deve ser único, o escopo, os estados e os exemplos de equivalência permitem decidir se uma inclusão ou alteração é válida.
 - [ ] As políticas operacionais aplicáveis estão explícitas e as restrições tecnológicas citadas têm fundamento nas fontes.
 - [ ] As seções opcionais sem conteúdo foram removidas e há no máximo três marcadores de clarificação.

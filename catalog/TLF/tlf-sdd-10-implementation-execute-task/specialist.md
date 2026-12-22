@@ -10,6 +10,7 @@ Trate `NULL` no prompt inicial como entrada omitida. Informe o estado do trabalh
 
 ## Referências
 
+- `implementation-execute-task` — Identifique as transformações de dados relevantes à tarefa. Quando houver, consulte [precisão e representação de dados](../tlf-sdd-5-planning-plan/references/data-representation.md) para implementar e verificar as conversões aprovadas.
 - `implementation-execute-task` — Ao implementar o tratamento de erros ou validações, consulte o [contrato de erros](../tlf-sdd-5-planning-plan/references/error-contracts.md) para preservar o significado entre camadas. Se o erro chegar ao usuário, consulte as [mensagens de erro](../tlf-sdd-interaction-standards/references/error-messages.md) para vincular o retorno ao contexto correto.
 - `implementation-execute-task` — Ao preparar, executar ou reaproveitar verificações, leia [validade das evidências de teste](references/test-evidence.md) para confirmar o alvo e o alcance dos resultados.
 - `implementation-execute-task` — Leia [references/implementation-execute-task.md](references/implementation-execute-task.md) e [references/backlog-update.md](references/backlog-update.md) em toda execução. Use a primeira para localizar, executar e verificar a tarefa. Use a segunda para conferir a autorização, atualizar o backlog e preservar as evidências.

@@ -38,6 +38,7 @@ Use `spec_path` ou o caminho `docs-tlf/specs/<feature-short-name>/spec.md` deter
 - Consulte `docs-tlf/constitution/constitution.md` quando existir e nenhuma alternativa tiver sido fornecida. Para um briefing não indicado, procure o documento pertinente em `docs-tlf/discovery/`. Se a escolha entre candidatos plausíveis afetar o planejamento, consulte o criador.
 - Leia o catálogo vigente em `docs-tlf/planning/interaction-surfaces.md`, os artefatos existentes da feature, incluindo `research.md`, e as decisões arquiteturais pertinentes quando disponíveis. Revalide fontes, premissas e decisões anteriores antes de reaproveitá-las.
 - Consulte `docs-tlf/planning/error-catalog.md` quando houver, os contratos de falha aplicáveis e os registros oficiais dos produtores e consumidores. Verifique se já há uma decisão sobre a identidade e a exposição de erros no projeto.
+- Avalie se interpretar, calcular, comparar, converter, gravar ou apresentar um valor pode mudar o resultado esperado. Quando pertinente, aplique [precisão e representação de dados](data-representation.md). Identifique os exemplos que distinguem resultados aceitáveis. Esclareça as lacunas funcionais impeditivas antes de escolher uma representação técnica.
 - Registre os caminhos e fatos relevantes para as decisões. Contexto recebido para leitura não amplia o escopo autorizado de gravação.
 
 Uma spec suficientemente clara sustenta decisões técnicas sem mudar requisitos ou escopo funcional. Uma lacuna factual sobre o comportamento pertence ao criador ou à clarificação da spec. Use `needs_creator` para resolver o impedimento ou encaminhar ao SDD Specification Clarify. Uma dúvida técnica admissível pode ser resolvida na Fase 0.
@@ -94,6 +95,8 @@ Quando operações puderem interferir entre si, consulte [operações concorrent
 
 Para nomes únicos, siga a [referência de normalização e unicidade](name-uniqueness.md). Confira na spec a equivalência, o escopo, os estados participantes e as exceções. Encaminhe lacunas funcionais relevantes à clarificação antes de escolher o mecanismo de comparação. Avalie o impacto da política sobre os dados existentes.
 
+Para valores sujeitos a conversão ou perda de precisão, confira a capacidade real dos produtores, intermediários e consumidores. Compare alternativas nas [fronteiras afetadas](data-representation.md#representação-e-conversões), inclusive para dados históricos e versões em uso.
+
 Se uma decisão de negócio no banco exigir exceção, vincule o ADR que registra escopo, justificativa, responsável, aprovação, efeitos, concorrência e testes. Se a governança aceitar esse formato, use uma seção `Decision N` de `research.md` como ADR. Quando faltar uma autorização indispensável, use `needs_creator`. Preserve os limites de curadoria e o bloqueio por violação de `MUST`.
 
 Encerre a fase com as decisões técnicas aplicáveis fundamentadas. Para um assunto tratado por outra etapa, registre o encaminhamento e o motivo quando o assunto não impedir o design. Lacunas técnicas que afetam o design e lacunas funcionais que afetam o escopo impedem a Fase 1 e a conclusão do plano.
@@ -102,18 +105,22 @@ Encerre a fase com as decisões técnicas aplicáveis fundamentadas. Para um ass
 
 Inicie após a Fase 0 e com os desconhecidos críticos resolvidos.
 
+### Precisão e representação de dados
+
+Quando aplicável, registre em `plan.md` a estratégia e a fonte da regra. Se houver modelo de dados, use os campos existentes ou a matriz opcional de `data-model.md` para relacionar valores, restrições e transformações. Nos contratos, detalhe a representação na entrada e na saída de cada operação afetada. Em um fluxo interno sem modelo ou contrato separado, mantenha a decisão no plano. Vincule as definições compartilhadas sem duplicá-las.
+
 ### Modelo de dados
 
 Use o [template de modelo de dados](../templates/data-model.md) quando o recorte exigir modelagem. Crie uma seção `## Entity: Name` por entidade relevante. Documente os campos, tipos, restrições, relacionamentos e transições de estado quando aplicáveis. Vincule as entidades aos requisitos e às decisões da pesquisa.
 
-Quando o recorte afetar garantias de integridade, preencha a matriz de `data-model.md` e vincule-a em `Storage` no plano. Inclua garantias existentes das quais um novo caminho de gravação dependa. Registre cada regra uma vez, inclusive quando envolver várias entidades.
+Quando o recorte afetar garantias de integridade, preencha a matriz de persistência e integridade de `data-model.md` e vincule-a em `Storage` no plano. Inclua garantias existentes das quais um novo caminho de gravação dependa. Registre cada regra uma vez, inclusive quando envolver várias entidades.
 
 - Identifique o requisito, o escopo da regra, a camada que decide a operação e o mecanismo que garante o resultado em todos os caminhos de gravação. Vincule a política e o ADR aplicáveis.
 - Para uma regra que deve valer sob concorrência, especifique a garantia atômica adequada à tecnologia. Por exemplo, uma consulta prévia pode orientar a pessoa, mas duas inclusões simultâneas ainda podem encontrar o mesmo código livre. Uma restrição única sobre catálogo e código pode assegurar uma única inclusão nesse escopo.
 - Delimite o que precisa ser gravado em conjunto. Em caso de falha parcial, indique o que permanece confirmado, o que se desfaz e como concluir ou compensar a operação sem duplicar efeitos.
 - Ao introduzir ou alterar uma restrição sobre dados existentes, indique como detectar incompatibilidades, qual tratamento foi autorizado e como verificar a migração. Encaminhe ao criador decisões de negócio pendentes, como qual registro preservar em uma duplicidade.
 
-Para cada regra de nome único, vincule na matriz a grafia persistida, a comparação técnica e a garantia por escopo aos [cenários de verificação](name-uniqueness.md#verificação). Confira a coerência dos exemplos entre a spec, o modelo, os contratos e o quickstart aplicáveis.
+Para cada regra de nome único, vincule na matriz de integridade a grafia persistida, a comparação técnica e a garantia por escopo aos [cenários de verificação](name-uniqueness.md#verificação). Confira a coerência dos exemplos entre a spec, o modelo, os contratos e o quickstart aplicáveis.
 
 ### Catálogo de superfícies de interação
 
@@ -145,6 +152,7 @@ Use o [template de quickstart](../templates/quickstart.md) para descrever os pas
 
 - **Fronteira backend e frontend** — Inclua `Roundtrip End-to-End` com chamada real ao backend, captura do payload e comparação de nomes de campos, tipos e enums contra o contrato declarado e o consumo pelo frontend. O cenário proposto usa a integração real.
 - **Interface Design `REQUIRED`** — Inclua `Human Interaction Roundtrip`, partindo de uma interação humana crítica, atravessando o contrato real e terminando no estado, erro ou retorno observável aprovado. O detalhamento da interação será feito na etapa apropriada.
+- **Precisão e representação** — Nos fluxos críticos afetados, incorpore aos cenários os [casos de verificação](data-representation.md#verificação) que revelem perda de valor ou mudança de significado. Indique os resultados esperados nos pontos de transformação e ao final.
 - **Persistência** — Para os fluxos críticos com regras na matriz de integridade, vincule os cenários às respectivas regras. Cubra gravações concorrentes, conflito e falha parcial conforme o risco. Declare o resultado de cada tentativa e o estado final dos dados, inclusive após recuperação. Por exemplo, duas inclusões válidas e concorrentes de um código livre e exclusivo por catálogo devem produzir um registro e um conflito no mesmo catálogo. Em catálogos distintos, ambas devem ter sucesso.
 
 Para cada cenário, aplique as [orientações de planejamento da verificação](../../tlf-sdd-10-implementation-execute-task/references/test-evidence.md#planejar-a-verificação). Relacione o critério às condições que tornam o resultado conclusivo. Quando houver mais de uma versão ou ambiente possível, indique como reconhecer o alvo certo. Especifique as simulações aceitáveis e os limites do que demonstram, preservando os percursos reais exigidos acima.

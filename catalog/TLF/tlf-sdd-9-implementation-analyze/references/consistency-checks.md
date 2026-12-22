@@ -27,6 +27,7 @@ Apontar:
 - Verbos sem objeto: "Sistema deve suportar" sem dizer o que deve ser suportado.
 - Quantificadores vagos: "muitos usuários", "pouco tempo", "alguns casos".
 - Exigência de “nome único” sem definição de quais grafias são equivalentes, em que escopo e quais estados reservam o nome. Consultar a política e as exceções aprovadas antes de apontar ambiguidade.
+- Regras de cálculo ou conversão que admitem resultados distintos para a mesma entrada. Conferir se uma decisão vigente resolve a dúvida. Por exemplo, arredondar cada parcela pode produzir um total diferente de arredondar apenas a soma.
 
 **Severidade típica**: `HIGH` para segurança/performance ambíguas; `MEDIUM` para os demais casos.
 
@@ -102,6 +103,7 @@ Apontar:
 **Objetivo**: detectar divergência entre convenções declaradas e uso real nos artefatos.
 
 - Comparar `plan.md` seção `Convenções de Borda` contra `data-model.md`, `contracts/*.md`, exemplos de payload e tasks.
+- Rastrear um valor representativo da spec pelos contratos, modelo, interações e tarefas pertinentes. Conferir se cada representação comporta a faixa e a precisão exigidas e preserva as distinções relevantes, como campo omitido, nulo e zero. Verificar se os cenários previstos detectariam uma perda indevida. Avaliar o efeito das conversões conforme a regra aprovada, sem exigir tipos idênticos ou matriz própria.
 - Para falhas, confrontar os resultados publicados com os que cada consumidor declara tratar. Conferir significado, escopo, parâmetros, alvos e recuperação nas versões suportadas. Quando houver códigos, apontar reutilização incompatível ou dependência de código retirado. Distinguir a identidade do erro de uma eventual referência da ocorrência.
 - Se o plan declara DB em `snake_case`, mas `data-model.md` cita coluna `userName`, apontar `HIGH`.
 - Se contracts declaram payload em `camelCase`, mas exemplo usa `user_name`, apontar `HIGH`.

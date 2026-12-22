@@ -25,7 +25,7 @@ Marque cada categoria como `Clear`, `Partial` ou `Missing`. Avalie os itens que 
 | Categoria | Pontos a verificar |
 |-----------|------------------|
 | Escopo funcional e comportamento | Objetivos, critérios de sucesso, exclusões explícitas e diferenças entre papéis. |
-| Domínio e modelo de dados | Entidades, atributos, relacionamentos, identidade, unicidade, estados e premissas de escala. |
+| Domínio e modelo de dados | Entidades, atributos, relacionamentos, identidade, unicidade, estados, premissas de escala, precisão e representação dos valores. |
 | Interação e fluxo UX | Interfaces, cobertura `FULL`/`PARTIAL`/`DEFERRED`/`N/A`, diferenças de capacidade, telas ou comandos, jornadas, estados de interação, permissões, ações destrutivas, responsividade, acessibilidade e localização. |
 | Qualidade não funcional | Desempenho, escalabilidade, disponibilidade, recuperação, observabilidade, segurança, privacidade e compliance. |
 | Integrações e dependências externas | Serviços e seus modos de falha, formatos de importação e exportação, protocolos e premissas de versionamento. |
@@ -43,6 +43,10 @@ Em uma [spec revisada](../../tlf-sdd-3-specification-specify/references/revision
 Quando a repetição de nomes afetar a feature, confronte a spec com a política aprovada do projeto. Use a [referência de unicidade de nomes](../../tlf-sdd-5-planning-plan/references/name-uniqueness.md) para formular opções funcionais, sem presumir que o nome deva ser único. Verifique se o escopo, a grafia exibida, as equivalências e a reutilização após inativação ou exclusão estão claros. Considere as consequências de uma reativação, transferência ou mudança de regra sobre nomes já cadastrados.
 
 Para uma lacuna relevante, escolha uma pergunta concreta por decisão, dentro da fila e da cota da sessão. Por exemplo, “O mesmo nome pode ser usado em dois catálogos da mesma empresa?”, “No mesmo catálogo, `Café` e `Cafe` podem coexistir?” ou “Um nome continua reservado enquanto o registro estiver inativo?”. Mantenha os detalhes da chave de comparação e da persistência no planejamento.
+
+Verifique se a interpretação de um dado pode mudar o aceite. Nesse caso, recupere as decisões aprovadas do projeto e use as [orientações de precisão e representação](../../tlf-sdd-5-planning-plan/references/data-representation.md) para identificar lacunas. Considere, conforme a jornada, o que se preserva ao converter uma medida, editar um valor exibido com menos casas ou receber um campo vazio. Reserve para o planejamento as escolhas técnicas que preservam o mesmo comportamento.
+
+Pergunte apenas sobre a decisão funcional que continuar indefinida ou contraditória. Use a mesma entrada para demonstrar o efeito de cada opção. Por exemplo, ao dividir `10,00` em três parcelas tão iguais quanto possível, a primeira ou a última pode receber o centavo restante. Se o destino do resíduo estiver em aberto, pergunte qual parcela ficará com `3,34` enquanto as demais ficam com `3,33`. Respeite a fila e a cota da sessão.
 
 ## Etapa 3 — Priorizar perguntas
 
@@ -111,6 +115,7 @@ Antes de integrar, inclusive na retomada, confira se a pergunta ainda se aplica 
 | Ator ou interação | User Stories ou Actors. |
 | Cobertura de interface | Interface Coverage. |
 | Dados e entidades | Key Entities, quando existente, ou nos requisitos pertinentes. |
+| Precisão e representação | Integre a regra ao requisito e confira o resultado do exemplo aceito nos cenários ou casos extremos afetados. Preserve as unidades e os valores significativos, sem incluir o link interno na spec. |
 | Unicidade de nomes | Aplique a decisão aceita ao requisito e alinhe os cenários de aceite ou casos extremos afetados. Preserve a grafia de cada exemplo ao registrar quais nomes são equivalentes. Mantenha o link interno fora da spec. |
 | Qualidade não funcional | Success Criteria ou uma seção NFR existente, conforme o tipo de decisão. |
 | Caso extremo ou falha | Edge Cases ou o cenário de aceite pertinente. |

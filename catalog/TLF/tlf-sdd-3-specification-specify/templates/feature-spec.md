@@ -72,6 +72,8 @@ Do not include frameworks, languages, routes, components or implementation detai
 
 <!-- Para nomes únicos, declare o campo, o escopo, os estados que reservam o nome, a grafia exibida e as regras de equivalência. Inclua nos cenários de aceite exemplos de nomes equivalentes e distintos e o resultado esperado em caso de conflito. -->
 
+<!-- Se a precisão ou a representação alterar o resultado, vincule ao requisito a regra de negócio aplicável. Use no aceite uma entrada que permita conferir o valor preservado, calculado ou exibido e os limites de qualquer perda autorizada. -->
+
 - **FR-001**: System MUST [capacidade específica]
 - **FR-002**: System MUST [capacidade específica]
 - **FR-003**: Users MUST be able to [interação chave]

@@ -41,13 +41,17 @@ Use a moeda, o país de endereço ou documento e o fuso próprio do evento confo
 
 ## Formatação e entrada de dados
 
-Em `foundation.md`, registre os tipos pertinentes com o formato canônico, a leitura regional e, se houver edição, o texto aceito e o momento de validação. Inclua precisão, escala, arredondamento, unidade ou moeda conforme a fonte de domínio. Explicite ausente, zero e inválido. Preserve identificadores e seus zeros iniciais conforme o contrato do tipo.
+Em cada canal, avalie quais valores dependem de [precisão e representação](../../tlf-sdd-5-planning-plan/references/data-representation.md). Ao definir a matriz de `foundation.md`, vincule os tipos pertinentes às fontes vigentes do projeto, como a regra da spec e o contrato da operação. Encaminhe dúvidas sobre o resultado esperado ao Specification Clarify e divergências técnicas ao Planning Plan. Na auditoria, considere as decisões efetivamente adotadas.
 
-Para identificadores e outros dados com formato estrutural, aplique o [contrato de validadores e formatadores](structured-data.md) e registre o tipo e os canais aplicáveis na matriz própria de `foundation.md`.
+- **Leitura.** Distinga o valor canônico da leitura regional. Declare precisão, escala, arredondamento visual, unidade ou moeda conforme a fonte de domínio. Quando a apresentação abreviar o valor, preserve nos cálculos e reenvios a precisão prevista no contrato.
+- **Edição.** Declare o texto aceito, os limites, o momento da validação e o efeito de uma alteração explícita. Sem edição, mudar de foco, trocar a localidade ou salvar outro campo preserva o valor confirmado, salvo transformação prevista pelo domínio. Se o canal receber apenas uma aproximação, defina como obter o valor autorizado para edição ou como preservar o original no envio.
+- **Conversão.** Diante de ambiguidade, excesso de casas ou valor fora do intervalo, aplique somente a transformação aprovada, indicando seu efeito. Em caso de recusa, preserve o rascunho e oriente a correção. Diferencie manter, limpar e substituir conforme o significado de omissão, nulo, vazio, zero e falso. Trate a entrada inválida separadamente.
+
+Para identificadores e outros dados com formato estrutural, aplique o [contrato de validadores e formatadores](structured-data.md) e registre o tipo e os canais aplicáveis na matriz própria de `foundation.md`. Preserve zeros iniciais significativos.
 
 Distinga data civil, hora civil, instante e agendamento com fuso. Data civil conserva o dia, e instante é exibido com o fuso declarado. Registre o comportamento para horários locais ambíguos ou inexistentes quando o projeto converter agendamentos. Defina como os mesmos valores chegam a campos, tabelas, relatórios e saídas. Para automação, mantenha o formato estável previsto pelo contrato do canal.
 
-Para `foundation.data-formatting`, confira entrada, validação, transmissão e leitura com valores representativos. Quando pertinente, salve e reabra um decimal informado no formato regional, compare uma data civil e um instante e verifique a saída consumida por automação.
+Para `foundation.data-formatting`, confira entrada, validação, transmissão e leitura com valores representativos. Quando pertinente, salve e reabra um decimal informado no formato regional, compare uma data civil e um instante e verifique a saída consumida por automação. Uma exportação para reimportação deve permitir recuperar o valor ou a equivalência prevista no contrato, mesmo que o relatório para pessoas mostre menos casas.
 
 ## Escrita e direção
 

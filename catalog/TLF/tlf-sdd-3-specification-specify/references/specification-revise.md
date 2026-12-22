@@ -21,6 +21,8 @@ Se faltar a spec esperada, confirme o destino ou indique a criação pelo trabal
 
 Compare o resultado solicitado com as regras vigentes. Localize os requisitos e confira histórias, critérios de aceite, casos extremos, entidades, cobertura de interfaces e critérios de sucesso que dependam deles. Use as [orientações funcionais](specification-specify.md#etapa-3--especificação) e os critérios da Etapa 4 somente no recorte afetado. Preserve a estrutura do documento, seu estado de aprovação conforme as regras do projeto e os trechos independentes. Não reinicie a triagem de criação.
 
+Quando a mudança afetar a [precisão ou a representação de dados](specification-specify.md#precisão-e-representação-de-dados), compare os resultados anterior e proposto para a mesma entrada. Distinga uma mudança apenas de exibição de uma alteração no valor usado em operações futuras. Se o efeito sobre registros anteriores ou reprocessamentos mudar o aceite, confira a regra de vigência antes de propor o novo comportamento.
+
 Antes de procurar os trechos antigos, confira se o resultado solicitado já está integralmente refletido nos requisitos e aceites. Nesse caso, use `spec_unchanged`, inclusive na repetição de um `apply` cuja base já mudou. Se uma proposta recebida estiver parcialmente aplicada ou a base divergir sem que o resultado esteja completo, preserve o arquivo e use `needs_creator`. Se faltar uma decisão material, apresente a situação atual, as alternativas e a questão concreta antes de assumir um novo comportamento.
 
 ### Identidade e histórico

@@ -12,6 +12,8 @@ Contratos de interface externa (APIs, CLI, eventos). Um arquivo por grupo de end
 
 <!-- Quando pertinente, indique nos campos de entrada e saída as restrições por ator e contexto. Descreva o resultado da recusa sem revelar dados protegidos. -->
 
+<!-- Para valores sujeitos a conversões, declare a representação transmitida, a unidade, os limites, a distinção entre omissão, nulo e valores explícitos e como tratar excedentes. Vincule a regra e dê exemplos de entrada e saída que permitam verificar o valor interpretado nas duas pontas. -->
+
 ### Request
 
 | Field | Type | Required | Validation |
