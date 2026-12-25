@@ -87,6 +87,8 @@ Com o trabalho `review-documentation` já selecionado, a mensagem pode conter ap
 
 ## Chamar um especialista pelo executor
 
+Para integrar diretamente em Python, consulte a [biblioteca de execução](executor.md). Ela permite preparar chamadas, acompanhar eventos, selecionar blocos de mensagem e retomar a sessão do especialista.
+
 O BigHeads fornece o [executor de especialistas](../scripts/call-specialist.py) para chamadas em JSON pelo Codex CLI. Prepare a instalação com Python 3.11 ou posterior, as dependências de `scripts/requirements.txt` e um Codex CLI autenticado.
 
 A partir da raiz do BigHeads, instale as dependências em um ambiente virtual local e faça uma cópia da configuração. Exemplo em PowerShell para a primeira instalação.
@@ -117,7 +119,7 @@ Informe os IDs exatos do manifesto. O protocolo aceita letras minúsculas, núme
 
 O executor valida os campos de `inputs` pelo esquema do trabalho antes de iniciar o Codex. Com uma resposta válida, escreve o JSON final em UTF-8 em `stdout` e retorna código `0`. Leia `result.status` para decidir como continuar, inclusive quando o especialista responder `failed`. Erros do executor, como entrada inválida, falha do CLI ou resposta incompatível com o esquema, retornam código diferente de zero com diagnóstico em `stderr`.
 
-Cada chamada pelo executor inicia uma sessão. Se precisar retomar em uma nova sessão, reapresente as entradas e, quando previsto no contrato do trabalho, forneça `message_to_creator` e `creator_response`.
+Cada chamada pelo script inicia uma sessão. Se precisar retomar em uma nova sessão, reapresente as entradas e, quando previsto no contrato do trabalho, forneça `message_to_creator` e `creator_response`.
 
 ### Chamadas dentro de uma sessão do Codex
 

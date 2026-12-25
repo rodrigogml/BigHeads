@@ -1,3 +1,8 @@
 /scripts/call-specialist.toml
 /scripts/.venv/
 /.bigheads-profile-*/
+__pycache__/
+/executor/build/
+/executor/dist/
+/executor/src/*.egg-info/
+/executor/.coverage*

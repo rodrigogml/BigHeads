@@ -10,6 +10,10 @@ executable = "codex"
 # model = "..."
 # model_reasoning_effort = "medium"
 sandbox = "workspace-write"
+# Máximo de segundos por chamada. Ajuste para trabalhos mais longos.
+# timeout_seconds = 1800
+# Habilite somente tipos de bloco que o destinatário da mensagem sabe apresentar.
+# supported_block_types = ["text"]
 
 [routes.profile]
 specialist_id = "bh-profile-designer"

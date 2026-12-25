@@ -4,49 +4,26 @@ import argparse
 import asyncio
 import json
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 import tomllib
 from pathlib import Path
 from typing import Any
 
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS.parent / "executor" / "src"))
+
 try:
-    from jsonschema import Draft202012Validator
-    from jsonschema.exceptions import SchemaError, ValidationError
+    from bigheads import BigHeadsError, BigHeadsExecutor, ExecutionRequest, ExecutorConfig
+    from bigheads.contracts import loads_json as read_json
 except ModuleNotFoundError as error:
     raise SystemExit(
         f"call-specialist: dependência ausente ({error.name}). "
         "Instale scripts/requirements.txt no Python usado para chamar o executor."
     ) from error
 
-
-SCRIPTS = Path(__file__).resolve().parent
 CATALOG = SCRIPTS.parent / "catalog"
 CONFIG_PATH = SCRIPTS / "call-specialist.toml"
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]*")
-
-
-def unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"Chave JSON repetida: {key}")
-        result[key] = value
-    return result
-
-
-def invalid_json_constant(value):
-    raise ValueError(f"Valor fora do padrão JSON: {value}")
-
-
-def read_json(data):
-    return json.loads(
-        data.decode("utf-8-sig"),
-        object_pairs_hook=unique_object,
-        parse_constant=invalid_json_constant,
-    )
 
 
 def load_toml(path):
@@ -71,9 +48,11 @@ def load_config():
         or not isinstance(routes, dict)
     ):
         raise ValueError("A configuração aceita as tabelas [codex] e [routes].")
-    if set(codex) - {"executable", "model", "model_reasoning_effort", "sandbox"}:
+    texts = {"executable", "model", "model_reasoning_effort", "sandbox"}
+    if set(codex) - texts - {"supported_block_types", "timeout_seconds"}:
         raise ValueError("Opção desconhecida na tabela [codex].")
-    for key, value in codex.items():
+    for key in texts.intersection(codex):
+        value = codex[key]
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"codex.{key} deve ser um texto não vazio.")
     if codex.get("sandbox", "workspace-write") not in {"read-only", "workspace-write"}:
@@ -103,67 +82,8 @@ def resolve_request(request, routes):
     return target["specialist_id"], target["work_id"], request["inputs"]
 
 
-def resolve_work(specialist_id, work_id):
-    candidates = [CATALOG / specialist_id / "specialist.toml"]
-    candidates.extend(CATALOG.glob(f"*/{specialist_id}/specialist.toml"))
-    manifests = [path for path in candidates if path.is_file()]
-    if len(manifests) != 1:
-        raise ValueError(f"Esperado um pacote para {specialist_id!r} no catálogo, encontrados {len(manifests)}.")
-
-    manifest_path = manifests[0]
-    if not manifest_path.resolve().is_relative_to(CATALOG.resolve()):
-        raise ValueError(f"O manifesto de {specialist_id!r} aponta para fora do catálogo.")
-    manifest = load_toml(manifest_path)
-    if manifest.get("specialist", {}).get("id") != specialist_id:
-        raise ValueError(f"O ID em {manifest_path} não corresponde a {specialist_id!r}.")
-    works = [work for work in manifest.get("works", []) if work.get("id") == work_id]
-    if len(works) != 1:
-        raise ValueError(f"Esperado um trabalho {work_id!r} em {specialist_id!r}, encontrados {len(works)}.")
-    return manifest_path.parent, works[0]
-
-
-def load_schema(path):
-    schema = read_json(path.read_bytes())
-    try:
-        Draft202012Validator.check_schema(schema)
-    except SchemaError as error:
-        raise ValueError(f"Esquema inválido em {path}: {error.message}") from error
-    return Draft202012Validator(schema)
-
-
-def validate(validator, instance, label):
-    try:
-        validator.validate(instance)
-    except ValidationError as error:
-        raise ValueError(f"{label} inválida em {error.json_path}: {error.message}") from error
-
-
-def execute_codex(config, specialist_dir, work_id, inputs, output_schema):
-    executable_name = config.get("executable", "codex")
-    executable = shutil.which(executable_name)
-    if not executable:
-        raise ValueError(f"Executável do Codex não encontrado: {executable_name}")
-    if sys.platform == "win32" and Path(executable).suffix.lower() in {".bat", ".cmd"}:
-        raise ValueError("No Windows, aponte codex.executable para o binário codex.exe.")
-
-    instructions = (specialist_dir / "specialist.md").read_text(encoding="utf-8")
-    instructions += (
-        f"\n\nExecute o trabalho `{work_id}` com o objeto JSON recebido como mensagem. "
-        "Resolva os caminhos dos arquivos do especialista citados nas instruções e referências "
-        f"a partir de `{specialist_dir}`. A raiz do BigHeads fica em `{SCRIPTS.parent}`."
-    )
-    command = [
-        executable, "exec", "--color", "never",
-        "--sandbox", config.get("sandbox", "workspace-write"),
-        "-c", "developer_instructions=" + json.dumps(instructions, ensure_ascii=False),
-        "--output-schema", str(output_schema),
-    ]
-    if "model" in config:
-        command.extend(["--model", config["model"]])
-    if "model_reasoning_effort" in config:
-        reasoning = json.dumps(config["model_reasoning_effort"], ensure_ascii=False)
-        command.extend(["-c", f"model_reasoning_effort={reasoning}"])
-
+def run(request, config, routes):
+    specialist_id, work_id, inputs = resolve_request(request, routes)
     mcp_settings = {
         "command": sys.executable,
         "args": [str(Path(__file__).resolve()), "--mcp"],
@@ -172,45 +92,19 @@ def execute_codex(config, specialist_dir, work_id, inputs, output_schema):
         "tool_timeout_sec": 900,
         "tools.call_specialist.approval_mode": "approve",
     }
-    for key, value in mcp_settings.items():
-        command.extend(["-c", f"mcp_servers.bigheads_specialists.{key}={json.dumps(value)}"])
-
-    with tempfile.TemporaryDirectory(prefix="bigheads-call-") as directory:
-        last_message = Path(directory) / "response.json"
-        process = subprocess.run(
-            [*command, "--output-last-message", str(last_message), "-"],
-            input=json.dumps(inputs, ensure_ascii=False, allow_nan=False).encode("utf-8"),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            check=False,
-        )
-        if process.returncode:
-            diagnostic = process.stderr.decode("utf-8", errors="replace").strip()
-            raise ValueError(f"Codex terminou com código {process.returncode}.\n{diagnostic[-3000:]}")
-        if not last_message.is_file() or not last_message.stat().st_size:
-            raise ValueError("O Codex terminou sem uma resposta final.")
-        return read_json(last_message.read_bytes())
-
-
-def run(request, config, routes):
-    specialist_id, work_id, inputs = resolve_request(request, routes)
-    specialist_dir, work = resolve_work(specialist_id, work_id)
-    input_schema = specialist_dir / f"input-schema.{work_id}.json"
-    output_schema = specialist_dir / "output-schema.json"
-    validate(load_schema(input_schema), inputs, "Entrada")
-    output_validator = load_schema(output_schema)
-    response = execute_codex(config, specialist_dir, work_id, inputs, output_schema)
-    validate(output_validator, response, "Saída")
-    result = response["result"]
-    if result["status"] == "completed":
-        outcomes = {item["id"] for item in work["outcomes"]}
-        if result["outcome"] not in outcomes:
-            raise ValueError(f"Outcome {result['outcome']!r} não declarado no trabalho {work_id!r}.")
-        outputs = {item["id"] for item in work.get("outputs", [])}
-        unexpected = result.get("outputs", {}).keys() - outputs
-        if unexpected:
-            raise ValueError(f"Saídas não declaradas em {work_id!r}: {', '.join(sorted(unexpected))}.")
-    return response
+    executor = BigHeadsExecutor(ExecutorConfig(
+        catalog_paths=(CATALOG,),
+        executable=config.get("executable", "codex"),
+        sandbox=config.get("sandbox", "workspace-write"),
+        model=config.get("model"),
+        reasoning_effort=config.get("model_reasoning_effort"),
+        **{key: config[key] for key in ("supported_block_types", "timeout_seconds") if key in config},
+        mcp_servers={"bigheads_specialists": mcp_settings},
+    ))
+    call = executor.prepare(ExecutionRequest(
+        specialist_id=specialist_id, work_id=work_id, inputs=inputs,
+    ), recovery=True)
+    return executor.execute(call).response
 
 
 def serve_mcp():
@@ -248,7 +142,7 @@ def main():
         response = run(read_json(data), config, routes)
         serialized = json.dumps(response, ensure_ascii=False, allow_nan=False)
         sys.stdout.buffer.write((serialized + "\n").encode("utf-8"))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+    except (BigHeadsError, OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"call-specialist: {error}", file=sys.stderr)
         return 1
     return 0
