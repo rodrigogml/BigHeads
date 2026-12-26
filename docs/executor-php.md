@@ -9,7 +9,7 @@ A instalação PHP dispensa Python. As bibliotecas [PHP](../executor-php/src/) e
 Na raiz do BigHeads, use `composer install` para desenvolver e testar. Em uma aplicação consumidora, configure o repositório VCS e instale a biblioteca. Os comandos abaixo acompanham a branch principal. Conserve o `composer.lock` da aplicação para fixar a revisão instalada.
 
 ```sh
-composer config repositories.bigheads vcs git@github.com:rodrigogml/bigheads.git
+composer config repositories.bigheads vcs git@github.com:rodrigogml/BigHeads.git
 composer require bigheads/executor:dev-main
 ```
 
