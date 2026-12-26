@@ -15,3 +15,7 @@ Se a pasta ou a branch ativa divergir da exigida para a tarefa, informe a diverg
 **3. Documentação autônoma**
 
 Escreva os documentos, as instruções dos especialistas e os exemplos do BigHeads como contratos próprios. Use materiais de outros projetos somente durante a análise da tarefa. Incorpore o que for aprendido em orientações autônomas e exemplos genéricos, sem citar nomes, links, caminhos, símbolos ou estados de implementação dos projetos consultados.
+
+**4. Evolução conjunta dos executores**
+
+Mantenha as bibliotecas Python e PHP em paridade. Avalie as duas a cada mudança e entregue o comportamento equivalente, os testes e a documentação na mesma revisão. Siga os [critérios de evolução conjunta](docs/evolucao-executores.md) antes de concluir a entrega.

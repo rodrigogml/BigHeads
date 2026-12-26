@@ -4,6 +4,9 @@
 
 A instalação PHP dispensa Python. As bibliotecas [PHP](../executor-php/src/) e [Python](executor.md) usam o mesmo catálogo, os mesmos estados de trabalho e o formato privado de continuação versão 1. A API PHP usa nomes em `camelCase`. Os campos JSON do especialista e do registro de retomada conservam os nomes em `snake_case`.
 
+> [!NOTE]
+> As duas bibliotecas seguem a [regra de evolução conjunta](evolucao-executores.md).
+
 ## Instalar
 
 Na raiz do BigHeads, use `composer install` para desenvolver e testar. Em uma aplicação consumidora, configure o repositório VCS e instale a biblioteca. Os comandos abaixo acompanham a branch principal. Conserve o `composer.lock` da aplicação para fixar a revisão instalada.
