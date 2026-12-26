@@ -1,0 +1,86 @@
+{
+  "specialist_id": "tlf-sdd-1-discovery-briefing",
+  "specialist_version": 1,
+  "work_id": "discovery-briefing",
+  "inputs": {
+    "project_root": ".",
+    "request": "Definir o fluxo de atendimento em uma loja."
+  },
+  "cases": [
+    {
+      "id": "pergunta",
+      "raw_response": "{\"result\":{\"status\":\"needs_creator\",\"message_to_creator\":\"A loja recebe pedidos por telefone?\"},\"summary\":\"Aguardando resposta.\"}",
+      "expected": "needs_creator"
+    },
+    {
+      "id": "pergunta-em-branco",
+      "raw_response": "{\"result\":{\"status\":\"needs_creator\",\"message_to_creator\":\"  \"},\"summary\":\"Pergunta.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "objeto-em-pacote-textual",
+      "raw_response": "{\"result\":{\"status\":\"needs_creator\",\"message_to_creator\":{\"version\":1,\"blocks\":[{\"type\":\"text\",\"text\":\"Qual canal?\"}]}},\"summary\":\"Pergunta.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "continue",
+      "raw_response": "{\"result\":{\"status\":\"continue\"},\"summary\":\"Análise parcial.\"}",
+      "expected": "continue"
+    },
+    {
+      "id": "falha-declarada",
+      "raw_response": "{\"result\":{\"status\":\"failed\",\"reason\":\"Documento ausente.\"},\"summary\":\"O trabalho parou.\"}",
+      "expected": "failed"
+    },
+    {
+      "id": "conclusao",
+      "raw_response": "{\"result\":{\"status\":\"completed\",\"outcome\":\"briefing_saved\",\"outputs\":{\"briefing_path\":\"docs-tlf/discovery/20260401-briefing.md\",\"dimensions_covered\":8,\"open_item_count\":0,\"curation_file_created\":false}},\"summary\":\"Briefing salvo.\"}",
+      "expected": "completed"
+    },
+    {
+      "id": "saidas-ausentes",
+      "raw_response": "{\"result\":{\"status\":\"completed\",\"outcome\":\"briefing_saved\"},\"summary\":\"Fim.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "bom",
+      "raw_response": "\ufeff{\"result\":{\"status\":\"continue\"},\"summary\":\"Continua.\"}",
+      "expected": "continue"
+    },
+    {
+      "id": "chave-repetida",
+      "raw_response": "{\"result\":{\"status\":\"failed\",\"status\":\"continue\"},\"summary\":\"Ambíguo.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "chave-com-escape",
+      "raw_response": "{\"result\":{\"status\":\"continue\"},\"summary\":\"Um\",\"\\u0073ummary\":\"Dois\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "expoente-fora-da-faixa",
+      "raw_response": "{\"result\":{\"status\":\"completed\",\"outcome\":\"briefing_saved\",\"outputs\":{\"briefing_path\":\"docs-tlf/discovery/20260401-briefing.md\",\"dimensions_covered\":8,\"open_item_count\":1e400,\"curation_file_created\":false}},\"summary\":\"Fim.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "unicode-invalido",
+      "raw_response": "{\"result\":{\"status\":\"continue\"},\"summary\":\"\\ud800\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "resumo-vazio",
+      "raw_response": "{\"result\":{\"status\":\"continue\"},\"summary\":\" \"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "resultado-incompleto",
+      "raw_response": "{\"result\":{\"status\":\"failed\"},\"summary\":\"Faltou um motivo.\"}",
+      "expected": "OutputValidationError"
+    },
+    {
+      "id": "fechamento-invalido",
+      "raw_response": "{\"result\":{\"status\":\"continue\"},\"summary\":\"Resta conferir.\"} extra",
+      "expected": "OutputValidationError"
+    }
+  ]
+}

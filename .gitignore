@@ -6,3 +6,6 @@ __pycache__/
 /executor/dist/
 /executor/src/*.egg-info/
 /executor/.coverage*
+/vendor/
+/composer.lock
+/executor-php/.tests-*/

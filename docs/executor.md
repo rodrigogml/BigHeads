@@ -1,5 +1,8 @@
 # Executor de especialistas
 
+> [!NOTE]
+> Este guia cobre a implementação Python. Para usar o mesmo catálogo em PHP sem instalar Python, consulte o [executor PHP via Composer](executor-php.md).
+
 A biblioteca opcional `bigheads-executor` prepara um trabalho do catálogo, executa um turno e valida a resposta. A aplicação escolhe o próximo turno, exibe as mensagens e guarda as pausas. Cada chamada executa o especialista uma vez, inclusive quando ele responde `continue`.
 
 Para executar via JSON ou servir a ferramenta MCP, consulte [o adaptador de linha de comando](specialist-structure.md#chamar-um-especialista-pelo-executor). Ele usa a mesma biblioteca a partir do repositório e conserva o formato de entrada e saída do script.

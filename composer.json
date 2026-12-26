@@ -1,0 +1,28 @@
+{
+    "name": "bigheads/executor",
+    "description": "Execução de especialistas BigHeads com catálogo local, saída estruturada e retomada por turno.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "devium/toml": "^1.1",
+        "opis/json-schema": "^2.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "BigHeads\\Executor\\": "executor-php/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BigHeads\\Executor\\Tests\\": "executor-php/tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --no-configuration --do-not-cache-result executor-php/tests"
+    }
+}
